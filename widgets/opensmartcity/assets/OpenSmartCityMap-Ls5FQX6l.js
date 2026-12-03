@@ -1,5 +1,5 @@
-import { r as e, t } from "./rolldown-runtime-XKyaHtl9.js";
-import { a as n, g as r, p as i } from "./_virtual_mf___mfe_internal__opensmartcity__mf_owner__135060680301585__loadShare__shared-U0IBWbSk.js";
+import { r as e, t } from "./rolldown-runtime-BLXQ4ufn.js";
+import { a as n, v as r, x as i } from "./_virtual_mf___mfe_internal__opensmartcity__mf_owner__228900398095717__loadShare__shared-B3MXDj4a.js";
 var a = t(((e19, t2) => {
   t2.exports = `SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED`;
 })), o = t(((e19, t2) => {
@@ -813,7 +813,7 @@ function zt(e19, t2, n2) {
 function Bt(e19, t2) {
   return e19 in Rt && t2 in Rt[e19] ? Rt[e19][t2] : null;
 }
-var Vt = 0.9996, Ht = 669438e-8, Ut = Ht * Ht, Wt = Ut * Ht, Gt = Ht / 0.99330562, Kt = Math.sqrt(0.99330562), qt = (1 - Kt) / (1 + Kt), Jt = qt * qt, Yt = Jt * qt, Xt = Yt * qt, Zt = Xt * qt, Qt = 1 - Ht / 4 - 3 * Ut / 64 - 5 * Wt / 256, $t = 0.002514607064228144, en = 26390466021299826e-22, tn = 35 * Wt / 3072, nn = 3 / 2 * qt - 27 / 32 * Yt + 269 / 512 * Zt, rn = 21 / 16 * Jt - 55 / 32 * Xt, an = 151 / 96 * Yt - 417 / 128 * Zt, on = 1097 / 512 * Xt, sn = 6378137;
+var Vt = 0.9996, Ht = 669438e-8, Ut = Ht * Ht, Wt = Ut * Ht, Gt = Ht / 0.99330562, Kt = Math.sqrt(0.99330562), qt = (1 - Kt) / (1 + Kt), Jt = qt * qt, Yt = Jt * qt, Xt = Yt * qt, Zt = Xt * qt, Qt = 1 - Ht / 4 - 3 * Ut / 64 - 5 * Wt / 256, $t = 0.002514607064228144, en = 26390466021299826e-22, tn = 35 * Wt / 3072, nn = 1.5 * qt - 27 / 32 * Yt + 269 / 512 * Zt, rn = 21 / 16 * Jt - 55 / 32 * Xt, an = 151 / 96 * Yt - 417 / 128 * Zt, on = 1097 / 512 * Xt, sn = 6378137;
 function cn(e19, t2, n2) {
   let r2 = e19 - 5e5, i2 = (n2.north ? t2 : t2 - 1e7) / Vt / (sn * Qt), a2 = i2 + nn * Math.sin(2 * i2) + rn * Math.sin(4 * i2) + an * Math.sin(6 * i2) + on * Math.sin(8 * i2), o2 = Math.sin(a2), s2 = o2 * o2, c2 = Math.cos(a2), l2 = o2 / c2, u2 = l2 * l2, d2 = u2 * u2, f2 = 1 - Ht * s2, p2 = sn / Math.sqrt(1 - Ht * s2), m2 = 0.99330562 / f2, h2 = Gt * c2 ** 2, g2 = h2 * h2, _2 = r2 / (p2 * Vt), v2 = _2 * _2, y2 = v2 * _2, b2 = y2 * _2, x2 = b2 * _2, S2 = x2 * _2, C2 = a2 - l2 / m2 * (v2 / 2 - b2 / 24 * (5 + 3 * u2 + 10 * h2 - 4 * g2 - 9 * Gt)) + S2 / 720 * (61 + 90 * u2 + 298 * h2 + 45 * d2 - 252 * Gt - 3 * g2), w2 = (_2 - y2 / 6 * (1 + 2 * u2 + h2) + x2 / 120 * (5 - 2 * h2 + 28 * u2 - 3 * g2 + 8 * Gt + 24 * d2)) / c2;
   return w2 = ot(w2 + et(mn(n2.number)), -Math.PI, Math.PI), [$e(w2), $e(C2)];
@@ -846,8 +846,8 @@ function _n(e19, t2) {
     let o2 = n2.length;
     i2 = i2 !== void 0 && i2 > 1 ? i2 : 2, a2 ?? (a2 = i2), r2 || (r2 = i2 > 2 ? n2.slice() : Array(o2));
     for (let i3 = 0; i3 < o2; i3 += a2) {
-      let a3 = n2[i3], o3 = n2[i3 + 1], s2 = e19(a3, o3, t2);
-      r2[i3] = s2[0], r2[i3 + 1] = s2[1];
+      let a3 = e19(n2[i3], n2[i3 + 1], t2);
+      r2[i3] = a3[0], r2[i3 + 1] = a3[1];
     }
     return r2;
   };
@@ -1413,8 +1413,8 @@ function Pr(e19, t2, n2, r2, i2, a2, o2) {
   for (; l2.length > 0; ) {
     let n3 = l2.pop(), a3 = l2.pop(), o3 = 0, s3 = e19[a3], d2 = e19[a3 + 1], f2 = e19[n3], p2 = e19[n3 + 1];
     for (let t3 = a3 + r2; t3 < n3; t3 += r2) {
-      let n4 = e19[t3], r3 = e19[t3 + 1], i3 = Xe(n4, r3, s3, d2, f2, p2);
-      i3 > o3 && (u2 = t3, o3 = i3);
+      let n4 = Xe(e19[t3], e19[t3 + 1], s3, d2, f2, p2);
+      n4 > o3 && (u2 = t3, o3 = n4);
     }
     o3 > i2 && (c2[(u2 - t2) / r2] = 1, a3 + r2 < u2 && l2.push(a3, u2), u2 + r2 < n3 && l2.push(u2, n3));
   }
@@ -2602,11 +2602,7 @@ function Ga(e19, t2, n2, r2, i2, a2, o2) {
   let s2 = n2.getGeometryFunction()(t2);
   if (!s2) return;
   let c2 = s2.simplifyTransformed(r2, i2);
-  if (n2.getRenderer()) Ka(e19, c2, n2, t2, o2);
-  else {
-    let r3 = za[c2.getType()];
-    r3(e19, c2, n2, t2, o2, a2);
-  }
+  n2.getRenderer() ? Ka(e19, c2, n2, t2, o2) : (0, za[c2.getType()])(e19, c2, n2, t2, o2, a2);
 }
 function Ka(e19, t2, n2, r2, i2) {
   if (t2.getType() == `GeometryCollection`) {
@@ -2616,10 +2612,7 @@ function Ka(e19, t2, n2, r2, i2) {
 }
 function qa(e19, t2, n2, r2, i2, a2) {
   let o2 = t2.getGeometriesArray(), s2, c2;
-  for (s2 = 0, c2 = o2.length; s2 < c2; ++s2) {
-    let t3 = za[o2[s2].getType()];
-    t3(e19, o2[s2], n2, r2, i2, a2);
-  }
+  for (s2 = 0, c2 = o2.length; s2 < c2; ++s2) (0, za[o2[s2].getType()])(e19, o2[s2], n2, r2, i2, a2);
 }
 function Ja(e19, t2, n2, r2, i2) {
   let a2 = n2.getStroke();
@@ -4476,11 +4469,7 @@ var cs = { left: 0, center: 0.5, right: 1, top: 0, middle: 0.5, hanging: 0.2, al
     let n2 = e19 === void 0 ? `0` : e19.toString(), r2 = this.buildersByZIndex_[n2];
     r2 === void 0 && (r2 = {}, this.buildersByZIndex_[n2] = r2);
     let i2 = r2[t2];
-    if (i2 === void 0) {
-      let e20 = ls[t2];
-      i2 = new e20(this.tolerance_, this.maxExtent_, this.resolution_, this.pixelRatio_), r2[t2] = i2;
-    }
-    return i2;
+    return i2 === void 0 && (i2 = new ls[t2](this.tolerance_, this.maxExtent_, this.resolution_, this.pixelRatio_), r2[t2] = i2), i2;
   }
 }, ds, fs = RegExp(`[\u0591-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC\u0800-\u0FFF\uE800-\uEFFF]`);
 function ps() {
@@ -4729,18 +4718,18 @@ var Ts = class {
           let He2 = Ci(l2, Oe2, ke2, 2), F2 = Math.abs(Be2[0]) * Na(ze2, T2, Ve2);
           if (je2 || F2 <= He2) {
             let n4 = this.textStates[E2].textAlign, r4 = (He2 - F2) * Ss(T2, n4), i3 = ms(l2, Oe2, ke2, 2, T2, r4, Me2, Math.abs(Be2[0]), Na, ze2, Ve2, ne2 ? 0 : this.viewRotation_, Le2);
-            drawChars: if (i3) {
+            e: if (i3) {
               let n5 = [], r5, a3, o3, c3, l3;
               if (D2) for (r5 = 0, a3 = i3.length; r5 < a3; ++r5) {
                 l3 = i3[r5], o3 = l3[4], c3 = this.createLabel(o3, E2, ``, D2), h2 = l3[2] + (Be2[0] < 0 ? -Fe2 : Fe2) - Re2, g2 = Ae2 * c3.height + (0.5 - Ae2) * 2 * Fe2 * Be2[1] / Be2[0] - Pe2;
                 let a4 = this.calculateImageOrLabelDimensions_(c3.width, c3.height, l3[0], l3[1], c3.width, c3.height, h2, g2, 0, 0, l3[3], Ie2, false, Sa, false, ae2);
-                if (s2 && v2 === `declutter` && s2.collides(a4.declutterBox)) break drawChars;
+                if (s2 && v2 === `declutter` && s2.collides(a4.declutterBox)) break e;
                 n5.push([e19, t2, c3, a4, 1, null, null]);
               }
               if (O2) for (r5 = 0, a3 = i3.length; r5 < a3; ++r5) {
                 l3 = i3[r5], o3 = l3[4], c3 = this.createLabel(o3, E2, O2, ``), h2 = l3[2] - Re2, g2 = Ae2 * c3.height - Pe2;
                 let a4 = this.calculateImageOrLabelDimensions_(c3.width, c3.height, l3[0], l3[1], c3.width, c3.height, h2, g2, 0, 0, l3[3], Ie2, false, Sa, false, ae2);
-                if (s2 && v2 === `declutter` && s2.collides(a4.declutterBox)) break drawChars;
+                if (s2 && v2 === `declutter` && s2.collides(a4.declutterBox)) break e;
                 n5.push([e19, t2, c3, a4, 1, null, null]);
               }
               s2 && v2 !== `none` && s2.load(n5.map(xs));
@@ -5363,8 +5352,8 @@ var Ks = class extends Hs {
     let x2 = new us(Ha(u2, d2), g2, u2, d2), S2 = Bn(), w2;
     if (S2) {
       for (let e20 = 0, t3 = v2.length; e20 < t3; ++e20) {
-        let t4 = v2[e20], r3 = Un(t4, l2);
-        n2.loadFeatures(r3, Gn(u2, l2), S2);
+        let t4 = Un(v2[e20], l2);
+        n2.loadFeatures(t4, Gn(u2, l2), S2);
       }
       w2 = Fn(S2, l2);
     } else for (let e20 = 0, t3 = v2.length; e20 < t3; ++e20) n2.loadFeatures(v2[e20], u2, l2);
@@ -6027,15 +6016,11 @@ function Uc(e19, t2) {
 function Wc(e19, t2) {
   let n2 = e19.operator, r2 = e19.args.length, i2 = Array(r2);
   for (let n3 = 0; n3 < r2; ++n3) i2[n3] = Nc(e19.args[n3], t2);
-  switch (n2) {
-    case K.ToString:
-      return (t3) => {
-        let n3 = i2[0](t3);
-        return e19.args[0].type === Zs ? qi(n3) : n3.toString();
-      };
-    default:
-      throw Error(`Unsupported convert operator ${n2}`);
-  }
+  if (n2 === K.ToString) return (t3) => {
+    let n3 = i2[0](t3);
+    return e19.args[0].type === Zs ? qi(n3) : n3.toString();
+  };
+  throw Error(`Unsupported convert operator ${n2}`);
 }
 function Gc(e19, t2, n2, r2, i2, a2) {
   let o2 = i2 - n2;
@@ -6118,14 +6103,11 @@ function Qc(e19, t2) {
   }
   return function(t3) {
     let i2 = [], a2 = false;
-    for (let o2 = 0; o2 < n2; ++o2) {
-      let n3 = r2[o2].filter;
-      if (n3(t3) && !(e19[o2].else && a2)) {
-        a2 = true;
-        for (let e20 of r2[o2].styles) {
-          let n4 = e20(t3);
-          n4 && i2.push(n4);
-        }
+    for (let o2 = 0; o2 < n2; ++o2) if ((0, r2[o2].filter)(t3) && !(e19[o2].else && a2)) {
+      a2 = true;
+      for (let e20 of r2[o2].styles) {
+        let n3 = e20(t3);
+        n3 && i2.push(n3);
       }
     }
     return i2;
@@ -9079,18 +9061,18 @@ var zd = class extends Ks {
     }), !d2 || u2.length === 0) return null;
     let f2 = e19.size[0], p2 = e19.size[1], m2 = u2[0], h2 = fd(m2.getData());
     if (!h2 || h2 instanceof DataView) throw Error(`ol/renderer/canvas/TileLayer#readData only supports typed array tile data`);
-    let g2 = m2.getSize(), _2 = Math.round(h2.length / (g2[0] * g2[1])), v2 = h2.constructor, y2 = new v2(f2 * p2 * _2);
+    let g2 = m2.getSize(), _2 = Math.round(h2.length / (g2[0] * g2[1])), v2 = new h2.constructor(f2 * p2 * _2);
     for (let e20 of u2) {
-      let t3 = i2.getTileCoordExtent(e20.tileCoord, this.tempExtent), n3 = e20.getSize(), r3 = fd(e20.getData()), s3 = (t3[0] - o2[0]) / a2 - 0.5, c3 = (o2[3] - t3[3]) / a2 - 0.5, l3 = F(t3) / a2, u3 = P(t3) / a2, d3 = n3[0] / l3, m3 = n3[1] / u3, h3 = Math.max(0, Math.ceil(s3)), g3 = Math.min(f2, Math.ceil(s3 + l3)), v3 = Math.max(0, Math.ceil(c3)), b2 = Math.min(p2, Math.ceil(c3 + u3));
-      for (let e21 = v3; e21 < b2; ++e21) {
+      let t3 = i2.getTileCoordExtent(e20.tileCoord, this.tempExtent), n3 = e20.getSize(), r3 = fd(e20.getData()), s3 = (t3[0] - o2[0]) / a2 - 0.5, c3 = (o2[3] - t3[3]) / a2 - 0.5, l3 = F(t3) / a2, u3 = P(t3) / a2, d3 = n3[0] / l3, m3 = n3[1] / u3, h3 = Math.max(0, Math.ceil(s3)), g3 = Math.min(f2, Math.ceil(s3 + l3)), y2 = Math.max(0, Math.ceil(c3)), b2 = Math.min(p2, Math.ceil(c3 + u3));
+      for (let e21 = y2; e21 < b2; ++e21) {
         let t4 = Math.min(Math.floor((e21 - c3) * m3), n3[1] - 1);
         for (let i3 = h3; i3 < g3; ++i3) {
           let a3 = Math.min(Math.floor((i3 - s3) * d3), n3[0] - 1), o3 = (t4 * n3[0] + a3) * _2, c4 = (e21 * f2 + i3) * _2;
-          for (let e22 = 0; e22 < _2; ++e22) y2[c4 + e22] = r3[o3 + e22];
+          for (let e22 = 0; e22 < _2; ++e22) v2[c4 + e22] = r3[o3 + e22];
         }
       }
     }
-    return this.updateCacheSize(l2.size), this.tileCache_.expireCache(), (_a2 = this.sourceTileCache_) == null ? void 0 : _a2.expireCache(), { data: y2, width: f2, height: p2, bandCount: _2 };
+    return this.updateCacheSize(l2.size), this.tileCache_.expireCache(), (_a2 = this.sourceTileCache_) == null ? void 0 : _a2.expireCache(), { data: v2, width: f2, height: p2, bandCount: _2 };
   }
   prepareFrame(e19) {
     var _a2;
@@ -9386,9 +9368,7 @@ var Yd = [0, 0, 0], Xd = 5, Zd = class {
   getTileRangeForExtentAndZ(e19, t2, n2) {
     this.getTileCoordForXYAndZ_(e19[0], e19[3], t2, false, Yd);
     let r2 = Yd[1], i2 = Yd[2];
-    this.getTileCoordForXYAndZ_(e19[2], e19[1], t2, true, Yd);
-    let a2 = Yd[1], o2 = Yd[2];
-    return ud(r2, a2, i2, o2, n2);
+    return this.getTileCoordForXYAndZ_(e19[2], e19[1], t2, true, Yd), ud(r2, Yd[1], i2, Yd[2], n2);
   }
   getTileCoordCenter(e19) {
     let t2 = this.getOrigin(e19[0]), n2 = this.getResolution(e19[0]), r2 = Lo(this.getTileSize(e19[0]), this.tmpSize_);
@@ -9746,9 +9726,9 @@ var vf = class e17 {
 window.i18nShow = vf.i18nShow, window.i18nDisableWarning = vf.disableWarning;
 var yf = `data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%2224%22%20viewBox%3D%220%20-960%20960%20960%22%20width%3D%2224%22%3E%0A%20%20%20%20%3Cpath%20fill%3D%22%2300F%22%20d%3D%22M360-440h80v-110h80v110h80v-190l-120-80-120%2080v190Zm120%20254q122-112%20181-203.5T720-552q0-109-69.5-178.5T480-800q-101%200-170.5%2069.5T240-552q0%2071%2059%20162.5T480-186Zm0%20106Q319-217%20239.5-334.5T160-552q0-150%2096.5-239T480-880q127%200%20223.5%2089T800-552q0%20100-79.5%20217.5T480-80Zm0-480Z%22%2F%3E%0A%3C%2Fsvg%3E`, bf = 19, xf = (e19) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" height="48" viewBox="0 -960 960 960" width="48">
     <path fill="${e19}" d="M480-120q-75.53 0-128.765-53.235Q298-226.47 298-302q0-49.099 24-91.55Q346-436 388-462v-286q0-38.333 26.765-65.167 26.764-26.833 65-26.833Q518-840 545-813.167q27 26.834 27 65.167v286q42 26 66 68.45 24 42.451 24 91.55 0 75.53-53.235 128.765Q555.53-120 480-120Zm.118-59Q531-179 566.5-214.875 602-250.75 602-302q0-37.81-18-70.405T532-420l-20-9v-319q0-13.6-9.2-22.8-9.2-9.2-22.8-9.2-13.6 0-22.8 9.2-9.2 9.2-9.2 22.8v319l-20 9q-34 15-52 47.595T358-302q0 51.25 35.618 87.125Q429.235-179 480.118-179ZM480-302Z"/>
-</svg>`)}`, Sf = xf(`#080`), Cf = xf(`#888`), wf = class extends r {
+</svg>`)}`, Sf = xf(`#080`), Cf = xf(`#888`), wf = class extends i {
   constructor(e19) {
-    super(e19), this.state = { longitude: 0, latitude: 0, things: [...this.props.things], mapHeight: 0, mapWidth: 0 }, this.refMap = i();
+    super(e19), this.state = { longitude: 0, latitude: 0, things: [...this.props.things], mapHeight: 0, mapWidth: 0 }, this.refMap = r();
   }
   calculateZoomLevel(e19) {
     var _a2;

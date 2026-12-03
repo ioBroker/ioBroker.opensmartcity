@@ -15,6 +15,9 @@
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Updated packages (axios, MUI, Vite, `@iobroker/gui-components`, `@iobroker/web-components` 0.8 and others)
+
 ### 0.4.3 (2026-12-03)
 - (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 - (@GermanBluefox) vis-2 widget: the reachability `status` of a station is no longer shown as the value "1" or "0"; a station that is not online gets a grey pin

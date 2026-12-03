@@ -479,7 +479,7 @@ ${n2.slice(0, 5).join(`
     return S.__FEDERATION__.__DEBUG_CONSTRUCTOR__;
   };
   ke = function(e2, t2 = o()) {
-    t2 && (S.__FEDERATION__.__DEBUG_CONSTRUCTOR__ = e2, S.__FEDERATION__.__DEBUG_CONSTRUCTOR_VERSION__ = `2.9.3`);
+    t2 && (S.__FEDERATION__.__DEBUG_CONSTRUCTOR__ = e2, S.__FEDERATION__.__DEBUG_CONSTRUCTOR_VERSION__ = `2.9.4`);
   };
   function O(e2, t2) {
     if (typeof t2 == `string`) {
@@ -537,7 +537,7 @@ ${n2.slice(0, 5).join(`
       let e3 = t2.values().next().value;
       e3 !== void 0 && t2.delete(e3);
     }
-  }, Ve = `[0-9A-Za-z-]+`, He = `(?:\\+(${Ve}(?:\\.${Ve})*))`, A = `0|[1-9]\\d*`, j = `[0-9]+`, Ue = `\\d*[a-zA-Z-][a-zA-Z0-9-]*`, We = `(?:${j}|${Ue})`, Ge = `(?:-?(${We}(?:\\.${We})*))`, Ke = `(?:${A}|${Ue})`, qe = `(?:-(${Ke}(?:\\.${Ke})*))`, Je = `${A}|x|X|\\*`, M = `[v=\\s]*(${Je})(?:\\.(${Je})(?:\\.(${Je})(?:${qe})?${He}?)?)?`, Ye = `^\\s*(${M})\\s+-\\s+(${M})\\s*$`, Xe = `[v=\\s]*${`(${j})\\.(${j})\\.(${j})`}${Ge}?${He}?`, Ze = `((?:<|>)?=?)`, Qe = `(\\s*)${Ze}\\s*(${Xe}|${M})`, $e = `(?:~>?)`, et = `(\\s*)${$e}\\s+`, tt = `(?:\\^)`, nt = `(\\s*)${tt}\\s+`, rt = `(<|>)?=?\\s*\\*`, it = `^${tt}${M}$`, at = `v?${`(${A})\\.(${A})\\.(${A})`}${qe}?${He}?`, ot = `^${$e}${M}$`, st = `^${Ze}\\s*${M}$`, ct = `^${Ze}\\s*(${at})$|^$`, lt = `^\\s*>=\\s*0.0.0\\s*$`;
+  }, Ve = `[0-9A-Za-z-]+`, He = `(?:\\+(${Ve}(?:\\.${Ve})*))`, A = `0|[1-9]\\d*`, j = `[0-9]+`, Ue = `\\d*[a-zA-Z-][a-zA-Z0-9-]*`, We = `(?:${j}|${Ue})`, Ge = `(?:-?(${We}(?:\\.${We})*))`, Ke = `(?:${A}|${Ue})`, qe = `(?:-(${Ke}(?:\\.${Ke})*))`, Je = `${A}|x|X|\\*`, M = `[v=\\s]*(${Je})(?:\\.(${Je})(?:\\.(${Je})(?:${qe})?${He}?)?)?`, Ye = `^\\s*(${M})\\s+-\\s+(${M})\\s*$`, Xe = `[v=\\s]*(${j})\\.(${j})\\.(${j})${Ge}?${He}?`, Ze = `((?:<|>)?=?)`, Qe = `(\\s*)${Ze}\\s*(${Xe}|${M})`, $e = `(?:~>?)`, et = `(\\s*)${$e}\\s+`, tt = `(?:\\^)`, nt = `(\\s*)${tt}\\s+`, rt = `(<|>)?=?\\s*\\*`, it = `^${tt}${M}$`, at = `v?(${A})\\.(${A})\\.(${A})${qe}?${He}?`, ot = `^${$e}${M}$`, st = `^${Ze}\\s*${M}$`, ct = `^${Ze}\\s*(${at})$|^$`, lt = `^\\s*>=\\s*0.0.0\\s*$`;
   function N(e2) {
     return new RegExp(e2);
   }
@@ -2949,7 +2949,7 @@ ${n2.slice(0, 5).join(`
         init: new Y(),
         beforeInitContainer: new Q(`beforeInitContainer`),
         initContainer: new Q(`initContainer`)
-      }), this.version = `2.9.3`, this.moduleCache = /* @__PURE__ */ new Map(), this.loaderHook = new J({
+      }), this.version = `2.9.4`, this.moduleCache = /* @__PURE__ */ new Map(), this.loaderHook = new J({
         getModuleInfo: new Y(),
         createScript: new Y(),
         createLink: new Y(),
