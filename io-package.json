@@ -14,10 +14,23 @@
       "uk": "OpenSmartCity FROST",
       "zh-cn": "OpenSmartCity FROST"
     },
-    "version": "0.4.2",
+    "version": "0.4.3",
     "compact": true,
     "nogit": true,
     "news": {
+      "0.4.3": {
+        "en": "Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`\nvis-2 widget: the reachability `status` of a station is no longer shown as the value \"1\" or \"0\"; a station that is not online gets a grey pin\nvis-2 widget: corrected the translations of the settings (\"Instance\", \"Without border\", \"Hide home\") in several languages",
+        "de": "Die Kurzform der Webkomponenten-Manifeste (Tag, Name, Symbol, Größe) wurde zu `common.WebComponents` hinzugefügt, sodass Hosts wie Aura die Komponenten vor der Adapterinstallation auflisten können; der Build schreibt es mit `iob-web-components sync-io-package`\nVis-2-Widget: Der Erreichbarkeitsstatus eines Senders wird nicht mehr als Wert „1“ oder „0“ angezeigt; kein Sender erhält einen grauen Pin\nVis-2-Widget: Die Einstellungen („Instanz“, „Ohne Rand“, „Hide Home“) in mehrere Sprachen korrigiert",
+        "ru": "Добавлена краткая форма манифестов веб-компонентов (тег, имя, значок, размер) в `Common.webcomponents`, чтобы такие хосты, как Aura, могли перечислять компоненты до установки адаптера; сборка записывает его с помощью `iob-web-components sync-io-package`\nвиджет vis-2: «статус» достижимости станции больше не отображается в виде значений «1» или «0»; станция, которая не подключена к сети, получает серый значок\nвиджет vis-2: исправлены переводы настроек («Instance», «Without border», «Hide home») на несколько языков",
+        "pt": "A forma abreviada dos manifestos de componentes web (tag, nome, ícone, tamanho) foi adicionada a `common.webComponents` para que hosts como o Aura possam listar os componentes antes da instalação do adaptador; a compilação grava com `iob-web-components sync-io-package`\nwidget vis-2: o `status` de acessibilidade de uma estação não é mais “1\" ou “0\"; uma estação que não está online ganha um pino cinza\nwidget vis-2: corrigiu as traduções dos ajustes (“Instância”, “Sem borda”, “Ocultar casa”) em vários idiomas",
+        "nl": "De korte vorm van de manifesten van de webcomponenten (tag, naam, pictogram, grootte) toegevoegd aan `Common.WebComponents`, zodat hosts zoals Aura de componenten kunnen opsommen voordat de adapter wordt geïnstalleerd; de build schrijft het met `iob-web-components sync-io-package`\nvis-2-widget: de bereikbaarheid van een station wordt niet langer weergegeven als de waarde „1\" of „0\"; een station dat niet online is, krijgt een grijze pin\nvis-2-widget: de vertalingen van de instellingen („Instance”, „Without border”, „Hide home”) in verschillende talen gecorrigeerd",
+        "fr": "Ajout de la forme abrégée des manifestes des composants Web (tag, nom, icône, taille) à « common.WebComponents », afin que des hôtes comme Aura puissent lister les composants avant d'installer l'adaptateur ; la version l'écrit avec « iob-web-components sync-io-package »\nwidget vis-2 : le « statut » d'accessibilité d'une station n'est plus indiqué par « 1 » ou « 0 » ; une station qui n'est pas en ligne reçoit une épingle grise\nwidget vis-2 : correction de la traduction des paramètres (« Instance », « Without border », « Hide home ») en plusieurs langues",
+        "it": "Aggiunto l'abbreviazione dei manifest dei componenti web (tag, nome, icona, dimensione) a Common.WebComponents, in modo che host come Aura possano elencare i componenti prima di installare l'adattatore\nwidget vis-2: lo «stato» di raggiungibilità di una stazione non è più indicato come «1\" o «0\"; una stazione non online riceve un pin grigio\nwidget vis-2: corretta la traduzione delle impostazioni («Istanza», «Senza bordi», «Nascondi casa») in varie lingue",
+        "es": "Ha añadido la forma abreviada de los manifiestos de componentes web (etiqueta, nombre, icono, tamaño) a `Common.WebComponents` para que hosts como Aura puedan enumerar los componentes antes de instalar el adaptador; la versión lo escribe con `iob-web-components sync-io-package`\nwidget vis-2: el «estado» de accesibilidad de una emisora ya no se muestra con el valor «1» o «0»; una emisora que no está en línea recibe un alfiler gris\nwidget vis-2: se corrigieron las traducciones de los ajustes («Instancia», «Sin borde», «Ocultar casa») en varios idiomas",
+        "pl": "Dodano krótką formę manifestów komponentów internetowych (tag, nazwa, ikona, rozmiar) do `common.webcomponents`, aby hosty takie jak Aura mogli wymienić komponenty przed zainstalowaniem adaptera; kompilacja zapisuje go za pomocą `iob-web-components sync-io-package`\nwidżet vis-2: „status” dostępności stacji nie jest już wyświetlany jako wartość „1” lub „0”; stacja, która nie jest online, otrzymuje szary pin\nwidżet vis-2: poprawiono tłumaczenia ustawień („Instancja”, „Bez obramowania”, „Ukryj dom”) w kilku językach",
+        "uk": "Додано коротку форму маніфестів веб-компонента (тег, ім'я, піктограма, розмір) до `Common.WebComponents`, щоб такі хости, як Aura, могли перелічити компоненти до встановлення адаптера; збірка записує його за допомогою `iob-web-components sync-io-package`\nвіджет vis-2: доступність `status` станції більше не відображається як значення «1\" або «0\"; станція, яка не працює, отримує сірий штифт\nвіджет vis-2: виправлено переклади налаштувань («Екземпляр», «Без кордону», «Приховати будинок») кількома мовами",
+        "zh-cn": "将 Web 组件清单（标签、名称、图标、大小）的简写形式添加到 `common.webComponents` 中，这样像 Aura 这样的主机就可以在安装适配器之前列出组件；该版本使用 `iob-web-components sync-io-package` 写入组件\nvis-2 控件：站的可达性 “状态” 不再显示为值 “1” 或 “0”；不在线的站点会获得灰色徽章\nvis-2 小工具：更正了几种语言的设置（“实例”、“无边框”、“隐藏主页”）的翻译"
+      },
       "0.4.2": {
         "en": "Removed the adapter from its own dependencies. It slipped into 0.4.1, which was therefore not published - this release brings its vis-2 widget fix",
         "de": "Hat den Adapter aus seinen Abhängigkeiten entfernt. Es kam zu 0.4.1, also nicht veröffentlicht — diese Version behebt das Vis-2-Widget",
@@ -95,19 +108,6 @@
         "pl": "Poprawiony link do odczytu\nPakiety zostały zaktualizowane",
         "uk": "Виправлено посилання для читання\nПакети оновлено",
         "zh-cn": "修正的读取链接\n软件包已更新"
-      },
-      "0.2.1": {
-        "en": "Corrected vis-2 widget",
-        "de": "Korrigiert vis-2 Widget",
-        "ru": "Исправлен виджет vis-2",
-        "pt": "Corrigido vis-2 widget",
-        "nl": "Vertaling:",
-        "fr": "Corrigé vis-2 widget",
-        "it": "Corretto vis-2 widget",
-        "es": "Corregido vis-2 widget",
-        "pl": "Poprawka wizowa 2",
-        "uk": "Corrected vis-2 віджет",
-        "zh-cn": "更正"
       }
     },
     "authors": [

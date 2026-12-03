@@ -15,8 +15,7 @@
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-
-### **WORK IN PROGRESS**
+### 0.4.3 (2026-12-03)
 - (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 - (@GermanBluefox) vis-2 widget: the reachability `status` of a station is no longer shown as the value "1" or "0"; a station that is not online gets a grey pin
 - (@GermanBluefox) vis-2 widget: corrected the translations of the settings ("Instance", "Without border", "Hide home") in several languages
@@ -40,12 +39,6 @@
 - (@GermanBluefox) Fixed: the `status` state of a station was never created
 - (@GermanBluefox) Fixed: the list of stations in the settings stayed empty until the adapter restart, when the FROST server was not reachable at the start
 - (@GermanBluefox) Fixed: the city selector in the settings showed nothing
-
-### 0.2.3 (2026-10-14)
-- (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
-- (@GermanBluefox) Adapter requires node.js >= 22 and admin >= 7.6.17 now
-- (@GermanBluefox) Fixed the crash when the FROST server returns its data in several pages
-- (@GermanBluefox) Updated packages, migrated to ESLint 9, added the standard tests (they run on Windows and macOS too)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
