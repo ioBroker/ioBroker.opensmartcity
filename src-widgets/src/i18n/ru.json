@@ -1,7 +1,7 @@
 {
   "set_label": "Open Smart City",
   "OpenSmartCityMap": "Open Smart City Карта",
-  "without_card": "Без границы",
+  "without_card": "Без рамки",
   "name": "Название виджета",
   "instance": "Экземпляр",
   "hide_home": "Скрыть дом",

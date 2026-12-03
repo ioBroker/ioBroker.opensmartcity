@@ -1,9 +1,9 @@
 {
   "set_label": "Open Smart City",
   "OpenSmartCityMap": "Open Smart City Map",
-  "without_card": "Zonder grens",
+  "without_card": "Zonder rand",
   "name": "Widgettitel",
-  "instance": "Voorbeeld",
-  "hide_home": "Verberg huis",
+  "instance": "Instantie",
+  "hide_home": "Thuis verbergen",
   "zoom_level": "Zoomniveau"
 }

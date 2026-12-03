@@ -1,27 +1,24 @@
 const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./emotion-use-insertion-effect-with-fallbacks.browser.esm-jfi7rFoq.js","./react.production-bRM3YpDs.js","./react-dom-7Rt-3LJN.js"])))=>i.map(i=>d[i]);
-import {n as e} from "./rolldown-runtime-XKyaHtl9.js";
-import {t} from "./vite-preload-helper-DclECHGd.js";
+import { n as e } from "./rolldown-runtime-XKyaHtl9.js";
+import { t } from "./vite-preload-helper-DclECHGd.js";
 let Al, _e, L, au, iu, le, ue, ye, Dl, yl, cu, xe, d, I, z, re, M, Ou, T, uu, D, O, w, j, ju, El, S, C, A, Bu, ku, k, Vu, bu, $u, E, N, R, F, P, me;
 let __tla = (async () => {
   var _a2, _b, _c2, _d, _e2, _f, _g, _h, _i2, _j, _k, _l2, _m, _n2, _o2, _p;
   let n, r, i, a, ee, te, o, ne, s, c, ie;
   n = (e2, t2) => {
     let n2 = e2[t2.canonical];
-    if (n2 !== void 0)
-      return n2;
+    if (n2 !== void 0) return n2;
     let r2 = t2.aliases || [];
     for (let n3 of r2) {
-      if (!Object.prototype.hasOwnProperty.call(e2, n3))
-        continue;
+      if (!Object.prototype.hasOwnProperty.call(e2, n3)) continue;
       let r3 = e2[n3];
-      if (r3 !== void 0)
-        return e2[t2.canonical] = r3, r3;
+      if (r3 !== void 0) return e2[t2.canonical] = r3, r3;
     }
   };
-  r = Symbol.for(`module-federation.shared-cache-listeners`);
+  r = /* @__PURE__ */ Symbol.for(`module-federation.shared-cache-listeners`);
   i = (e2) => {
     let t2 = e2[r];
-    return t2 === void 0 && (t2 = Object.create(null), Object.defineProperty(e2, r, {
+    return t2 === void 0 && (t2 = /* @__PURE__ */ Object.create(null), Object.defineProperty(e2, r, {
       value: t2,
       enumerable: false,
       configurable: false,
@@ -31,12 +28,12 @@ let __tla = (async () => {
   a = (e2, t2, n2) => {
     var _a3;
     let r2 = i(e2);
-    (r2[_a3 = t2.canonical] || (r2[_a3] = new Set())).add(n2);
+    (r2[_a3 = t2.canonical] || (r2[_a3] = /* @__PURE__ */ new Set())).add(n2);
   };
-  ee = Symbol.for(`module-federation.shared-cache-owners`);
+  ee = /* @__PURE__ */ Symbol.for(`module-federation.shared-cache-owners`);
   te = (e2) => {
     let t2 = e2[ee];
-    return t2 === void 0 && (t2 = Object.create(null), Object.defineProperty(e2, ee, {
+    return t2 === void 0 && (t2 = /* @__PURE__ */ Object.create(null), Object.defineProperty(e2, ee, {
       value: t2,
       enumerable: false,
       configurable: false,
@@ -46,55 +43,47 @@ let __tla = (async () => {
   o = (e2) => {
     let t2 = [
       e2,
-      e2?.default
+      e2 == null ? void 0 : e2.default
     ];
-    for (let e3 of t2)
-      if (e3 && typeof e3 == `object`) {
-        for (let t3 of [
-          `__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE`,
-          `__TEST_INTERNALS`,
-          `__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED`
-        ]) {
-          let n2 = e3[t3];
-          if (n2 && typeof n2 == `object`)
-            return {
-              internals: n2
-            };
-        }
-        if (typeof e3.useState == `function`)
-          return {
-            hook: e3.useState
-          };
+    for (let e3 of t2) if (e3 && typeof e3 == `object`) {
+      for (let t3 of [
+        `__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE`,
+        `__TEST_INTERNALS`,
+        `__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED`
+      ]) {
+        let n2 = e3[t3];
+        if (n2 && typeof n2 == `object`) return {
+          internals: n2
+        };
       }
+      if (typeof e3.useState == `function`) return {
+        hook: e3.useState
+      };
+    }
   };
   ne = (e2, t2) => {
-    if (e2 === t2)
-      return true;
+    if (e2 === t2) return true;
     let n2 = o(e2), r2 = o(t2);
-    if (!n2 || !r2)
-      return false;
+    if (!n2 || !r2) return false;
     let i2 = n2.internals, a2 = r2.internals;
     return i2 !== void 0 || a2 !== void 0 ? i2 !== void 0 && i2 === a2 : typeof n2.hook == `function` && n2.hook === r2.hook;
   };
   s = (e2, t2, i2, a2) => {
+    var _a3;
     let o2 = n(e2, t2);
-    if (o2 !== void 0 && ne(o2, i2))
-      return i2;
+    if (o2 !== void 0 && ne(o2, i2)) return i2;
     e2[t2.canonical] = i2;
     let s2 = t2.aliases || [];
-    for (let t3 of s2)
-      Object.defineProperty(e2, t3, {
-        value: i2,
-        enumerable: true,
-        configurable: true,
-        writable: true
-      });
+    for (let t3 of s2) Object.defineProperty(e2, t3, {
+      value: i2,
+      enumerable: true,
+      configurable: true,
+      writable: true
+    });
     let re2 = e2[ee];
     a2 === void 0 ? re2 && delete re2[t2.canonical] : te(e2)[t2.canonical] = a2;
-    let c2 = e2[r]?.[t2.canonical];
-    if (c2)
-      for (let e3 of c2)
-        e3(i2);
+    let c2 = (_a3 = e2[r]) == null ? void 0 : _a3[t2.canonical];
+    if (c2) for (let e3 of c2) e3(i2);
     return i2;
   };
   re = e({
@@ -140,25 +129,22 @@ let __tla = (async () => {
     };
     return e2.then(n2, n2), e2;
   };
-  for (let e2 of Object.keys(u.share))
-    if (e2.startsWith(`default:`)) {
-      let t2 = e2.slice(8);
-      u.share[t2] === void 0 && (u.share[t2] = u.share[e2]);
-    } else if (!e2.includes(`:`)) {
-      let t2 = `default:` + e2;
-      u.share[t2] === void 0 && (u.share[t2] = u.share[e2]);
-    }
+  for (let e2 of Object.keys(u.share)) if (e2.startsWith(`default:`)) {
+    let t2 = e2.slice(8);
+    u.share[t2] === void 0 && (u.share[t2] = u.share[e2]);
+  } else if (!e2.includes(`:`)) {
+    let t2 = `default:` + e2;
+    u.share[t2] === void 0 && (u.share[t2] = u.share[e2]);
+  }
   let se, ce, de, fe, pe, he, ge, ve, be, f;
   se = (e2) => {
     let t2 = (() => {
       let t3 = e2;
       for (let e3 = 0; e3 < 5; e3++) {
-        let e4 = t3?.default;
-        if (!e4 || typeof e4 != `object`)
-          break;
+        let e4 = t3 == null ? void 0 : t3.default;
+        if (!e4 || typeof e4 != `object`) break;
         let n2 = Object.keys(t3).filter((e5) => e5 !== "default").map((e5) => t3[e5]);
-        if (n2.length > 0 && n2.some((e5) => e5 !== void 0))
-          break;
+        if (n2.length > 0 && n2.some((e5) => e5 !== void 0)) break;
         t3 = e4;
       }
       return t3;
@@ -186,20 +172,18 @@ let __tla = (async () => {
       aliases: [
         `@emotion/react`
       ]
-    }), p !== void 0)
-      f(p);
-    else
-      return t(() => import("./_virtual_mf___mfe_internal__opensmartcity__mf_owner__135060680301585__prebuild___mf_0_emotion_mf_1_react__prebuild__-Cr1oGvZT.js").then(async (m2) => {
-        await m2.__tla;
-        return m2;
-      }).then((e2) => {
-        p = se(e2), s(u.share, {
-          canonical: `default:@emotion/react`,
-          aliases: [
-            `@emotion/react`
-          ]
-        }, p, `opensmartcity`);
-      }), __vite__mapDeps([0]), import.meta.url);
+    }), p !== void 0) f(p);
+    else return t(() => import("./_virtual_mf___mfe_internal__opensmartcity__mf_owner__135060680301585__prebuild___mf_0_emotion_mf_1_react__prebuild__-Cr1oGvZT.js").then(async (m2) => {
+      await m2.__tla;
+      return m2;
+    }).then((e2) => {
+      p = se(e2), s(u.share, {
+        canonical: `default:@emotion/react`,
+        aliases: [
+          `@emotion/react`
+        ]
+      }, p, `opensmartcity`);
+    }), __vite__mapDeps([0]), import.meta.url);
   })) : f(p);
   let Se, Ce;
   xe = e({
@@ -706,24 +690,21 @@ let __tla = (async () => {
     };
     return e2.then(n2, n2), e2;
   };
-  for (let e2 of Object.keys(h.share))
-    if (e2.startsWith(`default:`)) {
-      let t2 = e2.slice(8);
-      h.share[t2] === void 0 && (h.share[t2] = h.share[e2]);
-    } else if (!e2.includes(`:`)) {
-      let t2 = `default:` + e2;
-      h.share[t2] === void 0 && (h.share[t2] = h.share[e2]);
-    }
+  for (let e2 of Object.keys(h.share)) if (e2.startsWith(`default:`)) {
+    let t2 = e2.slice(8);
+    h.share[t2] === void 0 && (h.share[t2] = h.share[e2]);
+  } else if (!e2.includes(`:`)) {
+    let t2 = `default:` + e2;
+    h.share[t2] === void 0 && (h.share[t2] = h.share[e2]);
+  }
   var Ee = (e2) => {
     let t2 = (() => {
       let t3 = e2;
       for (let e3 = 0; e3 < 5; e3++) {
-        let e4 = t3?.default;
-        if (!e4 || typeof e4 != `object`)
-          break;
+        let e4 = t3 == null ? void 0 : t3.default;
+        if (!e4 || typeof e4 != `object`) break;
         let n2 = Object.keys(t3).filter((e5) => e5 !== "default").map((e5) => t3[e5]);
-        if (n2.length > 0 && n2.some((e5) => e5 !== void 0))
-          break;
+        if (n2.length > 0 && n2.some((e5) => e5 !== void 0)) break;
         t3 = e4;
       }
       return t3;
@@ -750,20 +731,18 @@ let __tla = (async () => {
       aliases: [
         `@mui/material`
       ]
-    }), g !== void 0)
-      vl(g);
-    else
-      return t(() => import("./_virtual_mf___mfe_internal__opensmartcity__mf_owner__135060680301585__prebuild___mf_0_mui_mf_1_material__prebuild__-B4uNIcTr.js").then(async (m2) => {
-        await m2.__tla;
-        return m2;
-      }).then((e2) => {
-        g = Ee(e2), s(h.share, {
-          canonical: `default:@mui/material`,
-          aliases: [
-            `@mui/material`
-          ]
-        }, g, `opensmartcity`);
-      }), __vite__mapDeps([0]), import.meta.url);
+    }), g !== void 0) vl(g);
+    else return t(() => import("./_virtual_mf___mfe_internal__opensmartcity__mf_owner__135060680301585__prebuild___mf_0_mui_mf_1_material__prebuild__-B4uNIcTr.js").then(async (m2) => {
+      await m2.__tla;
+      return m2;
+    }).then((e2) => {
+      g = Ee(e2), s(h.share, {
+        canonical: `default:@mui/material`,
+        aliases: [
+          `@mui/material`
+        ]
+      }, g, `opensmartcity`);
+    }), __vite__mapDeps([0]), import.meta.url);
   })) : vl(g);
   let bl, xl;
   yl = e({
@@ -799,25 +778,22 @@ let __tla = (async () => {
     };
     return e2.then(n2, n2), e2;
   };
-  for (let e2 of Object.keys(v.share))
-    if (e2.startsWith(`default:`)) {
-      let t2 = e2.slice(8);
-      v.share[t2] === void 0 && (v.share[t2] = v.share[e2]);
-    } else if (!e2.includes(`:`)) {
-      let t2 = `default:` + e2;
-      v.share[t2] === void 0 && (v.share[t2] = v.share[e2]);
-    }
+  for (let e2 of Object.keys(v.share)) if (e2.startsWith(`default:`)) {
+    let t2 = e2.slice(8);
+    v.share[t2] === void 0 && (v.share[t2] = v.share[e2]);
+  } else if (!e2.includes(`:`)) {
+    let t2 = `default:` + e2;
+    v.share[t2] === void 0 && (v.share[t2] = v.share[e2]);
+  }
   let wl, Tl, Ol, kl;
   wl = (e2) => {
     let t2 = (() => {
       let t3 = e2;
       for (let e3 = 0; e3 < 5; e3++) {
-        let e4 = t3?.default;
-        if (!e4 || typeof e4 != `object`)
-          break;
+        let e4 = t3 == null ? void 0 : t3.default;
+        if (!e4 || typeof e4 != `object`) break;
         let n2 = Object.keys(t3).filter((e5) => e5 !== "default").map((e5) => t3[e5]);
-        if (n2.length > 0 && n2.some((e5) => e5 !== void 0))
-          break;
+        if (n2.length > 0 && n2.some((e5) => e5 !== void 0)) break;
         t3 = e4;
       }
       return t3;
@@ -845,20 +821,18 @@ let __tla = (async () => {
       aliases: [
         `@mui/private-theming`
       ]
-    }), y !== void 0)
-      kl(y);
-    else
-      return t(() => import("./_virtual_mf___mfe_internal__opensmartcity__mf_owner__135060680301585__prebuild___mf_0_mui_mf_1_private_mf_2_theming__prebuild__-YiCEpabZ.js").then(async (m2) => {
-        await m2.__tla;
-        return m2;
-      }).then((e2) => {
-        y = wl(e2), s(v.share, {
-          canonical: `default:@mui/private-theming`,
-          aliases: [
-            `@mui/private-theming`
-          ]
-        }, y, `opensmartcity`);
-      }), [], import.meta.url);
+    }), y !== void 0) kl(y);
+    else return t(() => import("./_virtual_mf___mfe_internal__opensmartcity__mf_owner__135060680301585__prebuild___mf_0_mui_mf_1_private_mf_2_theming__prebuild__-YiCEpabZ.js").then(async (m2) => {
+      await m2.__tla;
+      return m2;
+    }).then((e2) => {
+      y = wl(e2), s(v.share, {
+        canonical: `default:@mui/private-theming`,
+        aliases: [
+          `@mui/private-theming`
+        ]
+      }, y, `opensmartcity`);
+    }), [], import.meta.url);
   })) : kl(y);
   let jl, Ml;
   Al = e({
@@ -935,25 +909,22 @@ let __tla = (async () => {
     };
     return e2.then(n2, n2), e2;
   };
-  for (let e2 of Object.keys(x.share))
-    if (e2.startsWith(`default:`)) {
-      let t2 = e2.slice(8);
-      x.share[t2] === void 0 && (x.share[t2] = x.share[e2]);
-    } else if (!e2.includes(`:`)) {
-      let t2 = `default:` + e2;
-      x.share[t2] === void 0 && (x.share[t2] = x.share[e2]);
-    }
+  for (let e2 of Object.keys(x.share)) if (e2.startsWith(`default:`)) {
+    let t2 = e2.slice(8);
+    x.share[t2] === void 0 && (x.share[t2] = x.share[e2]);
+  } else if (!e2.includes(`:`)) {
+    let t2 = `default:` + e2;
+    x.share[t2] === void 0 && (x.share[t2] = x.share[e2]);
+  }
   let Fl, Il, Ll, Rl, zl, Bl, Vl, Hl, Ul, Wl, Gl, Kl, ql, Jl, Yl, Xl, Zl, Ql, $l, eu, tu, nu, ru, ou, su, lu;
   Fl = (e2) => {
     let t2 = (() => {
       let t3 = e2;
       for (let e3 = 0; e3 < 5; e3++) {
-        let e4 = t3?.default;
-        if (!e4 || typeof e4 != `object`)
-          break;
+        let e4 = t3 == null ? void 0 : t3.default;
+        if (!e4 || typeof e4 != `object`) break;
         let n2 = Object.keys(t3).filter((e5) => e5 !== "default").map((e5) => t3[e5]);
-        if (n2.length > 0 && n2.some((e5) => e5 !== void 0))
-          break;
+        if (n2.length > 0 && n2.some((e5) => e5 !== void 0)) break;
         t3 = e4;
       }
       return t3;
@@ -981,20 +952,18 @@ let __tla = (async () => {
       aliases: [
         `react`
       ]
-    }), B !== void 0)
-      lu(B);
-    else
-      return t(() => import("./_virtual_mf___mfe_internal__opensmartcity__mf_owner__135060680301585__prebuild__react__prebuild__-1xMCno8k.js").then(async (m2) => {
-        await m2.__tla;
-        return m2;
-      }).then((e2) => {
-        B = Fl(e2), s(x.share, {
-          canonical: `default:react`,
-          aliases: [
-            `react`
-          ]
-        }, B, `opensmartcity`);
-      }), __vite__mapDeps([1]), import.meta.url);
+    }), B !== void 0) lu(B);
+    else return t(() => import("./_virtual_mf___mfe_internal__opensmartcity__mf_owner__135060680301585__prebuild__react__prebuild__-1xMCno8k.js").then(async (m2) => {
+      await m2.__tla;
+      return m2;
+    }).then((e2) => {
+      B = Fl(e2), s(x.share, {
+        canonical: `default:react`,
+        aliases: [
+          `react`
+        ]
+      }, B, `opensmartcity`);
+    }), __vite__mapDeps([1]), import.meta.url);
   })) : lu(B);
   let du, fu;
   uu = e({
@@ -1029,24 +998,21 @@ let __tla = (async () => {
     };
     return e2.then(n2, n2), e2;
   };
-  for (let e2 of Object.keys(H.share))
-    if (e2.startsWith(`default:`)) {
-      let t2 = e2.slice(8);
-      H.share[t2] === void 0 && (H.share[t2] = H.share[e2]);
-    } else if (!e2.includes(`:`)) {
-      let t2 = `default:` + e2;
-      H.share[t2] === void 0 && (H.share[t2] = H.share[e2]);
-    }
+  for (let e2 of Object.keys(H.share)) if (e2.startsWith(`default:`)) {
+    let t2 = e2.slice(8);
+    H.share[t2] === void 0 && (H.share[t2] = H.share[e2]);
+  } else if (!e2.includes(`:`)) {
+    let t2 = `default:` + e2;
+    H.share[t2] === void 0 && (H.share[t2] = H.share[e2]);
+  }
   var hu = (e2) => {
     let t2 = (() => {
       let t3 = e2;
       for (let e3 = 0; e3 < 5; e3++) {
-        let e4 = t3?.default;
-        if (!e4 || typeof e4 != `object`)
-          break;
+        let e4 = t3 == null ? void 0 : t3.default;
+        if (!e4 || typeof e4 != `object`) break;
         let n2 = Object.keys(t3).filter((e5) => e5 !== "default").map((e5) => t3[e5]);
-        if (n2.length > 0 && n2.some((e5) => e5 !== void 0))
-          break;
+        if (n2.length > 0 && n2.some((e5) => e5 !== void 0)) break;
         t3 = e4;
       }
       return t3;
@@ -1073,20 +1039,18 @@ let __tla = (async () => {
       aliases: [
         `react/jsx-dev-runtime`
       ]
-    }), U !== void 0)
-      yu(U);
-    else
-      return t(() => import("./_virtual_mf___mfe_internal__opensmartcity__mf_owner__135060680301585__prebuild__react_mf_1_jsx_mf_2_dev_mf_2_runtime__prebuild__-h2ezph5B.js").then(async (m2) => {
-        await m2.__tla;
-        return m2;
-      }).then((e2) => {
-        U = hu(e2), s(H.share, {
-          canonical: `default:react/jsx-dev-runtime`,
-          aliases: [
-            `react/jsx-dev-runtime`
-          ]
-        }, U, `opensmartcity`);
-      }), [], import.meta.url);
+    }), U !== void 0) yu(U);
+    else return t(() => import("./_virtual_mf___mfe_internal__opensmartcity__mf_owner__135060680301585__prebuild__react_mf_1_jsx_mf_2_dev_mf_2_runtime__prebuild__-h2ezph5B.js").then(async (m2) => {
+      await m2.__tla;
+      return m2;
+    }).then((e2) => {
+      U = hu(e2), s(H.share, {
+        canonical: `default:react/jsx-dev-runtime`,
+        aliases: [
+          `react/jsx-dev-runtime`
+        ]
+      }, U, `opensmartcity`);
+    }), [], import.meta.url);
   })) : yu(U);
   let xu, Su;
   bu = e({
@@ -1122,25 +1086,22 @@ let __tla = (async () => {
     };
     return e2.then(n2, n2), e2;
   };
-  for (let e2 of Object.keys(G.share))
-    if (e2.startsWith(`default:`)) {
-      let t2 = e2.slice(8);
-      G.share[t2] === void 0 && (G.share[t2] = G.share[e2]);
-    } else if (!e2.includes(`:`)) {
-      let t2 = `default:` + e2;
-      G.share[t2] === void 0 && (G.share[t2] = G.share[e2]);
-    }
+  for (let e2 of Object.keys(G.share)) if (e2.startsWith(`default:`)) {
+    let t2 = e2.slice(8);
+    G.share[t2] === void 0 && (G.share[t2] = G.share[e2]);
+  } else if (!e2.includes(`:`)) {
+    let t2 = `default:` + e2;
+    G.share[t2] === void 0 && (G.share[t2] = G.share[e2]);
+  }
   let Tu, Eu, Du, Au;
   Tu = (e2) => {
     let t2 = (() => {
       let t3 = e2;
       for (let e3 = 0; e3 < 5; e3++) {
-        let e4 = t3?.default;
-        if (!e4 || typeof e4 != `object`)
-          break;
+        let e4 = t3 == null ? void 0 : t3.default;
+        if (!e4 || typeof e4 != `object`) break;
         let n2 = Object.keys(t3).filter((e5) => e5 !== "default").map((e5) => t3[e5]);
-        if (n2.length > 0 && n2.some((e5) => e5 !== void 0))
-          break;
+        if (n2.length > 0 && n2.some((e5) => e5 !== void 0)) break;
         t3 = e4;
       }
       return t3;
@@ -1168,20 +1129,18 @@ let __tla = (async () => {
       aliases: [
         `react/jsx-runtime`
       ]
-    }), K !== void 0)
-      Au(K);
-    else
-      return t(() => import("./_virtual_mf___mfe_internal__opensmartcity__mf_owner__135060680301585__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__-C28puaFD.js").then(async (m2) => {
-        await m2.__tla;
-        return m2;
-      }).then((e2) => {
-        K = Tu(e2), s(G.share, {
-          canonical: `default:react/jsx-runtime`,
-          aliases: [
-            `react/jsx-runtime`
-          ]
-        }, K, `opensmartcity`);
-      }), [], import.meta.url);
+    }), K !== void 0) Au(K);
+    else return t(() => import("./_virtual_mf___mfe_internal__opensmartcity__mf_owner__135060680301585__prebuild__react_mf_1_jsx_mf_2_runtime__prebuild__-C28puaFD.js").then(async (m2) => {
+      await m2.__tla;
+      return m2;
+    }).then((e2) => {
+      K = Tu(e2), s(G.share, {
+        canonical: `default:react/jsx-runtime`,
+        aliases: [
+          `react/jsx-runtime`
+        ]
+      }, K, `opensmartcity`);
+    }), [], import.meta.url);
   })) : Au(K);
   let Mu, Nu;
   ju = e({
@@ -1229,25 +1188,22 @@ let __tla = (async () => {
     };
     return e2.then(n2, n2), e2;
   };
-  for (let e2 of Object.keys(J.share))
-    if (e2.startsWith(`default:`)) {
-      let t2 = e2.slice(8);
-      J.share[t2] === void 0 && (J.share[t2] = J.share[e2]);
-    } else if (!e2.includes(`:`)) {
-      let t2 = `default:` + e2;
-      J.share[t2] === void 0 && (J.share[t2] = J.share[e2]);
-    }
+  for (let e2 of Object.keys(J.share)) if (e2.startsWith(`default:`)) {
+    let t2 = e2.slice(8);
+    J.share[t2] === void 0 && (J.share[t2] = J.share[e2]);
+  } else if (!e2.includes(`:`)) {
+    let t2 = `default:` + e2;
+    J.share[t2] === void 0 && (J.share[t2] = J.share[e2]);
+  }
   let Iu, Lu, Ru, zu, Hu, Uu, Wu, Gu, Ku, qu, Ju, Yu, Xu, Zu, Qu, Y;
   Iu = (e2) => {
     let t2 = (() => {
       let t3 = e2;
       for (let e3 = 0; e3 < 5; e3++) {
-        let e4 = t3?.default;
-        if (!e4 || typeof e4 != `object`)
-          break;
+        let e4 = t3 == null ? void 0 : t3.default;
+        if (!e4 || typeof e4 != `object`) break;
         let n2 = Object.keys(t3).filter((e5) => e5 !== "default").map((e5) => t3[e5]);
-        if (n2.length > 0 && n2.some((e5) => e5 !== void 0))
-          break;
+        if (n2.length > 0 && n2.some((e5) => e5 !== void 0)) break;
         t3 = e4;
       }
       return t3;
@@ -1275,20 +1231,18 @@ let __tla = (async () => {
       aliases: [
         `react-dom`
       ]
-    }), X !== void 0)
-      Y(X);
-    else
-      return t(() => import("./_virtual_mf___mfe_internal__opensmartcity__mf_owner__135060680301585__prebuild__react_mf_2_dom__prebuild__-VNyph6pn.js").then(async (m2) => {
-        await m2.__tla;
-        return m2;
-      }).then((e2) => {
-        X = Iu(e2), s(J.share, {
-          canonical: `default:react-dom`,
-          aliases: [
-            `react-dom`
-          ]
-        }, X, `opensmartcity`);
-      }), __vite__mapDeps([2,1]), import.meta.url);
+    }), X !== void 0) Y(X);
+    else return t(() => import("./_virtual_mf___mfe_internal__opensmartcity__mf_owner__135060680301585__prebuild__react_mf_2_dom__prebuild__-VNyph6pn.js").then(async (m2) => {
+      await m2.__tla;
+      return m2;
+    }).then((e2) => {
+      X = Iu(e2), s(J.share, {
+        canonical: `default:react-dom`,
+        aliases: [
+          `react-dom`
+        ]
+      }, X, `opensmartcity`);
+    }), __vite__mapDeps([2,1]), import.meta.url);
   })) : Y(X);
   let ed, td;
   $u = e({
@@ -1324,24 +1278,21 @@ let __tla = (async () => {
     };
     return e2.then(n2, n2), e2;
   };
-  for (let e2 of Object.keys(Q.share))
-    if (e2.startsWith(`default:`)) {
-      let t2 = e2.slice(8);
-      Q.share[t2] === void 0 && (Q.share[t2] = Q.share[e2]);
-    } else if (!e2.includes(`:`)) {
-      let t2 = `default:` + e2;
-      Q.share[t2] === void 0 && (Q.share[t2] = Q.share[e2]);
-    }
+  for (let e2 of Object.keys(Q.share)) if (e2.startsWith(`default:`)) {
+    let t2 = e2.slice(8);
+    Q.share[t2] === void 0 && (Q.share[t2] = Q.share[e2]);
+  } else if (!e2.includes(`:`)) {
+    let t2 = `default:` + e2;
+    Q.share[t2] === void 0 && (Q.share[t2] = Q.share[e2]);
+  }
   var id = (e2) => {
     let t2 = (() => {
       let t3 = e2;
       for (let e3 = 0; e3 < 5; e3++) {
-        let e4 = t3?.default;
-        if (!e4 || typeof e4 != `object`)
-          break;
+        let e4 = t3 == null ? void 0 : t3.default;
+        if (!e4 || typeof e4 != `object`) break;
         let n2 = Object.keys(t3).filter((e5) => e5 !== "default").map((e5) => t3[e5]);
-        if (n2.length > 0 && n2.some((e5) => e5 !== void 0))
-          break;
+        if (n2.length > 0 && n2.some((e5) => e5 !== void 0)) break;
         t3 = e4;
       }
       return t3;
@@ -1368,20 +1319,18 @@ let __tla = (async () => {
       aliases: [
         `react-dom/client`
       ]
-    }), $ !== void 0)
-      ld($);
-    else
-      return t(() => import("./_virtual_mf___mfe_internal__opensmartcity__mf_owner__135060680301585__prebuild__react_mf_2_dom_mf_1_client__prebuild__-c8HVDNK5.js").then(async (m2) => {
-        await m2.__tla;
-        return m2;
-      }).then((e2) => {
-        $ = id(e2), s(Q.share, {
-          canonical: `default:react-dom/client`,
-          aliases: [
-            `react-dom/client`
-          ]
-        }, $, `opensmartcity`);
-      }), __vite__mapDeps([2,1]), import.meta.url);
+    }), $ !== void 0) ld($);
+    else return t(() => import("./_virtual_mf___mfe_internal__opensmartcity__mf_owner__135060680301585__prebuild__react_mf_2_dom_mf_1_client__prebuild__-c8HVDNK5.js").then(async (m2) => {
+      await m2.__tla;
+      return m2;
+    }).then((e2) => {
+      $ = id(e2), s(Q.share, {
+        canonical: `default:react-dom/client`,
+        aliases: [
+          `react-dom/client`
+        ]
+      }, $, `opensmartcity`);
+    }), __vite__mapDeps([2,1]), import.meta.url);
   })) : ld($);
 })();
 export {

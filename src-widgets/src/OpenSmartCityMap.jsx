@@ -3,6 +3,9 @@ import PropTypes from 'prop-types';
 
 import Map from './components/Map';
 
+/** The state of a thing that tells whether the FROST server reports it as online (role `indicator.reachable`) */
+const STATUS = 'status';
+
 class OpenSmartCityMap extends window.visRxWidget {
     constructor(props) {
         super(props);
@@ -69,18 +72,30 @@ class OpenSmartCityMap extends window.visRxWidget {
         return OpenSmartCityMap.getWidgetInfo();
     }
 
-    static buildPoints(things, dataStreams, values) {
+    /**
+     * The stations to show: the channels with a location, with their data streams and whether they are online
+     *
+     * @param {Record<string, ioBroker.ChannelObject>} things the channels of the instance
+     * @param {Record<string, ioBroker.StateObject>} dataStreams the states of the instance
+     * @param {Record<string, ioBroker.State>} values the values of the states
+     * @param {string} lang the language of the names
+     */
+    static buildPoints(things, dataStreams, values, lang) {
         return Object.keys(things).map(id => {
             const obj = things[id];
             if (!obj.native || !obj.native.coordinates || !obj.native.coordinates.length) {
                 return null;
             }
+            // `<thing>.status` is no measured value, but whether the FROST server reports the station as online
+            const statusId = `${id}.${STATUS}`;
+            const status = values[statusId]?.val;
             return {
                 longitude: obj.native.coordinates[0],
                 latitude: obj.native.coordinates[1],
-                name: obj.common.name && typeof obj.common.name === 'object' ? (obj.common.name[this.props.context.lang] || obj.common.name.en) : (obj.common.name || ''),
-                description: obj.common.desc && typeof obj.common.desc === 'object' ? (obj.common.desc[this.props.context.lang] || obj.common.desc.en) : (obj.common.desc || ''),
-                dataStreams: Object.keys(dataStreams).filter(dsId => dsId.startsWith(`${id}.`)).map(dsId => ({
+                name: obj.common.name && typeof obj.common.name === 'object' ? (obj.common.name[lang] || obj.common.name.en) : (obj.common.name || ''),
+                description: obj.common.desc && typeof obj.common.desc === 'object' ? (obj.common.desc[lang] || obj.common.desc.en) : (obj.common.desc || ''),
+                online: status === undefined || status === null ? null : !!status,
+                dataStreams: Object.keys(dataStreams).filter(dsId => dsId.startsWith(`${id}.`) && dsId !== statusId).map(dsId => ({
                     id: dsId.split('.').pop(),
                     name: dataStreams[dsId].common.name,
                     description: dataStreams[dsId].common.desc,
@@ -96,7 +111,7 @@ class OpenSmartCityMap extends window.visRxWidget {
         values[id] = state;
         this.setState({
             values,
-            points: OpenSmartCityMap.buildPoints(this.state.things, this.state.dataStreams, values),
+            points: OpenSmartCityMap.buildPoints(this.state.things, this.state.dataStreams, values, this.props.context.lang),
         });
     };
 
@@ -118,7 +133,7 @@ class OpenSmartCityMap extends window.visRxWidget {
                 things,
                 values,
                 dataStreams,
-                points: OpenSmartCityMap.buildPoints(things, dataStreams, values),
+                points: OpenSmartCityMap.buildPoints(things, dataStreams, values, this.props.context.lang),
             }, async () => {
                 await this.props.context.socket.subscribeObject(this.subscribed, this.onPointsChanged);
                 await this.props.context.socket.subscribeState(this.subscribed, this.onDataUpdated);
@@ -142,14 +157,14 @@ class OpenSmartCityMap extends window.visRxWidget {
                 delete things[id];
                 this.setState({
                     things,
-                    points: OpenSmartCityMap.buildPoints(things, this.state.dataStreams, this.state.values),
+                    points: OpenSmartCityMap.buildPoints(things, this.state.dataStreams, this.state.values, this.props.context.lang),
                 });
             } else if (this.state.dataStreams[id]) {
                 const dataStreams = { ...this.state.dataStreams };
                 delete dataStreams[id];
                 this.setState({
                     dataStreams,
-                    points: OpenSmartCityMap.buildPoints(this.state.things, dataStreams, this.state.values),
+                    points: OpenSmartCityMap.buildPoints(this.state.things, dataStreams, this.state.values, this.props.context.lang),
                 });
             }
         } else if (obj.type === 'channel') {
@@ -157,14 +172,14 @@ class OpenSmartCityMap extends window.visRxWidget {
             things[id] = obj;
             this.setState({
                 things,
-                points: OpenSmartCityMap.buildPoints(things, this.state.dataStreams, this.state.values),
+                points: OpenSmartCityMap.buildPoints(things, this.state.dataStreams, this.state.values, this.props.context.lang),
             });
         } else if (obj.type === 'state') {
             const dataStreams = { ...this.state.dataStreams };
             dataStreams[id] = obj;
             this.setState({
                 dataStreams,
-                points: OpenSmartCityMap.buildPoints(this.state.things, dataStreams, this.state.values),
+                points: OpenSmartCityMap.buildPoints(this.state.things, dataStreams, this.state.values, this.props.context.lang),
             });
         }
     };
