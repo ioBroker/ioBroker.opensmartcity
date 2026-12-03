@@ -14,10 +14,23 @@
       "uk": "OpenSmartCity FROST",
       "zh-cn": "OpenSmartCity FROST"
     },
-    "version": "0.4.3",
+    "version": "0.4.4",
     "compact": true,
     "nogit": true,
     "news": {
+      "0.4.4": {
+        "en": "Updated packages (axios, MUI, Vite, `@iobroker/gui-components`, `@iobroker/web-components` 0.8 and others)",
+        "de": "Aktualisierte Pakete (Axios, MUI, Vite, `@iobroker /gui-components`, `@iobroker /web-components` 0.8 und andere)",
+        "ru": "Обновленные пакеты (axios, MUI, Vite, `@iobroker /gui-components`, `@iobroker /web-компоненты` 0.8 и другие)",
+        "pt": "Pacotes atualizados (axios, MUI, Vite, `@iobroker /gui-components`, `@iobroker /web-components` 0.8 e outros)",
+        "nl": "Bijgewerkte pakketten (axios, MUI, Vite, `@iobroker /gui-components`, `@iobroker /web-components` 0.8 en andere)",
+        "fr": "Packages mis à jour (axios, MUI, Vite, `@iobroker /gui-components`, `@iobroker /web-components` 0.8 et autres)",
+        "it": "Pacchetti aggiornati (axios, MUI, Vite, @iobroker /gui-components, @iobroker /web-components 0.8 e altri)",
+        "es": "Paquetes actualizados (axios, MUI, Vite, `@iobroker /gui-components`, @iobroker /web-components `0.8 y otros)",
+        "pl": "Zaktualizowane pakiety (axios, MUI, Vite, `@iobroker /gui-components`, `@iobroker /web-components` 0.8 i inne)",
+        "uk": "Оновлені пакунки (axios, MUI, Vite, `@iobroker /gui-components`, `@iobroker /web-компоненти` 0.8 та інші)",
+        "zh-cn": "更新的软件包（axios、MUI、Vite、@iobroker /gui-components、@iobroker /web-components 0.8 等）"
+      },
       "0.4.3": {
         "en": "Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`\nvis-2 widget: the reachability `status` of a station is no longer shown as the value \"1\" or \"0\"; a station that is not online gets a grey pin\nvis-2 widget: corrected the translations of the settings (\"Instance\", \"Without border\", \"Hide home\") in several languages",
         "de": "Die Kurzform der Webkomponenten-Manifeste (Tag, Name, Symbol, Größe) wurde zu `common.WebComponents` hinzugefügt, sodass Hosts wie Aura die Komponenten vor der Adapterinstallation auflisten können; der Build schreibt es mit `iob-web-components sync-io-package`\nVis-2-Widget: Der Erreichbarkeitsstatus eines Senders wird nicht mehr als Wert „1“ oder „0“ angezeigt; kein Sender erhält einen grauen Pin\nVis-2-Widget: Die Einstellungen („Instanz“, „Ohne Rand“, „Hide Home“) in mehrere Sprachen korrigiert",
@@ -95,19 +108,6 @@
         "pl": "Adapter wymaga teraz kontrolera js->= 6.0.11.\nAdapter wymaga teraz node.js >= 22 i admin >= 7.6.17\nNaprawiono awarię, gdy serwer FROST zwracał swoje dane na kilku stronach\nZaktualizowane pakiety, migrowane do eSlint 9, dodano standardowe testy (działają również na Windows i macOS)",
         "uk": "Для адаптера зараз потрібен js-контролер >= 6.0.11.\nДля адаптера потрібні node.js >= 22 і адміністратор >= 7.6.17 зараз\nВиправлена помилка, коли сервер FROST повертає свої дані на декількох сторінках\nОновлені пакети, перенесені на ESLint 9, додані стандартні тести (вони також працюють на Windows і macOS)",
         "zh-cn": "适配器现在需要 js-controller >= 6.0.11。\n适配器现在需要 node.js >= 22 和管理员 >= 7.6.17\n修复了 FROST 服务器分几页返回数据时崩溃的问题\n更新后的软件包迁移到ESLint 9，增加了标准测试（它们也可以在Windows和macOS上运行）"
-      },
-      "0.2.2": {
-        "en": "Corrected readme link\nPackages were updated",
-        "de": "Korrigierter Readme-Link\nPakete wurden aktualisiert",
-        "ru": "Исправленная ссылка на считывание\nОбновлены пакеты",
-        "pt": "Link de leitura correto\nPacotes foram atualizados",
-        "nl": "Gecorrigeerde readme-link\nPakketten werden bijgewerkt",
-        "fr": "Lien de lecture corrigé\nLes paquets ont été mis à jour",
-        "it": "Collegamento corretto di lettura\nI pacchetti sono stati aggiornati",
-        "es": "Enlace de lectura corregido\nSe actualizaron los paquetes",
-        "pl": "Poprawiony link do odczytu\nPakiety zostały zaktualizowane",
-        "uk": "Виправлено посилання для читання\nПакети оновлено",
-        "zh-cn": "修正的读取链接\n软件包已更新"
       }
     },
     "authors": [

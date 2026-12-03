@@ -15,7 +15,7 @@
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.4.4 (2026-12-03)
 - (@GermanBluefox) Updated packages (axios, MUI, Vite, `@iobroker/gui-components`, `@iobroker/web-components` 0.8 and others)
 
 ### 0.4.3 (2026-12-03)
@@ -32,16 +32,6 @@
 ### 0.4.0 (2026-11-08)
 - (@GermanBluefox) Added the web component `<iob-opensmartcity-map>` - the map of the stations with their latest values - for Aura, admin and other hosts of `@iobroker/web-components` (`common.webComponents`)
 - (@GermanBluefox) vis-2 widget: the setting "Zoom level" works now (0 = all stations fit into the map)
-
-### 0.3.0 (2026-11-05)
-- (copilot) Adapter requires node.js >= 22.19.0 now
-- (@GermanBluefox) vis-2 widgets moved to Vite and rebuilt for React 19 and MUI 9 (vis-2 >= 2.20.2 needed), see ioBroker/ioBroker.vis-2#689
-- (@GermanBluefox) The adapter was refactored to TypeScript, the gulp build was replaced by `tasks.ts`
-- (@GermanBluefox) The settings dialog was moved to Vite, React 19, MUI 9 and `@iobroker/gui-components`
-- (@GermanBluefox) The adapter can be installed only from npm now, not directly from GitHub
-- (@GermanBluefox) Fixed: the `status` state of a station was never created
-- (@GermanBluefox) Fixed: the list of stations in the settings stayed empty until the adapter restart, when the FROST server was not reachable at the start
-- (@GermanBluefox) Fixed: the city selector in the settings showed nothing
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
