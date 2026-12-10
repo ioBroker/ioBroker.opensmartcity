@@ -51,7 +51,7 @@ There is deliberately **no `prepare` script** — `npm ci`/`npm install` does no
 
 ### Backend flow
 
-- `onReady()`: `createStates()` reads all non-decommissioned things (`Things?...&$expand=Datastreams`) and creates for every thing in `native.things` a channel `<thingId>` (with `native.coordinates`), a `number` state `<thingId>.<datastreamId>` per data stream and the `boolean` state `<thingId>.status` (`indicator.reachable`). Existing objects are never updated. Then `getData()` starts polling.
+- `onReady()`: `createStates()` reads all non-decommissioned things (`Things?...&$expand=Datastreams`) and creates for every thing in `native.things` a channel `<thingId>` (with `native.coordinates`), a `number` state `<thingId>.<datastreamId>` per data stream and the `boolean` state `<thingId>.status` (`indicator.reachable`) plus the `boolean` state `<thingId>.unreachable` (`indicator.maintenance.unreach`, always the inverse of `status`). Existing objects are never updated. Then `getData()` starts polling.
 - `getData()`: one `Datastreams` query with the latest observation of every data stream of the selected things, writes the values with the observation time as `ts`, reschedules itself with `this.setTimeout` (`native.pollInterval`, parsed with `parseInt`, at least 5000 ms — the old dialog stored it as string).
 - `getUrl()` follows `@iot.nextLink` over all pages. On a request error it logs and returns what it has (an empty list if the first page failed); `null` only for an invalid URL. An empty list is never cached in `lastResult`.
 - `onMessage`: `getThings` returns `{ result: FrostThing[] }` (cached `lastResult`) — used by the "Sensors" tab to list the available stations. Do not rename it.

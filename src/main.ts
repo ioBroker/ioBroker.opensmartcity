@@ -135,7 +135,7 @@ class OpenSmartCityAdapter extends utils.Adapter {
     }
 
     /**
-     * Creates a channel for every selected thing, a state for each of its data streams and the `status` state.
+     * Creates a channel for every selected thing, a state for each of its data streams and the `status` and `unreachable` states.
      * Existing objects are not updated.
      */
     private async createStates(): Promise<void> {
@@ -227,7 +227,27 @@ class OpenSmartCityAdapter extends utils.Adapter {
                 };
                 await this.setObject(`${id}.status`, statusObj);
             }
-            await this.setState(`${id}.status`, { val: thing.properties?.status === 'online', ack: true });
+            const online = thing.properties?.status === 'online';
+            await this.setState(`${id}.status`, { val: online, ack: true });
+
+            const unreachable = await this.getObjectAsync(`${id}.unreachable`);
+            if (!unreachable) {
+                const unreachableObj: ioBroker.StateObject = {
+                    _id: `${id}.unreachable`,
+                    type: 'state',
+                    common: {
+                        name: 'Unreachable',
+                        type: 'boolean',
+                        role: 'indicator.maintenance.unreach',
+                        read: true,
+                        write: false,
+                        desc: 'True if the thing is not online',
+                    },
+                    native: {},
+                };
+                await this.setObject(`${id}.unreachable`, unreachableObj);
+            }
+            await this.setState(`${id}.unreachable`, { val: !online, ack: true });
         }
     }
 
