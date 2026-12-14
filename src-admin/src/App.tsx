@@ -10,6 +10,7 @@ import {
     type GenericAppProps,
     type GenericAppSettings,
     type GenericAppState,
+    type IobTheme,
 } from '@iobroker/gui-components';
 
 import TabOptions from './Tabs/Options';
@@ -35,6 +36,24 @@ const styles: Record<string, CSSProperties> = {
         overflow: 'auto',
     },
 };
+
+function isModernTheme(theme: Theme): boolean {
+    const name = (theme as IobTheme).name;
+    return name === 'modernLight' || name === 'modernDark';
+}
+
+// The modern themes have a white (paper) AppBar and color the active tab themselves.
+const sxSelected = (theme: Theme): { '&.Mui-selected'?: { color?: string } } =>
+    isModernTheme(theme) || theme.palette.mode === 'dark' ? {} : { '&.Mui-selected': { color: '#FFF !important' } };
+
+const sxIndicator = (theme: Theme): { '& .MuiTabs-indicator'?: { backgroundColor: string } } =>
+    isModernTheme(theme)
+        ? {}
+        : {
+              '& .MuiTabs-indicator': {
+                  backgroundColor: theme.palette.mode === 'dark' ? theme.palette.secondary.main : '#FFF',
+              },
+          };
 
 interface AppState extends GenericAppState {
     /** If the instance is running: the "Sensors" tab asks it for the list of things */
@@ -127,29 +146,16 @@ export default class App extends GenericApp<GenericAppProps, AppState> {
                                     );
                                 }}
                                 scrollButtons="auto"
-                                sx={(theme: Theme) => ({
-                                    '& .MuiTabs-indicator': {
-                                        backgroundColor:
-                                            theme.palette.mode === 'dark' ? theme.palette.secondary.main : '#FFF',
-                                    },
-                                })}
+                                sx={sxIndicator}
                             >
                                 <Tab
                                     value="options"
-                                    sx={(theme: Theme) => ({
-                                        '&.Mui-selected': {
-                                            color: theme.palette.mode === 'dark' ? undefined : '#FFF !important',
-                                        },
-                                    })}
+                                    sx={sxSelected}
                                     label={I18n.t('Options')}
                                 />
                                 <Tab
                                     value="sensors"
-                                    sx={(theme: Theme) => ({
-                                        '&.Mui-selected': {
-                                            color: theme.palette.mode === 'dark' ? undefined : '#FFF !important',
-                                        },
-                                    })}
+                                    sx={sxSelected}
                                     label={I18n.t('Sensors')}
                                 />
                             </Tabs>
