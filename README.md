@@ -16,6 +16,7 @@
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
 - (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
 - (@GermanBluefox) Added state `<thingId>.unreachable` with role `indicator.maintenance.unreach` (#176)
 
