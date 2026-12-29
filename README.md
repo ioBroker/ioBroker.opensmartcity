@@ -15,7 +15,7 @@
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.5.0 (2026-12-29)
 - (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
 - (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
 - (@GermanBluefox) Added state `<thingId>.unreachable` with role `indicator.maintenance.unreach` (#176)
@@ -33,10 +33,6 @@
 
 ### 0.4.1 (2026-11-11)
 - (@GermanBluefox) vis-2 widget: the widget set loads again. vis-2 2.20 loaded it as a classic script, which cannot run the ES module that Vite builds
-
-### 0.4.0 (2026-11-08)
-- (@GermanBluefox) Added the web component `<iob-opensmartcity-map>` - the map of the stations with their latest values - for Aura, admin and other hosts of `@iobroker/web-components` (`common.webComponents`)
-- (@GermanBluefox) vis-2 widget: the setting "Zoom level" works now (0 = all stations fit into the map)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

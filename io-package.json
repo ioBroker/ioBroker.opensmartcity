@@ -14,10 +14,23 @@
       "uk": "OpenSmartCity FROST",
       "zh-cn": "OpenSmartCity FROST"
     },
-    "version": "0.4.4",
+    "version": "0.5.0",
     "compact": true,
     "nogit": true,
     "news": {
+      "0.5.0": {
+        "en": "Sentry no longer sends a session on every page load of the settings, only errors are reported\nThe selected tab in the settings is visible again with the modern light theme of admin\nAdded state `<thingId>.unreachable` with role `indicator.maintenance.unreach`",
+        "de": "Sentry sendet nicht mehr bei jedem Laden der Einstellungen eine Sitzung, es werden nur noch Fehler gemeldet\nDer ausgewählte Reiter in den Einstellungen ist mit dem modernen hellen Design von admin wieder sichtbar\nDatenpunkt `<thingId>.unreachable` mit der Rolle `indicator.maintenance.unreach` hinzugefügt",
+        "ru": "Sentry больше не отправляет сессию при каждой загрузке страницы настроек, сообщается только об ошибках\nВыбранная вкладка в настройках снова видна в современной светлой теме admin\nДобавлено состояние `<thingId>.unreachable` с ролью `indicator.maintenance.unreach`",
+        "pt": "O Sentry já não envia uma sessão a cada carregamento da página de configurações, apenas os erros são comunicados\nO separador selecionado nas configurações volta a ser visível com o tema claro moderno do admin\nAdicionado o estado `<thingId>.unreachable` com a função `indicator.maintenance.unreach`",
+        "nl": "Sentry stuurt niet meer bij elke keer laden van de instellingen een sessie, alleen fouten worden gemeld\nHet geselecteerde tabblad in de instellingen is weer zichtbaar met het moderne lichte thema van admin\nStatus `<thingId>.unreachable` met rol `indicator.maintenance.unreach` toegevoegd",
+        "fr": "Sentry n'envoie plus de session à chaque chargement de la page des paramètres, seules les erreurs sont signalées\nL'onglet sélectionné dans les paramètres est de nouveau visible avec le thème clair moderne d'admin\nAjout de l'état `<thingId>.unreachable` avec le rôle `indicator.maintenance.unreach`",
+        "it": "Sentry non invia più una sessione a ogni caricamento della pagina delle impostazioni, vengono segnalati solo gli errori\nLa scheda selezionata nelle impostazioni è di nuovo visibile con il tema chiaro moderno di admin\nAggiunto lo stato `<thingId>.unreachable` con il ruolo `indicator.maintenance.unreach`",
+        "es": "Sentry ya no envía una sesión en cada carga de la página de configuración, solo se notifican los errores\nLa pestaña seleccionada en la configuración vuelve a ser visible con el tema claro moderno de admin\nSe añadió el estado `<thingId>.unreachable` con el rol `indicator.maintenance.unreach`",
+        "pl": "Sentry nie wysyła już sesji przy każdym wczytaniu strony ustawień, zgłaszane są tylko błędy\nWybrana karta w ustawieniach jest znowu widoczna w nowoczesnym jasnym motywie admin\nDodano stan `<thingId>.unreachable` z rolą `indicator.maintenance.unreach`",
+        "uk": "Sentry більше не надсилає сесію під час кожного завантаження сторінки налаштувань, повідомляється лише про помилки\nВибрана вкладка в налаштуваннях знову видима в сучасній світлій темі admin\nДодано стан `<thingId>.unreachable` з роллю `indicator.maintenance.unreach`",
+        "zh-cn": "Sentry 不再在每次加载设置页面时发送会话，仅报告错误\n在 admin 的现代浅色主题下，设置中选中的标签页重新可见\n新增状态 `<thingId>.unreachable`，角色为 `indicator.maintenance.unreach`"
+      },
       "0.4.4": {
         "en": "Updated packages (axios, MUI, Vite, `@iobroker/gui-components`, `@iobroker/web-components` 0.8 and others)",
         "de": "Aktualisierte Pakete (Axios, MUI, Vite, `@iobroker /gui-components`, `@iobroker /web-components` 0.8 und andere)",
@@ -95,19 +108,6 @@
         "pl": "* Adapter wymaga teraz node.js >= 22.19.0\n* widżety vis-2 przeniesione do Vite i przebudowane dla React 19 i MUI 9 (potrzebny vis-2 >= 2.20.2), patrz ioBroker/ioBroker.vis-2#689\n* Adapter został zmieniony do TypeScript, kompilacja gulp została zastąpiona przez `tasks.ts`\n* Okno dialogowe ustawień zostało przeniesione do Vite, React 19, MUI 9 i `@iobroker/gui-components`\n* Adapter można teraz zainstalować tylko z npm, a nie bezpośrednio z GitHub\n* Naprawiono: stan „status” stacji nigdy nie został utworzony\n* Naprawiono: lista stacji w ustawieniach pozostawała pusta do czasu ponownego uruchomienia adaptera, gdy serwer FROST nie był dostępny na początku\n* Naprawiono: selektor miasta w ustawieniach nic nie pokazywał",
         "uk": "* Адаптер вимагає node.js >= 22.19.0 зараз\n* Віджети vis-2 переміщені до Vite та перебудовані для React 19 та MUI 9 (потрібен vis-2 >= 2.20.2), див. ioBroker/ioBroker.vis-2#689\n* Адаптер був перероблений на TypeScript, збірку gulp замінено на `tasks.ts`\n* Діалогове вікно налаштувань було переміщено до Vite, React 19, MUI 9 та `@iobroker/gui-components`\n* Адаптер можна встановити тільки з npm зараз, а не безпосередньо з GitHub\n* Виправлено: стан `статус` станції ніколи не створювався\n* Виправлено: список станцій в налаштуваннях залишався порожнім до перезавантаження адаптера, коли сервер FROST не був доступний на старті\n* Виправлено: селектор міста в налаштуваннях нічого не показав",
         "zh-cn": "* 适配器现在需要 node.js >= 22.19.0\n* vis-2 控件移至 Vite 并针对 React 19 和 MUI 9 进行了重建（需要 vis-2 >= 2.20.2），参见 ioBroker/ioBroker.vis-2#689\n* 适配器被重构为 TypeScript，gulp 构建被 `tasks.ts` 所取代\n* 设置对话框已移至 Vite、React 19、MUI 9 和 `@iobroker/gui-components`\n* 现在只能从 npm 安装适配器，不能直接从 GitHub 安装\n* 已修复：站点的 `status` 状态从未被创建\n* 已修复：当启动时无法访问 FROST 服务器时，在适配器重启之前，设置中的电台列表一直保持空白\n* 修复：设置中的城市选择器什么也没显示"
-      },
-      "0.2.3": {
-        "en": "Adapter requires js-controller >= 6.0.11 now.\nAdapter requires node.js >= 22 and admin >= 7.6.17 now\nFixed the crash when the FROST server returns its data in several pages\nUpdated packages, migrated to ESLint 9, added the standard tests (they run on Windows and macOS too)",
-        "de": "Adapter benötigt jetzt JS-Controller >= 6.0.11.\nAdapter benötigt jetzt node.js >= 22 und admin >= 7.6.17\nAbsturz behoben, als der FROST-Server mehrere Seiten ausgab\nPakete aktualisiert, auf ESLint 9 migriert, Standardtests hinzugefügt (auch für Windows und macOS)",
-        "ru": "Теперь для адаптера требуется js-контроллер >= 6.0.11.\nТеперь для адаптера требуется файл node.js >= 22 и администратор >= 7.6.17\nИсправлен сбой, когда сервер FROST возвращал свои данные на нескольких страницах\nОбновленные пакеты, перенесенные на ESLint 9, добавили стандартные тесты (они также работают в Windows и macOS)",
-        "pt": "O adaptador exige js-controller >= 6.0.11.\nAgora o adaptador exige node.js >= 22 e admin >= 7.6.17\nCorrigida a falha no servidor FROST em várias páginas\nPacotes atualizados, migrados para o ESLint 9, adicionaram testes padrão (Windows e macOS)",
-        "nl": "Voor de adapter is nu een js-controller >= 6.0.11 nodig.\nVoor de adapter is nu node.js >= 22 en admin >= 7.6.17 nodig\nDe crash is opgelost toen de FROST-server zijn gegevens op meerdere pagina's teruggaf\nBijgewerkte pakketten, gemigreerd naar ESLint 9, waaraan de standaardtests zijn toegevoegd (ze draaien ook op Windows en MacOS)",
-        "fr": "Adapter nécessite JS-Controller >= 6.0.11.\nAdapter nécessite node.js >= 22 et admin >= 7.6.17\nCorrection du crash du serveur FROST qui renvoyait ses données en plusieurs pages\nPackages mis à jour, migrés vers ESLint 9, ajout des tests standard (ils fonctionnent sur Windows et macOS)",
-        "it": "Adapter richiede js-controller >= 6.0.11 ora.\nAdapter richiede node.js =2 e admin >= 7.6.17 ora\nRisolto il crash del server FROST che restituiva i dati in più pagine\nPacchetti aggiornati, migrati a ESLint 9, test standard (anche su Windows e macOS)",
-        "es": "El adaptador ahora requiere js-controller >= 6.0.11.\nEl adaptador necesita node.js >= 22 y admin >= 7.6.17 ahora\nSe corrigió el fallo cuando el servidor FROST devolvía sus datos en varias páginas\nActualizó los paquetes, migró a ESLint 9, añadió las pruebas estándar (también funcionan en Windows y macOS)",
-        "pl": "Adapter wymaga teraz kontrolera js->= 6.0.11.\nAdapter wymaga teraz node.js >= 22 i admin >= 7.6.17\nNaprawiono awarię, gdy serwer FROST zwracał swoje dane na kilku stronach\nZaktualizowane pakiety, migrowane do eSlint 9, dodano standardowe testy (działają również na Windows i macOS)",
-        "uk": "Для адаптера зараз потрібен js-контролер >= 6.0.11.\nДля адаптера потрібні node.js >= 22 і адміністратор >= 7.6.17 зараз\nВиправлена помилка, коли сервер FROST повертає свої дані на декількох сторінках\nОновлені пакети, перенесені на ESLint 9, додані стандартні тести (вони також працюють на Windows і macOS)",
-        "zh-cn": "适配器现在需要 js-controller >= 6.0.11。\n适配器现在需要 node.js >= 22 和管理员 >= 7.6.17\n修复了 FROST 服务器分几页返回数据时崩溃的问题\n更新后的软件包迁移到ESLint 9，增加了标准测试（它们也可以在Windows和macOS上运行）"
       }
     },
     "authors": [

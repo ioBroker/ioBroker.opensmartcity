@@ -1,7 +1,13 @@
-import { t as e } from "./helpers-Bob-U6xz.js";
-import { t } from "./vite-preload-helper-DUTjbZNf.js";
+import { n as e, r as t, __tla as __tla_0 } from "./mf-runtime-DN5wfpHw.js";
 let i, a;
-let __tla = (async () => {
+let __tla = Promise.all([
+  (() => {
+    try {
+      return __tla_0;
+    } catch {
+    }
+  })()
+]).then(async () => {
   var _a, _b;
   var n = `__mf_module_cache__`;
   globalThis[n] || (globalThis[n] = {
@@ -89,18 +95,10 @@ let __tla = (async () => {
         let f2 = (_a3 = e2[a2]) == null ? void 0 : _a3[t2.canonical];
         if (f2) for (let e3 of f2) e3(n3);
         return n3;
-      }, f = await (await t(() => import("../customWidgets.js").then(async (m2) => {
+      }, f = await t(() => import("../customWidgets.js").then(async (m2) => {
         await m2.__tla;
         return m2;
-      }), [], import.meta.url)).init(), { usedShared: p } = await t(async () => {
-        let { usedShared: e2 } = await import("./_virtual_mf-localSharedImportMap___mfe_internal__opensmartcity__mf_owner__1-BcbWHHVu.js").then(async (m2) => {
-          await m2.__tla;
-          return m2;
-        });
-        return {
-          usedShared: e2
-        };
-      }, [], import.meta.url), m = (e2) => {
+      }), [], import.meta.url), p = await f.init(), { usedShared: m, shareBatches: h } = await f.getLocalSharedImportMap(), g = (e2) => {
         let t2 = e2;
         for (let e3 = 0; e3 < 5; e3++) {
           let e4 = t2 == null ? void 0 : t2.default;
@@ -112,41 +110,28 @@ let __tla = (async () => {
           t2 = e4;
         }
         return t2;
-      }, h = (e2, t2) => y(t2).some((n3) => {
+      }, _ = (e2, t2) => x(t2).some((n3) => {
         var _a3, _b3;
-        return Object.keys(((_b3 = (_a3 = f.shareScopeMap) == null ? void 0 : _a3[n3]) == null ? void 0 : _b3[e2]) || {}).some((e3) => e3 !== t2.version);
-      }), g = [
-        [
-          `react`
-        ],
-        [
-          `react/jsx-dev-runtime`,
-          `react/jsx-runtime`,
-          `react-dom`,
-          `@emotion/react`,
-          `@mui/private-theming`
-        ],
-        [
-          `react-dom/client`,
-          `@mui/material`
-        ]
+        return Object.keys(((_b3 = (_a3 = p.shareScopeMap) == null ? void 0 : _a3[n3]) == null ? void 0 : _b3[e2]) || {}).some((e3) => e3 !== t2.version);
+      }), v = [
+        ...h
       ];
       {
-        let e2 = new Set(g.flat()), t2 = Object.keys(p).filter((t3) => !e2.has(t3));
-        t2.length && g.push(t2);
+        let e2 = new Set(v.flat()), t2 = Object.keys(m).filter((t3) => !e2.has(t3));
+        t2.length && v.push(t2);
       }
-      let _ = /* @__PURE__ */ Symbol(`mf.originalSharedProvider`), v = {
+      let y = /* @__PURE__ */ Symbol(`mf.originalSharedProvider`), b = {
         emit: (e2) => e2
-      }, y = (e2) => Array.isArray(e2.scope) ? e2.scope : [
+      }, x = (e2) => Array.isArray(e2.scope) ? e2.scope : [
         e2.scope || `default`
-      ], b = (e2, t2) => {
+      ], S = (e2, t2) => {
         if (t2 !== `version-first`) return e2;
         let n3 = {};
         for (let [t3, r2] of Object.entries(e2)) n3[t3] = Object.assign({}, r2, {
-          [_]: r2
+          [y]: r2
         });
         return n3;
-      }, x = (t2, n3, r2, i3) => {
+      }, C = (t2, n3, r2, i3) => {
         var _a3;
         if (!t2 || !r2) return;
         let a3 = Object.fromEntries(Object.entries(t2).filter(([, e2]) => {
@@ -154,7 +139,7 @@ let __tla = (async () => {
           return ((_a4 = e2 == null ? void 0 : e2.shareConfig) == null ? void 0 : _a4.import) !== false;
         }));
         if (Object.keys(a3).length === 0) return;
-        let o2 = y(r2), s2 = b(a3, i3), c2 = {};
+        let o2 = x(r2), s2 = S(a3, i3), c2 = {};
         for (let e2 of o2) c2[e2 || `default`] = {
           [n3]: s2
         };
@@ -162,84 +147,84 @@ let __tla = (async () => {
           ...r2,
           scope: o2,
           strategy: i3
-        }, v)) == null ? void 0 : _a3.shared;
-        return (l2 == null ? void 0 : l2[_]) || l2;
-      }, S = (e2, t2, n3, r2) => {
+        }, b)) == null ? void 0 : _a3.shared;
+        return (l2 == null ? void 0 : l2[y]) || l2;
+      }, w = (e2, t2, n3, r2) => {
         var _a3;
         return ((_a3 = n3.shareConfig) == null ? void 0 : _a3.singleton) ? Object.values(e2 || {}).some((e3) => {
           var _a4;
           return ((_a4 = e3 == null ? void 0 : e3.shareConfig) == null ? void 0 : _a4.import) !== false;
-        }) : !!x(e2, t2, {
+        }) : !!C(e2, t2, {
           ...n3,
           scope: [
             r2
           ]
         }, `version-first`);
-      }, C = r.pinnedShareOwners || (r.pinnedShareOwners = /* @__PURE__ */ new Set()), w = r.hostShareInit, T;
+      }, T = r.pinnedShareOwners || (r.pinnedShareOwners = /* @__PURE__ */ new Set()), E = r.hostShareInit, D;
       r.hostShareInit = new Promise((e2) => {
-        T = e2;
-      }), await w;
+        D = e2;
+      }), await E;
       try {
-        for (let e2 of g) await Promise.all(e2.map(async (e3) => {
+        for (let e2 of v) await Promise.all(e2.map(async (e3) => {
           var _a3, _b3, _c2, _d2, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o;
-          let t2 = p[e3];
+          let t2 = m[e3];
           if (!t2 || t2.materialize === false && !t2.lazy || t2.treeShaking) return;
           let a3 = n2(e3, (_a3 = t2.shareConfig) == null ? void 0 : _a3.singleton, t2.version, t2.scope), o2 = () => {
             var _a4, _b4;
             if (!((_a4 = t2.shareConfig) == null ? void 0 : _a4.singleton) || i2(r.share, a3) === void 0) return false;
             let e4 = c(r.share, a3);
-            return e4 === void 0 ? false : e4 === `opensmartcity` ? C.has(e4) : !(((_b4 = f.options) == null ? void 0 : _b4.remotes) || []).some((t3) => t3.name === e4) && (C.add(e4), true);
+            return e4 === void 0 ? false : e4 === `opensmartcity` ? T.has(e4) : !(((_b4 = p.options) == null ? void 0 : _b4.remotes) || []).some((t3) => t3.name === e4) && (T.add(e4), true);
           };
-          if (!o2() && (i2(r.share, a3) === void 0 || h(e3, t2) || !((_b3 = t2.shareConfig) == null ? void 0 : _b3.singleton) && c(r.share, a3) !== `opensmartcity`)) {
+          if (!o2() && (i2(r.share, a3) === void 0 || _(e3, t2) || !((_b3 = t2.shareConfig) == null ? void 0 : _b3.singleton) && c(r.share, a3) !== `opensmartcity`)) {
             if (((_c2 = t2.shareConfig) == null ? void 0 : _c2.import) === false) {
-              let n3 = y(t2), r2 = (n4) => {
+              let n3 = x(t2), r2 = (n4) => {
                 var _a4, _b4;
-                return !S((_b4 = (_a4 = f.shareScopeMap) == null ? void 0 : _a4[n4]) == null ? void 0 : _b4[e3], e3, t2, n4);
+                return !w((_b4 = (_a4 = p.shareScopeMap) == null ? void 0 : _a4[n4]) == null ? void 0 : _b4[e3], e3, t2, n4);
               };
               if (n3.some(r2)) {
-                f.__mfKeepAdoptedProviders || (f.__mfKeepAdoptedProviders = true, (_h = (_g = (_f = (_e = (_d2 = f.sharedHandler) == null ? void 0 : _d2.hooks) == null ? void 0 : _e.lifecycle) == null ? void 0 : _f.afterRegisterShare) == null ? void 0 : _g.on) == null ? void 0 : _h.call(_g, (e4) => {
+                p.__mfKeepAdoptedProviders || (p.__mfKeepAdoptedProviders = true, (_h = (_g = (_f = (_e = (_d2 = p.sharedHandler) == null ? void 0 : _d2.hooks) == null ? void 0 : _e.lifecycle) == null ? void 0 : _f.afterRegisterShare) == null ? void 0 : _g.on) == null ? void 0 : _h.call(_g, (e4) => {
                   var _a4, _b4, _c3, _d3, _e2;
-                  let { shared: t3, previousShared: n4, registeredShared: r3 } = e4 || {}, i3 = (_b4 = (_a4 = f.shareScopeMap) == null ? void 0 : _a4[e4.scope]) == null ? void 0 : _b4[e4.pkgName];
+                  let { shared: t3, previousShared: n4, registeredShared: r3 } = e4 || {}, i3 = (_b4 = (_a4 = p.shareScopeMap) == null ? void 0 : _a4[e4.scope]) == null ? void 0 : _b4[e4.pkgName];
                   t3 && i3 && (((_c3 = t3.shareConfig) == null ? void 0 : _c3.import) === false ? r3 === t3 && n4 && ((_d3 = n4.shareConfig) == null ? void 0 : _d3.import) !== false && i3[t3.version] === t3 && (i3[t3.version] = n4) : r3 !== t3 && ((_e2 = r3 == null ? void 0 : r3.shareConfig) == null ? void 0 : _e2.import) === false && !r3.loaded && i3[t3.version] === r3 && (i3[t3.version] = t3));
                 }));
                 for (let i3 of ((_i = globalThis.__FEDERATION__) == null ? void 0 : _i.__INSTANCES__) || []) for (let a4 of n3) {
                   let n4 = (_k = (_j = i3 == null ? void 0 : i3.shareScopeMap) == null ? void 0 : _j[a4]) == null ? void 0 : _k[e3];
-                  if (!S(n4, e3, t2, a4) || !r2(a4)) continue;
-                  let o3 = (_m = (_l = f.shareScopeMap)[a4] || (_l[a4] = {}))[e3] || (_m[e3] = {});
+                  if (!w(n4, e3, t2, a4) || !r2(a4)) continue;
+                  let o3 = (_m = (_l = p.shareScopeMap)[a4] || (_l[a4] = {}))[e3] || (_m[e3] = {});
                   for (let [e4, t3] of Object.entries(n4)) ((_n = t3 == null ? void 0 : t3.shareConfig) == null ? void 0 : _n.import) !== false && (o3[e4] && ((_o = o3[e4].shareConfig) == null ? void 0 : _o.import) !== false || (o3[e4] = t3));
                 }
               }
               if (n3.every(r2)) return;
             }
-            await f.loadShare(e3, {
+            await p.loadShare(e3, {
               customShareInfo: {
                 shareConfig: t2.shareConfig
               }
             }).then(async (e4) => {
               if (e4 === false || o2()) return;
-              let t3 = typeof e4 == `function` ? e4() : e4, n3 = m(await Promise.resolve(t3));
+              let t3 = typeof e4 == `function` ? e4() : e4, n3 = g(await Promise.resolve(t3));
               d(r.share, a3, n3, `opensmartcity`);
             });
           }
         }));
       } finally {
-        T();
+        D();
       }
-      for (let [e2, t2] of Object.entries(p)) {
+      for (let [e2, t2] of Object.entries(m)) {
         if (!t2.lib || t2.treeShaking || ((_a2 = t2.shareConfig) == null ? void 0 : _a2.import) === false) continue;
         let i3 = n2(e2, (_b2 = t2.shareConfig) == null ? void 0 : _b2.singleton, t2.version, t2.scope);
         if (c(r.share, i3) === `opensmartcity`) for (let n3 of Array.isArray(t2.scope) ? t2.scope : [
           t2.scope || `default`
         ]) {
-          let r2 = (_d = (_c = f.shareScopeMap) == null ? void 0 : _c[n3]) == null ? void 0 : _d[e2], i4 = r2 == null ? void 0 : r2[t2.version];
+          let r2 = (_d = (_c = p.shareScopeMap) == null ? void 0 : _c[n3]) == null ? void 0 : _d[e2], i4 = r2 == null ? void 0 : r2[t2.version];
           i4 && i4.get === t2.get && !i4.lib && (Object.values(r2).some((e3) => e3 !== i4 && ((e3 == null ? void 0 : e3.lib) || (e3 == null ? void 0 : e3.loaded))) || (i4.lib = t2.lib, i4.loaded = true));
         }
       }
-      return f;
-    })()), i;
+      return p;
+    })());
   };
   i = a();
-})();
+});
 export {
   __tla,
   i as hostInitPromise,

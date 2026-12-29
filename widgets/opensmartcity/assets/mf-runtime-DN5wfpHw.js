@@ -1,56 +1,113 @@
-let ke, Oe, or, De, ar, cr;
+let e, of, ct, cf;
 let __tla = (async () => {
-  var e = {
-    AT: `@`,
-    HYPHEN: `-`,
-    SLASH: `/`
-  }, t = {
-    [e.AT]: `scope_`,
-    [e.HYPHEN]: `_`,
-    [e.SLASH]: `__`
+  let i, _, ne, a, o;
+  i = {};
+  _ = {};
+  ne = function(e2, t2, n2) {
+    if (t2 in e2) return e2[t2];
+    let r2 = n2();
+    if (!r2) {
+      e2[t2] = void 0;
+      return;
+    }
+    let i2 = r2.then(() => {
+      e2[t2] = void 0;
+    }, (n3) => {
+      throw delete e2[t2], n3;
+    });
+    return e2[t2] = i2, i2;
   };
-  t[e.AT], e.AT, t[e.HYPHEN], e.HYPHEN, t[e.SLASH], e.SLASH;
-  var n = (function(e2) {
+  ct = function(e2, t2, n2) {
+    let r2 = Promise.resolve();
+    if (t2 && t2.length > 0) {
+      let e3, a3 = document.querySelector(`meta[property=csp-nonce]`), o2 = (a3 == null ? void 0 : a3.nonce) || (a3 == null ? void 0 : a3.getAttribute(`nonce`));
+      r2 = (function(e4) {
+        return Promise.all(e4.map((e5) => Promise.resolve(e5).then((e6) => ({
+          status: `fulfilled`,
+          value: e6
+        }), (e6) => ({
+          status: `rejected`,
+          reason: e6
+        }))));
+      })(t2.map((t3) => {
+        var r3;
+        t3 = (function(e4, t4) {
+          return new URL(e4, t4).href;
+        })(t3, n2);
+        let a4 = (r3 = t3, import.meta.resolve ? new URL(import.meta.resolve(r3)) : new URL(r3, import.meta.url)), s2 = a4.pathname.endsWith(`.css`);
+        return ne(i, a4.href, () => {
+          if (e3 === void 0) {
+            e3 = {
+              all: /* @__PURE__ */ new Set(),
+              styles: /* @__PURE__ */ new Set()
+            };
+            let t5 = document.getElementsByTagName(`link`);
+            for (let n4 = t5.length - 1; n4 >= 0; n4--) {
+              let r5 = t5[n4];
+              e3.all.add(r5.href), r5.rel === `stylesheet` && e3.styles.add(r5.href);
+            }
+          }
+          let t4 = s2 ? e3.styles : e3.all, n3 = s2 ? _[a4.href] : void 0;
+          if (!n3 && t4.has(a4.href)) return;
+          let r4 = document.createElement(`link`);
+          if (r4.rel = s2 ? `stylesheet` : `modulepreload`, s2 || (r4.as = `script`), r4.crossOrigin = ``, r4.href = a4.href, o2 && r4.setAttribute(`nonce`, o2), n3 && delete _[a4.href], (n3 == null ? void 0 : n3.isConnected) ? n3.replaceWith(r4) : document.head.appendChild(r4), s2) return new Promise((e4, t5) => {
+            let n4 = (i2) => {
+              r4.removeEventListener(`load`, n4), r4.removeEventListener(`error`, n4), i2.type === `error` ? (_[a4.href] = r4, t5(Error(`Unable to preload CSS for ${a4}`))) : e4(i2);
+            };
+            r4.addEventListener(`load`, n4), r4.addEventListener(`error`, n4);
+          });
+        });
+      }).filter((e4) => e4 !== void 0));
+    }
+    function a2(e3) {
+      let t3 = new Event(`vite:preloadError`, {
+        cancelable: true
+      });
+      if (t3.payload = e3, window.dispatchEvent(t3), !t3.defaultPrevented) throw e3;
+    }
+    return r2.then((t3) => {
+      for (let e3 of t3 || []) e3.status === `rejected` && a2(e3.reason);
+      return e2().catch(a2);
+    });
+  };
+  e = (e2, t2, n2) => ct(e2, t2, n2).then((e3) => e3 == null ? void 0 : e3());
+  a = `FEDERATION_DEBUG`;
+  o = (function(e2) {
     return e2[e2.UNKNOWN = 1] = `UNKNOWN`, e2[e2.CALCULATED = 2] = `CALCULATED`, e2[e2.NO_USE = 0] = `NO_USE`, e2;
   })({});
-  function r() {
+  function s() {
     return true;
   }
-  function i() {
-    return typeof navigator < `u` && (navigator == null ? void 0 : navigator.product) === `ReactNative`;
-  }
-  function a() {
-    try {
-      if (r() && window.localStorage) return !!localStorage.getItem(`FEDERATION_DEBUG`);
-    } catch {
+  function c() {
+    return typeof process < `u` && {}.FEDERATION_DEBUG ? !!{}.FEDERATION_DEBUG : typeof FEDERATION_DEBUG < `u` && FEDERATION_DEBUG ? true : (function() {
+      try {
+        if (s() && window.localStorage) return !!localStorage.getItem(a);
+      } catch {
+      }
       return false;
-    }
-    return false;
+    })();
   }
-  function o() {
-    return typeof process < `u` && {}.FEDERATION_DEBUG ? !!{}.FEDERATION_DEBUG : typeof FEDERATION_DEBUG < `u` && FEDERATION_DEBUG ? true : a();
-  }
-  var s = `[ Federation Runtime ]`, c = function(...e2) {
+  var l = `[ Federation Runtime ]`, u = function(...e2) {
     return e2.length ? e2.reduce((e3, t2) => t2 ? e3 ? `${e3}:${t2}` : t2 : e3, ``) : ``;
   };
-  function l(e2, t2) {
+  function d(e2, t2) {
     if (`getPublicPath` in e2) {
       let n2;
       return n2 = e2.getPublicPath.startsWith(`function`) ? Function(`return ` + e2.getPublicPath)()() : Function(e2.getPublicPath)(), `${n2}${t2}`;
     }
-    return `publicPath` in e2 ? !r() && !i() && `ssrPublicPath` in e2 && typeof e2.ssrPublicPath == `string` ? `${e2.ssrPublicPath}${t2}` : `${e2.publicPath}${t2}` : (console.warn(`Cannot get resource URL. If in debug mode, please ignore.`, e2, t2), ``);
+    return `publicPath` in e2 ? !s() && (typeof navigator > `u` || (navigator == null ? void 0 : navigator.product) !== `ReactNative`) && `ssrPublicPath` in e2 && typeof e2.ssrPublicPath == `string` ? `${e2.ssrPublicPath}${t2}` : `${e2.publicPath}${t2}` : (console.warn(`Cannot get resource URL. If in debug mode, please ignore.`, e2, t2), ``);
   }
-  var u = (e2) => {
-    console.warn(`${s}: ${e2}`);
+  var f = (e2) => {
+    console.warn(`${l}: ${e2}`);
   };
-  function d(e2) {
+  function p(e2) {
     try {
       return JSON.stringify(e2, null, 2);
     } catch {
       return ``;
     }
   }
-  var f = (e2, t2) => {
+  var m = (e2, t2) => {
     if (!e2) return t2;
     let n2 = ((e3) => {
       if (e3 === `.`) return ``;
@@ -63,12 +120,9 @@ let __tla = (async () => {
     })(e2);
     return n2 ? n2.endsWith(`/`) ? `${n2}${t2}` : `${n2}/${t2}` : t2;
   };
-  function p(e2) {
-    return e2.replace(/#.*$/, ``).replace(/\?.*$/, ``).replace(/\/[^\/]+$/, `/`);
-  }
-  function m(e2, t2 = {}) {
+  function h(e2, t2 = {}) {
     var _a;
-    let { remotes: n2 = {}, overrides: r2 = {}, version: i2 } = t2, a2, o2 = () => `publicPath` in e2.metaData ? (e2.metaData.publicPath === `auto` || e2.metaData.publicPath === ``) && i2 ? p(i2) : e2.metaData.publicPath : e2.metaData.getPublicPath, s2 = Object.keys(r2), c2 = {};
+    let { remotes: n2 = {}, overrides: r2 = {}, version: i2 } = t2, a2, o2 = () => `publicPath` in e2.metaData ? (e2.metaData.publicPath === `auto` || e2.metaData.publicPath === ``) && i2 ? i2.replace(/#.*$/, ``).replace(/\?.*$/, ``).replace(/\/[^\/]+$/, `/`) : e2.metaData.publicPath : e2.metaData.getPublicPath, s2 = Object.keys(r2), c2 = {};
     Object.keys(n2).length || (c2 = ((_a = e2.remotes) == null ? void 0 : _a.reduce((e3, t3) => {
       let n3, i3 = t3.federationContainerName;
       return n3 = s2.includes(i3) ? r2[i3] : `version` in t3 ? t3.version : t3.entry, e3[i3] = {
@@ -77,49 +131,55 @@ let __tla = (async () => {
     }, {})) || {}), Object.keys(n2).forEach((e3) => c2[e3] = {
       matchedVersion: s2.includes(e3) ? r2[e3] : n2[e3]
     });
-    let { remoteEntry: { path: l2, name: u2, type: d2 }, types: m2 = {
+    let { remoteEntry: { path: l2, name: u2, type: d2 }, types: f2 = {
       path: ``,
       name: ``,
       zip: ``,
       api: ``
-    }, buildInfo: { buildVersion: ee2 }, globalName: h2, ssrRemoteEntry: g2 } = e2.metaData, { exposes: te2 } = e2, ne2 = {
+    }, buildInfo: { buildVersion: p2 }, globalName: h2, ssrRemoteEntry: g2 } = e2.metaData, { exposes: _2 } = e2, v2 = {
       version: i2 || ``,
-      buildVersion: ee2,
+      buildVersion: p2,
       globalName: h2,
-      remoteEntry: f(l2, u2),
+      remoteEntry: m(l2, u2),
       remoteEntryType: d2,
-      remoteTypes: f(m2.path, m2.name),
-      remoteTypesZip: m2.zip || ``,
-      remoteTypesAPI: m2.api || ``,
+      remoteTypes: m(f2.path, f2.name),
+      remoteTypesZip: f2.zip || ``,
+      remoteTypesAPI: f2.api || ``,
       remotesInfo: c2,
       shared: e2 == null ? void 0 : e2.shared.map((e3) => ({
         assets: e3.assets,
         sharedName: e3.name,
         version: e3.version,
+        ...e3.layer === void 0 ? {} : {
+          layer: e3.layer
+        },
+        ...e3.shareScope === void 0 ? {} : {
+          shareScope: e3.shareScope
+        },
         usedExports: e3.referenceExports || []
       })),
-      modules: te2 == null ? void 0 : te2.map((e3) => ({
+      modules: _2 == null ? void 0 : _2.map((e3) => ({
         moduleName: e3.name,
         modulePath: e3.path,
         assets: e3.assets
       }))
     };
     if (`publicPath` in e2.metaData ? (a2 = {
-      ...ne2,
+      ...v2,
       publicPath: o2()
     }, typeof e2.metaData.ssrPublicPath == `string` && (a2.ssrPublicPath = e2.metaData.ssrPublicPath)) : a2 = {
-      ...ne2,
+      ...v2,
       getPublicPath: o2()
     }, g2) {
-      let e3 = f(g2.path, g2.name);
+      let e3 = m(g2.path, g2.name);
       a2.ssrRemoteEntry = e3, a2.ssrRemoteEntryType = g2.type || `commonjs-module`;
     }
     return a2;
   }
-  function ee(e2) {
+  function g(e2) {
     return !!(`remoteEntry` in e2 && e2.remoteEntry.includes(`.json`));
   }
-  var h = `[ Module Federation ]`, g = console, te = [
+  var t = `[ Module Federation ]`, v = console, ee = [
     `logger.ts`,
     `logger.js`,
     `captureStackTrace`,
@@ -129,32 +189,29 @@ let __tla = (async () => {
     `Logger.warn`,
     `Logger.error`,
     `Logger.debug`
-  ];
-  function ne() {
-    try {
-      let e2 = Error().stack;
-      if (!e2) return;
-      let [, ...t2] = e2.split(`
-`), n2 = t2.filter((e3) => !te.some((t3) => e3.includes(t3)));
-      return n2.length ? `Stack trace:
-${n2.slice(0, 5).join(`
-`)}` : void 0;
-    } catch {
-      return;
-    }
-  }
-  var re = class {
-    constructor(e2, t2 = g) {
-      this.prefix = e2, this.delegate = t2 ?? g;
+  ], te = class {
+    constructor(e2, t2 = v) {
+      this.prefix = e2, this.delegate = t2 ?? v;
     }
     setPrefix(e2) {
       this.prefix = e2;
     }
     setDelegate(e2) {
-      this.delegate = e2 ?? g;
+      this.delegate = e2 ?? v;
     }
     emit(e2, t2) {
-      let n2 = this.delegate, r2 = o() ? ne() : void 0, i2 = r2 ? [
+      let n2 = this.delegate, r2 = c() ? (function() {
+        try {
+          let e3 = Error().stack;
+          if (!e3) return;
+          let [, ...t3] = e3.split(`
+`), n3 = t3.filter((e4) => !ee.some((t4) => e4.includes(t4)));
+          return n3.length ? `Stack trace:
+${n3.slice(0, 5).join(`
+`)}` : void 0;
+        } catch {
+        }
+      })() : void 0, i2 = r2 ? [
         ...t2,
         r2
       ] : t2, a2 = (() => {
@@ -196,9 +253,9 @@ ${n2.slice(0, 5).join(`
         }
       }
       for (let e3 of a2) {
-        let t3 = g[e3];
+        let t3 = v[e3];
         if (typeof t3 == `function`) {
-          t3.call(g, this.prefix, ...i2);
+          t3.call(v, this.prefix, ...i2);
           return;
         }
       }
@@ -222,52 +279,48 @@ ${n2.slice(0, 5).join(`
       this.emit(`info`, e2);
     }
     debug(...e2) {
-      o() && this.emit(`debug`, e2);
+      c() && this.emit(`debug`, e2);
     }
   };
-  function ie(e2) {
-    return new re(e2);
+  function n(e2) {
+    return new te(e2);
   }
-  function ae(e2) {
-    let t2 = new re(e2);
+  n(t), (function(e2) {
+    let t2 = new te(e2);
     return Object.defineProperty(t2, "__mf_infrastructure_logger__", {
       value: true,
       enumerable: false,
       configurable: false
     }), t2;
-  }
-  ie(h), ae(h);
-  async function oe(e2, t2) {
+  })(t);
+  async function re(e2, t2) {
     try {
       return await e2();
     } catch (e3) {
-      !t2 && u(e3);
-      return;
+      !t2 && f(e3);
     }
   }
-  function se(e2, t2) {
+  function ie(e2, t2) {
     let n2 = /^(https?:)?\/\//i;
     return e2.replace(n2, ``).replace(/\/$/, ``) === t2.replace(n2, ``).replace(/\/$/, ``);
   }
-  function ce(e2) {
+  function ae(e2) {
     let t2 = null, n2 = true, r2 = 2e4, i2, a2 = document.getElementsByTagName(`script`);
     for (let r3 = 0; r3 < a2.length; r3++) {
       let i3 = a2[r3], o3 = i3.getAttribute(`src`);
-      if (o3 && se(o3, e2.url)) {
+      if (o3 && ie(o3, e2.url)) {
         t2 = i3, n2 = false;
         break;
       }
     }
     if (!t2) {
-      let n3 = e2.attrs;
-      t2 = document.createElement(`script`), t2.type = (n3 == null ? void 0 : n3.type) === `module` ? `module` : `text/javascript`;
-      let i3;
-      e2.createScriptHook && (i3 = e2.createScriptHook(e2.url, e2.attrs), i3 instanceof HTMLScriptElement ? t2 = i3 : typeof i3 == `object` && (`script` in i3 && i3.script && (t2 = i3.script), `timeout` in i3 && i3.timeout && (r2 = i3.timeout))), t2.src || (t2.src = e2.url), n3 && !i3 && Object.keys(n3).forEach((e3) => {
+      let n3 = e2.attrs, i3;
+      t2 = document.createElement(`script`), t2.type = (n3 == null ? void 0 : n3.type) === `module` ? `module` : `text/javascript`, e2.createScriptHook && ((i3 = e2.createScriptHook(e2.url, e2.attrs)) instanceof HTMLScriptElement ? t2 = i3 : typeof i3 == `object` && (`script` in i3 && i3.script && (t2 = i3.script), `timeout` in i3 && i3.timeout && (r2 = i3.timeout))), t2.src || (t2.src = e2.url), n3 && !i3 && Object.keys(n3).forEach((e3) => {
         t2 && (e3 === `async` || e3 === `defer` ? t2[e3] = n3[e3] : t2.getAttribute(e3) || t2.setAttribute(e3, n3[e3]));
       });
     }
     let o2 = null, s2 = typeof window < `u` ? (t3) => {
-      if (t3.filename && se(t3.filename, e2.url)) {
+      if (t3.filename && ie(t3.filename, e2.url)) {
         let n3 = Error(`ScriptExecutionError: Script "${e2.url}" loaded but threw a runtime error during execution: ${t3.message} (${t3.filename}:${t3.lineno}:${t3.colno})`);
         n3.name = `ScriptExecutionError`, o2 = n3;
       }
@@ -281,7 +334,7 @@ ${n2.slice(0, 5).join(`
           t3.name = `ScriptNetworkError`, (e2 == null ? void 0 : e2.onErrorCallback) && (e2 == null ? void 0 : e2.onErrorCallback(t3));
         } else o2 ? (e2 == null ? void 0 : e2.onErrorCallback) && (e2 == null ? void 0 : e2.onErrorCallback(o2)) : (e2 == null ? void 0 : e2.cb) && (e2 == null ? void 0 : e2.cb());
       };
-      if (t2 && (t2.onerror = null, t2.onload = null, oe(() => {
+      if (t2 && (t2.onerror = null, t2.onload = null, re(() => {
         let { needDeleteScript: n4 = true } = e2;
         n4 && (t2 == null ? void 0 : t2.parentNode) && t2.parentNode.removeChild(t2);
       }), n3 && typeof n3 == `function`)) {
@@ -304,124 +357,59 @@ ${n2.slice(0, 5).join(`
       needAttach: n2
     };
   }
-  function le(e2) {
-    let t2 = null, n2 = true, r2 = 2e4, i2, a2 = document.getElementsByTagName(`link`);
-    for (let r3 = 0; r3 < a2.length; r3++) {
-      let i3 = a2[r3], o3 = i3.getAttribute(`href`), s2 = i3.getAttribute(`rel`);
-      if (o3 && se(o3, e2.url) && s2 === e2.attrs.rel) {
-        t2 = i3, n2 = false;
-        break;
-      }
-    }
-    if (!t2) {
-      t2 = document.createElement(`link`), t2.setAttribute(`href`, e2.url);
-      let n3, i3 = true, a3 = e2.attrs;
-      e2.createLinkHook && (n3 = e2.createLinkHook(e2.url, a3), n3 instanceof HTMLLinkElement ? (t2 = n3, i3 = false) : typeof n3 == `object` && (`link` in n3 && n3.link && (t2 = n3.link, i3 = false), `timeout` in n3 && n3.timeout && (r2 = n3.timeout))), a3 && i3 && Object.keys(a3).forEach((e3) => {
-        t2 && !t2.getAttribute(e3) && t2.setAttribute(e3, a3[e3]);
-      });
-    }
-    if (!n2) return Promise.resolve().then(() => {
-      (e2 == null ? void 0 : e2.cb) && (e2 == null ? void 0 : e2.cb());
-    }), {
-      link: t2,
-      needAttach: n2
-    };
-    let o2 = (n3, r3) => {
-      i2 && clearTimeout(i2);
-      let a3 = () => {
-        if ((r3 == null ? void 0 : r3.type) === `error`) {
-          let t3 = Error((r3 == null ? void 0 : r3.isTimeout) ? `LinkNetworkError: Link "${e2.url}" timed out.` : `LinkNetworkError: Failed to load link "${e2.url}" - the URL is unreachable or the server returned an error.`);
-          t3.name = `LinkNetworkError`, (e2 == null ? void 0 : e2.onErrorCallback) && (e2 == null ? void 0 : e2.onErrorCallback(t3));
-        } else (e2 == null ? void 0 : e2.cb) && (e2 == null ? void 0 : e2.cb());
-      };
-      if (t2 && (t2.onerror = null, t2.onload = null, oe(() => {
-        let { needDeleteLink: n4 = true } = e2;
-        n4 && (t2 == null ? void 0 : t2.parentNode) && t2.parentNode.removeChild(t2);
-      }), n3)) {
-        let e3 = n3(r3);
-        return a3(), e3;
-      }
-      a3();
-    };
-    return t2.onerror = o2.bind(null, t2.onerror), t2.onload = o2.bind(null, t2.onload), i2 = setTimeout(() => {
-      o2(null, {
-        type: `error`,
-        isTimeout: true
-      });
-    }, r2), {
-      link: t2,
-      needAttach: n2
-    };
+  function oe(e2) {
+    return JSON.stringify([
+      `sharedName` in e2 ? e2.sharedName : e2.name,
+      e2.version,
+      e2.layer
+    ]);
   }
-  function ue(e2, t2) {
-    let { attrs: n2 = {}, createScriptHook: r2 } = t2;
-    return new Promise((t3, i2) => {
-      let { script: a2, needAttach: o2 } = ce({
-        url: e2,
-        cb: t3,
-        onErrorCallback: i2,
-        attrs: {
-          fetchpriority: `high`,
-          ...n2
-        },
-        createScriptHook: r2,
-        needDeleteScript: true
-      });
-      o2 && document.head.appendChild(a2);
-    });
-  }
-  var de = (e2) => `View the docs to see how to solve: https://module-federation.io/guide/troubleshooting/${e2.split(`-`)[0].toLowerCase()}#${e2.toLowerCase()}`, fe = (e2, t2, n2, r2) => {
+  var se = (e2, t2, n2, r2) => {
     let i2 = [
       `${[
         t2[e2]
       ]} #${e2}`
     ];
-    return n2 && i2.push(`args: ${JSON.stringify(n2)}`), i2.push(de(e2)), r2 && i2.push(`Original Error Message:
+    return n2 && i2.push(`args: ${JSON.stringify(n2)}`), i2.push(`View the docs to see how to solve: https://module-federation.io/guide/troubleshooting/${e2.split(`-`)[0].toLowerCase()}#${e2.toLowerCase()}`), r2 && i2.push(`Original Error Message:
  ${r2}`), i2.join(`
 `);
-  };
-  function pe(e2, t2, n2, r2, i2, a2) {
-    return r2(fe(e2, t2, n2, i2));
+  }, y = `[ Federation Runtime ]`, ce = n(y);
+  function b(e2, t2, n2, r2, i2) {
+    e2 || (n2 === void 0 ? x(t2) : x(t2, n2, r2, void 0, i2));
   }
-  var _ = `[ Federation Runtime ]`, me = ie(_);
-  function v(e2, t2, n2, r2, i2) {
-    e2 || (n2 === void 0 ? y(t2) : y(t2, n2, r2, void 0, i2));
-  }
-  function y(e2, t2, n2, r2, i2) {
-    if (t2 !== void 0) return pe(e2, t2, n2 ?? {}, (e3) => {
-      throw Error(`${_}: ${e3}`);
+  function x(e2, t2, n2, r2, i2) {
+    if (t2 !== void 0) return (function(e3, t3, n3, r3, i3, a2) {
+      return r3(se(e3, t3, n3, i3));
+    })(e2, t2, n2 ?? {}, (e3) => {
+      throw Error(`${y}: ${e3}`);
     }, r2, i2);
-    let a2 = e2;
-    throw a2 instanceof Error ? (a2.message.startsWith(_) || (a2.message = `${_}: ${a2.message}`), a2) : Error(`${_}: ${a2}`);
+    throw e2 instanceof Error ? (e2.message.startsWith(y) || (e2.message = `${y}: ${e2.message}`), e2) : Error(`${y}: ${e2}`);
   }
-  function b(e2) {
-    e2 instanceof Error && (e2.message.startsWith(_) || (e2.message = `${_}: ${e2.message}`)), me.warn(e2);
+  function S(e2) {
+    e2 instanceof Error && (e2.message.startsWith(y) || (e2.message = `${y}: ${e2.message}`)), ce.warn(e2);
   }
-  function he(e2, t2) {
-    return e2.findIndex((e3) => e3 === t2) === -1 && e2.push(t2), e2;
-  }
-  function x(e2) {
+  function C(e2) {
     return `version` in e2 && e2.version ? `${e2.name}:${e2.version}` : `entry` in e2 && e2.entry ? `${e2.name}:${e2.entry}` : `${e2.name}`;
   }
-  function ge(e2) {
+  function le(e2) {
     return e2.entry !== void 0;
   }
-  function _e(e2) {
+  function ue(e2) {
     return !e2.entry.includes(`.json`);
   }
-  function ve(e2) {
+  function de(e2) {
     return e2 && typeof e2 == `object`;
   }
-  var ye = Object.prototype.toString;
-  function be(e2) {
-    return ye.call(e2) === `[object Object]`;
+  var et = Object.prototype.toString;
+  function tt(e2) {
+    return et.call(e2) === `[object Object]`;
   }
-  function xe(e2) {
+  function nt(e2) {
     return Array.isArray(e2) ? e2 : [
       e2
     ];
   }
-  function Se(e2) {
+  function rt(e2) {
     return `remoteEntry` in e2 ? {
       url: e2.remoteEntry,
       type: e2.remoteEntryType,
@@ -432,31 +420,31 @@ ${n2.slice(0, 5).join(`
       globalName: ``
     };
   }
-  var Ce = (e2, t2) => {
+  var it = (e2, t2) => {
     let n2;
-    return n2 = e2.endsWith(`/`) ? e2.slice(0, -1) : e2, t2.startsWith(`.`) && (t2 = t2.slice(1)), n2 += t2, n2;
-  }, we = 2e3, S = typeof globalThis == `object` ? globalThis : window, C = (() => {
+    return n2 = e2.endsWith(`/`) ? e2.slice(0, -1) : e2, t2.startsWith(`.`) && (t2 = t2.slice(1)), n2 += t2;
+  }, at = 2e3, w = typeof globalThis == `object` ? globalThis : window, T = (() => {
     try {
       return document.defaultView;
     } catch {
-      return S;
+      return w;
     }
-  })(), w = C;
-  function T(e2, t2, n2) {
+  })(), E = T;
+  function ot(e2, t2, n2) {
     Object.defineProperty(e2, t2, {
       value: n2,
       configurable: false,
       writable: true
     });
   }
-  function E(e2, t2) {
+  function st(e2, t2) {
     return Object.hasOwnProperty.call(e2, t2);
   }
-  E(S, `__GLOBAL_LOADING_REMOTE_ENTRY__`) || T(S, `__GLOBAL_LOADING_REMOTE_ENTRY__`, {});
-  var D = S.__GLOBAL_LOADING_REMOTE_ENTRY__;
-  function Te(e2) {
-    var _a, _b, _c, _d, _e2, _f, _g;
-    E(e2, `__VMOK__`) && !E(e2, `__FEDERATION__`) && T(e2, `__FEDERATION__`, e2.__VMOK__), E(e2, `__FEDERATION__`) || (T(e2, `__FEDERATION__`, {
+  st(w, `__GLOBAL_LOADING_REMOTE_ENTRY__`) || ot(w, `__GLOBAL_LOADING_REMOTE_ENTRY__`, {});
+  var D = w.__GLOBAL_LOADING_REMOTE_ENTRY__;
+  function r(e2) {
+    var _a, _b, _c, _d, _e, _f, _g;
+    st(e2, `__VMOK__`) && !st(e2, `__FEDERATION__`) && ot(e2, `__FEDERATION__`, e2.__VMOK__), st(e2, `__FEDERATION__`) || (ot(e2, `__FEDERATION__`, {
       __GLOBAL_PLUGIN__: [],
       __INSTANCES__: [],
       moduleInfo: {},
@@ -464,23 +452,18 @@ ${n2.slice(0, 5).join(`
       __MANIFEST_LOADING__: {},
       __PRELOADED_MAP__: /* @__PURE__ */ new Map(),
       __PRELOADED_ASSETS__: /* @__PURE__ */ new Set()
-    }), T(e2, `__VMOK__`, e2.__FEDERATION__)), (_a = e2.__FEDERATION__).__GLOBAL_PLUGIN__ ?? (_a.__GLOBAL_PLUGIN__ = []), (_b = e2.__FEDERATION__).__INSTANCES__ ?? (_b.__INSTANCES__ = []), (_c = e2.__FEDERATION__).moduleInfo ?? (_c.moduleInfo = {}), (_d = e2.__FEDERATION__).__SHARE__ ?? (_d.__SHARE__ = {}), (_e2 = e2.__FEDERATION__).__MANIFEST_LOADING__ ?? (_e2.__MANIFEST_LOADING__ = {}), (_f = e2.__FEDERATION__).__PRELOADED_MAP__ ?? (_f.__PRELOADED_MAP__ = /* @__PURE__ */ new Map()), (_g = e2.__FEDERATION__).__PRELOADED_ASSETS__ ?? (_g.__PRELOADED_ASSETS__ = /* @__PURE__ */ new Set());
+    }), ot(e2, `__VMOK__`, e2.__FEDERATION__)), (_a = e2.__FEDERATION__).__GLOBAL_PLUGIN__ ?? (_a.__GLOBAL_PLUGIN__ = []), (_b = e2.__FEDERATION__).__INSTANCES__ ?? (_b.__INSTANCES__ = []), (_c = e2.__FEDERATION__).moduleInfo ?? (_c.moduleInfo = {}), (_d = e2.__FEDERATION__).__SHARE__ ?? (_d.__SHARE__ = {}), (_e = e2.__FEDERATION__).__MANIFEST_LOADING__ ?? (_e.__MANIFEST_LOADING__ = {}), (_f = e2.__FEDERATION__).__PRELOADED_MAP__ ?? (_f.__PRELOADED_MAP__ = /* @__PURE__ */ new Map()), (_g = e2.__FEDERATION__).__PRELOADED_ASSETS__ ?? (_g.__PRELOADED_ASSETS__ = /* @__PURE__ */ new Set());
   }
-  Te(S), Te(C);
-  function Ee() {
-    S.__FEDERATION__.__GLOBAL_PLUGIN__ = [], S.__FEDERATION__.__INSTANCES__ = [], S.__FEDERATION__.moduleInfo = {}, S.__FEDERATION__.__SHARE__ = {}, S.__FEDERATION__.__MANIFEST_LOADING__ = {}, S.__FEDERATION__.__PRELOADED_ASSETS__.clear(), Object.keys(D).forEach((e2) => {
-      delete D[e2];
-    });
+  r(w), r(T);
+  function lt(e2) {
+    w.__FEDERATION__.__INSTANCES__.push(e2);
   }
-  De = function(e2) {
-    S.__FEDERATION__.__INSTANCES__.push(e2);
-  };
-  Oe = function() {
-    return S.__FEDERATION__.__DEBUG_CONSTRUCTOR__;
-  };
-  ke = function(e2, t2 = o()) {
-    t2 && (S.__FEDERATION__.__DEBUG_CONSTRUCTOR__ = e2, S.__FEDERATION__.__DEBUG_CONSTRUCTOR_VERSION__ = `2.9.4`);
-  };
+  function ut() {
+    return w.__FEDERATION__.__DEBUG_CONSTRUCTOR__;
+  }
+  function dt(e2, t2 = c()) {
+    t2 && (w.__FEDERATION__.__DEBUG_CONSTRUCTOR__ = e2, w.__FEDERATION__.__DEBUG_CONSTRUCTOR_VERSION__ = `2.9.7`);
+  }
   function O(e2, t2) {
     if (typeof t2 == `string`) {
       if (e2[t2]) return {
@@ -502,140 +485,139 @@ ${n2.slice(0, 5).join(`
         };
       }
     }
-    y(`getInfoWithoutType: "key" must be a string, got ${typeof t2} (${JSON.stringify(t2)}).`);
+    x(`getInfoWithoutType: "key" must be a string, got ${typeof t2} (${JSON.stringify(t2)}).`);
   }
-  var Ae = () => C.__FEDERATION__.moduleInfo, je = (e2, t2) => {
-    let n2 = O(t2, x(e2)).value;
+  var en = () => T.__FEDERATION__.moduleInfo, tn = (e2, t2) => {
+    let n2 = O(t2, C(e2)).value;
     if (n2 && !n2.version && `version` in e2 && e2.version && (n2.version = e2.version), n2) return n2;
     if (`version` in e2 && e2.version) {
-      let { version: t3, ...n3 } = e2, r2 = x(n3), i2 = O(C.__FEDERATION__.moduleInfo, r2).value;
+      let { version: t3, ...n3 } = e2, r2 = C(n3), i2 = O(T.__FEDERATION__.moduleInfo, r2).value;
       if ((i2 == null ? void 0 : i2.version) === t3) return i2;
     }
-  }, k = (e2) => je(e2, C.__FEDERATION__.moduleInfo), Me = (e2, t2) => {
-    let n2 = x(e2);
-    return C.__FEDERATION__.moduleInfo[n2] = t2, C.__FEDERATION__.moduleInfo;
-  }, Ne = (e2) => (C.__FEDERATION__.moduleInfo = {
-    ...C.__FEDERATION__.moduleInfo,
+  }, k = (e2) => tn(e2, T.__FEDERATION__.moduleInfo), nn = (e2, t2) => {
+    let n2 = C(e2);
+    return T.__FEDERATION__.moduleInfo[n2] = t2, T.__FEDERATION__.moduleInfo;
+  }, rn = (e2) => (T.__FEDERATION__.moduleInfo = {
+    ...T.__FEDERATION__.moduleInfo,
     ...e2
   }, () => {
     let t2 = Object.keys(e2);
-    for (let e3 of t2) delete C.__FEDERATION__.moduleInfo[e3];
-  }), Pe = (e2, t2) => {
+    for (let e3 of t2) delete T.__FEDERATION__.moduleInfo[e3];
+  }), an = (e2, t2) => {
     let n2 = t2 || `__FEDERATION_${e2}:custom__`;
     return {
       remoteEntryKey: n2,
-      entryExports: S[n2]
+      entryExports: w[n2]
     };
-  }, Fe = (e2) => {
-    let { __GLOBAL_PLUGIN__: t2 } = C.__FEDERATION__;
+  }, on = (e2) => {
+    let { __GLOBAL_PLUGIN__: t2 } = T.__FEDERATION__;
     e2.forEach((e3) => {
-      t2.findIndex((t3) => t3.name === e3.name) === -1 ? t2.push(e3) : b(`The plugin ${e3.name} has been registered.`);
+      t2.findIndex((t3) => t3.name === e3.name) === -1 ? t2.push(e3) : S(`The plugin ${e3.name} has been registered.`);
     });
-  }, Ie = () => C.__FEDERATION__.__GLOBAL_PLUGIN__, Le = (e2) => S.__FEDERATION__.__PRELOADED_MAP__.get(e2), Re = (e2) => S.__FEDERATION__.__PRELOADED_MAP__.set(e2, true), ze = (e2) => S.__FEDERATION__.__PRELOADED_ASSETS__.has(e2), Be = (e2) => {
-    let t2 = S.__FEDERATION__.__PRELOADED_ASSETS__;
-    if (t2.add(e2), t2.size > we) {
+  }, sn = () => T.__FEDERATION__.__GLOBAL_PLUGIN__, cn = (e2) => w.__FEDERATION__.__PRELOADED_MAP__.get(e2), ln = (e2) => w.__FEDERATION__.__PRELOADED_MAP__.set(e2, true), un = (e2) => w.__FEDERATION__.__PRELOADED_ASSETS__.has(e2), dn = (e2) => {
+    let t2 = w.__FEDERATION__.__PRELOADED_ASSETS__;
+    if (t2.add(e2), t2.size > at) {
       let e3 = t2.values().next().value;
       e3 !== void 0 && t2.delete(e3);
     }
-  }, Ve = `[0-9A-Za-z-]+`, He = `(?:\\+(${Ve}(?:\\.${Ve})*))`, A = `0|[1-9]\\d*`, j = `[0-9]+`, Ue = `\\d*[a-zA-Z-][a-zA-Z0-9-]*`, We = `(?:${j}|${Ue})`, Ge = `(?:-?(${We}(?:\\.${We})*))`, Ke = `(?:${A}|${Ue})`, qe = `(?:-(${Ke}(?:\\.${Ke})*))`, Je = `${A}|x|X|\\*`, M = `[v=\\s]*(${Je})(?:\\.(${Je})(?:\\.(${Je})(?:${qe})?${He}?)?)?`, Ye = `^\\s*(${M})\\s+-\\s+(${M})\\s*$`, Xe = `[v=\\s]*(${j})\\.(${j})\\.(${j})${Ge}?${He}?`, Ze = `((?:<|>)?=?)`, Qe = `(\\s*)${Ze}\\s*(${Xe}|${M})`, $e = `(?:~>?)`, et = `(\\s*)${$e}\\s+`, tt = `(?:\\^)`, nt = `(\\s*)${tt}\\s+`, rt = `(<|>)?=?\\s*\\*`, it = `^${tt}${M}$`, at = `v?(${A})\\.(${A})\\.(${A})${qe}?${He}?`, ot = `^${$e}${M}$`, st = `^${Ze}\\s*${M}$`, ct = `^${Ze}\\s*(${at})$|^$`, lt = `^\\s*>=\\s*0.0.0\\s*$`;
-  function N(e2) {
+  }, er = `[0-9A-Za-z-]+`, tr = `(?:\\+(${er}(?:\\.${er})*))`, A = `0|[1-9]\\d*`, nr = `[0-9]+`, rr = `\\d*[a-zA-Z-][a-zA-Z0-9-]*`, ir = `(?:${nr}|${rr})`, ar = `(?:-?(${ir}(?:\\.${ir})*))`, or = `(?:${A}|${rr})`, sr = `(?:-(${or}(?:\\.${or})*))`, cr = `${A}|x|X|\\*`, j = `[v=\\s]*(${cr})(?:\\.(${cr})(?:\\.(${cr})(?:${sr})?${tr}?)?)?`, lr = `^\\s*(${j})\\s+-\\s+(${j})\\s*$`, ur = `[v=\\s]*(${nr})\\.(${nr})\\.(${nr})${ar}?${tr}?`, dr = `((?:<|>)?=?)`, ei = `(\\s*)${dr}\\s*(${ur}|${j})`, ti = `(?:~>?)`, ni = `(\\s*)${ti}\\s+`, ri = `(?:\\^)`, ii = `(\\s*)${ri}\\s+`, ai = `(<|>)?=?\\s*\\*`, oi = `^${ri}${j}$`, si = `v?(${A})\\.(${A})\\.(${A})${sr}?${tr}?`, ci = `^${ti}${j}$`, li = `^${dr}\\s*${j}$`, ui = `^${dr}\\s*(${si})$|^$`, di = `^\\s*>=\\s*0.0.0\\s*$`;
+  function M(e2) {
     return new RegExp(e2);
   }
-  function P(e2) {
+  function N(e2) {
     return !e2 || e2.toLowerCase() === `x` || e2 === `*`;
   }
-  function ut(...e2) {
+  function ea(...e2) {
     return (t2) => e2.reduce((e3, t3) => t3(e3), t2);
   }
-  function dt(e2) {
-    return e2.match(N(ct));
+  function ta(e2) {
+    return e2.match(M(ui));
   }
-  function ft(e2, t2, n2, r2) {
+  function na(e2, t2, n2, r2) {
     let i2 = `${e2}.${t2}.${n2}`;
     return r2 ? `${i2}-${r2}` : i2;
   }
-  function pt(e2) {
-    return e2.replace(N(Ye), (e3, t2, n2, r2, i2, a2, o2, s2, c2, l2, u2, d2) => (t2 = P(n2) ? `` : P(r2) ? `>=${n2}.0.0` : P(i2) ? `>=${n2}.${r2}.0` : `>=${t2}`, s2 = P(c2) ? `` : P(l2) ? `<${Number(c2) + 1}.0.0-0` : P(u2) ? `<${c2}.${Number(l2) + 1}.0-0` : d2 ? `<=${c2}.${l2}.${u2}-${d2}` : `<=${s2}`, `${t2} ${s2}`.trim()));
+  function ra(e2) {
+    return e2.replace(M(lr), (e3, t2, n2, r2, i2, a2, o2, s2, c2, l2, u2, d2) => (t2 = N(n2) ? `` : N(r2) ? `>=${n2}.0.0` : N(i2) ? `>=${n2}.${r2}.0` : `>=${t2}`, s2 = N(c2) ? `` : N(l2) ? `<${Number(c2) + 1}.0.0-0` : N(u2) ? `<${c2}.${Number(l2) + 1}.0-0` : d2 ? `<=${c2}.${l2}.${u2}-${d2}` : `<=${s2}`, `${t2} ${s2}`.trim()));
   }
-  function mt(e2) {
-    return e2.replace(N(Qe), `$1$2$3`);
+  function ia(e2) {
+    return e2.replace(M(ei), `$1$2$3`);
   }
-  function ht(e2) {
-    return e2.replace(N(et), `$1~`);
+  function aa(e2) {
+    return e2.replace(M(ni), `$1~`);
   }
-  function gt(e2) {
-    return e2.replace(N(nt), `$1^`);
+  function oa(e2) {
+    return e2.replace(M(ii), `$1^`);
   }
-  function _t(e2) {
-    return e2.trim().split(/\s+/).map((e3) => e3.replace(N(it), (e4, t2, n2, r2, i2) => P(t2) ? `` : P(n2) ? `>=${t2}.0.0 <${Number(t2) + 1}.0.0-0` : P(r2) ? t2 === `0` ? `>=${t2}.${n2}.0 <${t2}.${Number(n2) + 1}.0-0` : `>=${t2}.${n2}.0 <${Number(t2) + 1}.0.0-0` : i2 ? t2 === `0` ? n2 === `0` ? `>=${t2}.${n2}.${r2}-${i2} <${t2}.${n2}.${Number(r2) + 1}-0` : `>=${t2}.${n2}.${r2}-${i2} <${t2}.${Number(n2) + 1}.0-0` : `>=${t2}.${n2}.${r2}-${i2} <${Number(t2) + 1}.0.0-0` : t2 === `0` ? n2 === `0` ? `>=${t2}.${n2}.${r2} <${t2}.${n2}.${Number(r2) + 1}-0` : `>=${t2}.${n2}.${r2} <${t2}.${Number(n2) + 1}.0-0` : `>=${t2}.${n2}.${r2} <${Number(t2) + 1}.0.0-0`)).join(` `);
+  function sa(e2) {
+    return e2.trim().split(/\s+/).map((e3) => e3.replace(M(oi), (e4, t2, n2, r2, i2) => N(t2) ? `` : N(n2) ? `>=${t2}.0.0 <${Number(t2) + 1}.0.0-0` : N(r2) ? t2 === `0` ? `>=${t2}.${n2}.0 <${t2}.${Number(n2) + 1}.0-0` : `>=${t2}.${n2}.0 <${Number(t2) + 1}.0.0-0` : i2 ? t2 === `0` ? n2 === `0` ? `>=${t2}.${n2}.${r2}-${i2} <${t2}.${n2}.${Number(r2) + 1}-0` : `>=${t2}.${n2}.${r2}-${i2} <${t2}.${Number(n2) + 1}.0-0` : `>=${t2}.${n2}.${r2}-${i2} <${Number(t2) + 1}.0.0-0` : t2 === `0` ? n2 === `0` ? `>=${t2}.${n2}.${r2} <${t2}.${n2}.${Number(r2) + 1}-0` : `>=${t2}.${n2}.${r2} <${t2}.${Number(n2) + 1}.0-0` : `>=${t2}.${n2}.${r2} <${Number(t2) + 1}.0.0-0`)).join(` `);
   }
-  function vt(e2) {
-    return e2.trim().split(/\s+/).map((e3) => e3.replace(N(ot), (e4, t2, n2, r2, i2) => P(t2) ? `` : P(n2) ? `>=${t2}.0.0 <${Number(t2) + 1}.0.0-0` : P(r2) ? `>=${t2}.${n2}.0 <${t2}.${Number(n2) + 1}.0-0` : i2 ? `>=${t2}.${n2}.${r2}-${i2} <${t2}.${Number(n2) + 1}.0-0` : `>=${t2}.${n2}.${r2} <${t2}.${Number(n2) + 1}.0-0`)).join(` `);
+  function ca(e2) {
+    return e2.trim().split(/\s+/).map((e3) => e3.replace(M(ci), (e4, t2, n2, r2, i2) => N(t2) ? `` : N(n2) ? `>=${t2}.0.0 <${Number(t2) + 1}.0.0-0` : N(r2) ? `>=${t2}.${n2}.0 <${t2}.${Number(n2) + 1}.0-0` : i2 ? `>=${t2}.${n2}.${r2}-${i2} <${t2}.${Number(n2) + 1}.0-0` : `>=${t2}.${n2}.${r2} <${t2}.${Number(n2) + 1}.0-0`)).join(` `);
   }
-  function yt(e2) {
-    return e2.split(/\s+/).map((e3) => e3.trim().replace(N(st), (e4, t2, n2, r2, i2, a2) => {
-      let o2 = P(n2), s2 = o2 || P(r2), c2 = s2 || P(i2);
-      return t2 === `=` && c2 && (t2 = ``), a2 = ``, o2 ? t2 === `>` || t2 === `<` ? `<0.0.0-0` : `*` : t2 && c2 ? (s2 && (r2 = 0), i2 = 0, t2 === `>` ? (t2 = `>=`, s2 ? (n2 = Number(n2) + 1, r2 = 0, i2 = 0) : (r2 = Number(r2) + 1, i2 = 0)) : t2 === `<=` && (t2 = `<`, s2 ? n2 = Number(n2) + 1 : r2 = Number(r2) + 1), t2 === `<` && (a2 = `-0`), `${t2 + n2}.${r2}.${i2}${a2}`) : s2 ? `>=${n2}.0.0${a2} <${Number(n2) + 1}.0.0-0` : c2 ? `>=${n2}.${r2}.0${a2} <${n2}.${Number(r2) + 1}.0-0` : e4;
+  function la(e2) {
+    return e2.split(/\s+/).map((e3) => e3.trim().replace(M(li), (e4, t2, n2, r2, i2, a2) => {
+      let o2 = N(n2), s2 = o2 || N(r2), c2 = s2 || N(i2);
+      return t2 === `=` && c2 && (t2 = ``), a2 = ``, o2 ? t2 === `>` || t2 === `<` ? `<0.0.0-0` : `*` : t2 && c2 ? (s2 && (r2 = 0), i2 = 0, t2 === `>` ? (t2 = `>=`, s2 ? (n2 = Number(n2) + 1, i2 = r2 = 0) : (r2 = Number(r2) + 1, i2 = 0)) : t2 === `<=` && (t2 = `<`, s2 ? n2 = Number(n2) + 1 : r2 = Number(r2) + 1), t2 === `<` && (a2 = `-0`), `${t2 + n2}.${r2}.${i2}${a2}`) : s2 ? `>=${n2}.0.0${a2} <${Number(n2) + 1}.0.0-0` : c2 ? `>=${n2}.${r2}.0${a2} <${n2}.${Number(r2) + 1}.0-0` : e4;
     })).join(` `);
   }
-  function bt(e2) {
-    return e2.trim().replace(N(rt), ``);
+  function ua(e2) {
+    return e2.trim().replace(M(ai), ``);
   }
-  function xt(e2) {
-    return e2.trim().replace(N(lt), ``);
+  function da(e2) {
+    return e2.trim().replace(M(di), ``);
   }
-  function F(e2, t2) {
+  function eo(e2, t2) {
     return e2 = Number(e2) || e2, t2 = Number(t2) || t2, e2 > t2 ? 1 : e2 === t2 ? 0 : -1;
   }
-  function St(e2, t2) {
-    let { preRelease: n2 } = e2, { preRelease: r2 } = t2;
-    if (n2 === void 0 && r2) return 1;
-    if (n2 && r2 === void 0) return -1;
-    if (n2 === void 0 && r2 === void 0) return 0;
-    for (let e3 = 0, t3 = n2.length; e3 <= t3; e3++) {
-      let t4 = n2[e3], i2 = r2[e3];
-      if (t4 !== i2) return t4 === void 0 && i2 === void 0 ? 0 : t4 ? i2 ? F(t4, i2) : -1 : 1;
-    }
-    return 0;
+  function to(e2, t2) {
+    return eo(e2.major, t2.major) || eo(e2.minor, t2.minor) || eo(e2.patch, t2.patch) || (function(e3, t3) {
+      let { preRelease: n2 } = e3, { preRelease: r2 } = t3;
+      if (n2 === void 0 && r2) return 1;
+      if (n2 && r2 === void 0) return -1;
+      if (n2 === void 0 && r2 === void 0) return 0;
+      for (let e4 = 0, t4 = n2.length; e4 <= t4; e4++) {
+        let t5 = n2[e4], i2 = r2[e4];
+        if (t5 !== i2) return t5 === void 0 && i2 === void 0 ? 0 : t5 ? i2 ? eo(t5, i2) : -1 : 1;
+      }
+      return 0;
+    })(e2, t2);
   }
-  function I(e2, t2) {
-    return F(e2.major, t2.major) || F(e2.minor, t2.minor) || F(e2.patch, t2.patch) || St(e2, t2);
-  }
-  function Ct(e2, t2) {
+  function no(e2, t2) {
     return e2.version === t2.version;
   }
-  function wt(e2, t2) {
+  function ro(e2, t2) {
     switch (e2.operator) {
       case ``:
       case `=`:
-        return Ct(e2, t2);
+        return no(e2, t2);
       case `>`:
-        return I(e2, t2) < 0;
+        return to(e2, t2) < 0;
       case `>=`:
-        return Ct(e2, t2) || I(e2, t2) < 0;
+        return no(e2, t2) || to(e2, t2) < 0;
       case `<`:
-        return I(e2, t2) > 0;
+        return to(e2, t2) > 0;
       case `<=`:
-        return Ct(e2, t2) || I(e2, t2) > 0;
+        return no(e2, t2) || to(e2, t2) > 0;
       case void 0:
         return true;
       default:
         return false;
     }
   }
-  function Tt(e2) {
-    return ut(_t, vt, yt, bt)(e2);
+  function io(e2) {
+    return ea(sa, ca, la, ua)(e2);
   }
-  function Et(e2) {
-    return ut(pt, mt, ht, gt)(e2.trim()).split(/\s+/).join(` `);
+  function ao(e2) {
+    return ea(ra, ia, aa, oa)(e2.trim()).split(/\s+/).join(` `);
   }
-  function L(e2, t2) {
+  function P(e2, t2) {
     if (!e2) return false;
-    let n2 = dt(e2);
+    let n2 = ta(e2);
     if (!n2) return false;
     let [, r2, , i2, a2, o2, s2] = n2, c2 = {
       operator: r2,
-      version: ft(i2, a2, o2, s2),
+      version: na(i2, a2, o2, s2),
       major: i2,
       minor: a2,
       patch: o2,
@@ -645,23 +627,23 @@ ${n2.slice(0, 5).join(`
       let t3 = e3.trim();
       if (!t3 || t3 === `*` || t3 === `x`) return true;
       try {
-        let e4 = Et(t3);
+        let e4 = ao(t3);
         if (!e4.trim()) return true;
-        let n3 = e4.split(` `).map((e5) => Tt(e5)).join(` `);
+        let n3 = e4.split(` `).map((e5) => io(e5)).join(` `);
         if (!n3.trim()) return true;
-        let r3 = n3.split(/\s+/).map((e5) => xt(e5)).filter(Boolean);
+        let r3 = n3.split(/\s+/).map((e5) => da(e5)).filter(Boolean);
         if (r3.length === 0) continue;
         let i3 = true;
         for (let e5 of r3) {
-          let t4 = dt(e5);
+          let t4 = ta(e5);
           if (!t4) {
             i3 = false;
             break;
           }
           let [, n4, , r4, a3, o3, s3] = t4;
-          if (!wt({
+          if (!ro({
             operator: n4,
-            version: ft(r4, a3, o3, s3),
+            version: na(r4, a3, o3, s3),
             major: r4,
             minor: a3,
             patch: o3,
@@ -674,18 +656,64 @@ ${n2.slice(0, 5).join(`
         if (i3) return true;
       } catch (e4) {
         console.error(`[semver] Error processing range part "${t3}":`, e4);
-        continue;
       }
     }
     return false;
   }
-  var Dt = `default`, Ot = `global`;
-  function kt(e2, t2, r2, i2) {
+  var oo = `default`, so = `global`, F = /* @__PURE__ */ Symbol.for(`module-federation.share-scope.layers`);
+  function I(e2, t2) {
+    return Object.prototype.hasOwnProperty.call(e2, t2) ? e2[t2] : void 0;
+  }
+  function L(e2, t2, n2) {
+    return Object.defineProperty(e2, t2, {
+      value: n2,
+      enumerable: true,
+      configurable: true,
+      writable: true
+    }), n2;
+  }
+  function R(e2, t2, n2, r2 = false) {
+    if (!e2) return;
+    if (n2 == null) return I(e2, t2) ?? (r2 ? L(e2, t2, {}) : void 0);
+    let i2 = e2[F];
+    !i2 && r2 && (i2 = /* @__PURE__ */ new Map(), Object.defineProperty(e2, F, {
+      value: i2,
+      configurable: true
+    }));
+    let a2 = i2 == null ? void 0 : i2.get(t2);
+    !a2 && r2 && (a2 = /* @__PURE__ */ new Map(), i2.set(t2, a2));
+    let o2 = a2 == null ? void 0 : a2.get(n2);
+    return !o2 && r2 && (o2 = {}, a2.set(n2, o2)), o2;
+  }
+  function co(e2) {
+    let t2 = Object.entries(e2).map(([e3, t3]) => ({
+      pkgName: e3,
+      layer: void 0,
+      versions: t3
+    }));
+    for (let [n2, r2] of e2[F] || []) for (let [e3, i2] of r2) t2.push({
+      pkgName: n2,
+      layer: e3,
+      versions: i2
+    });
+    return t2;
+  }
+  function lo(e2, t2, n2, r2) {
+    let i2 = R(e2, t2, n2);
+    if (!i2 || (delete i2[r2], Object.keys(i2).length)) return;
+    if (n2 === void 0) {
+      delete e2[t2];
+      return;
+    }
+    let a2 = e2[F], o2 = a2 == null ? void 0 : a2.get(t2);
+    o2 == null ? void 0 : o2.delete(n2), (o2 == null ? void 0 : o2.size) || (a2 == null ? void 0 : a2.delete(t2)), (a2 == null ? void 0 : a2.size) || delete e2[F];
+  }
+  function uo(e2, t2, n2, r2) {
     var _a, _b;
-    let a2;
-    return a2 = `get` in e2 ? e2.get : `lib` in e2 ? () => Promise.resolve(e2.lib) : () => Promise.resolve(() => {
-      y(`Cannot get shared "${r2}" from "${t2}": neither "get" nor "lib" is provided in the share config.`);
-    }), ((_a = e2.shareConfig) == null ? void 0 : _a.eager) && ((_b = e2.treeShaking) == null ? void 0 : _b.mode) && y(`Invalid shared config for "${r2}" from "${t2}": cannot use both "eager: true" and "treeShaking.mode" simultaneously. Choose one strategy.`), {
+    let i2;
+    return i2 = `get` in e2 ? e2.get : `lib` in e2 ? () => Promise.resolve(e2.lib) : () => Promise.resolve(() => {
+      x(`Cannot get shared "${n2}" from "${t2}": neither "get" nor "lib" is provided in the share config.`);
+    }), ((_a = e2.shareConfig) == null ? void 0 : _a.eager) && ((_b = e2.treeShaking) == null ? void 0 : _b.mode) && x(`Invalid shared config for "${n2}" from "${t2}": cannot use both "eager: true" and "treeShaking.mode" simultaneously. Choose one strategy.`), {
       deps: [],
       useIn: [],
       from: t2,
@@ -698,45 +726,42 @@ ${n2.slice(0, 5).join(`
         strictVersion: false,
         ...e2.shareConfig
       },
-      get: a2,
+      get: i2,
       loaded: (e2 == null ? void 0 : e2.loaded) || `lib` in e2 ? true : void 0,
       version: e2.version ?? `0`,
       scope: Array.isArray(e2.scope) ? e2.scope : [
         e2.scope ?? `default`
       ],
-      strategy: (e2.strategy ?? i2) || `version-first`,
+      strategy: (e2.strategy ?? r2) || `version-first`,
       treeShaking: e2.treeShaking ? {
         ...e2.treeShaking,
         mode: e2.treeShaking.mode ?? `server-calc`,
-        status: e2.treeShaking.status ?? n.UNKNOWN,
+        status: e2.treeShaking.status ?? o.UNKNOWN,
         useIn: []
       } : void 0
     };
   }
-  function At(e2, t2) {
-    let n2 = t2.shared || {}, r2 = t2.name, i2 = Object.keys(n2).reduce((e3, i3) => {
-      let a3 = xe(n2[i3]);
-      return e3[i3] = e3[i3] || [], a3.forEach((n3) => {
-        e3[i3].push(kt(n3, r2, i3, t2.shareStrategy));
-      }), e3;
-    }, {}), a2 = {
+  function es(e2, t2) {
+    let n2 = t2.shared || {}, r2 = t2.name, i2 = {};
+    for (let [e3, a3] of Object.entries(n2)) L(i2, e3, nt(a3).map((n3) => uo(n3, r2, e3, t2.shareStrategy)));
+    let a2 = {
       ...e2.shared
     };
     return Object.keys(i2).forEach((e3) => {
-      a2[e3] ? i2[e3].forEach((t3) => {
-        a2[e3].find((e4) => e4.version === t3.version) || a2[e3].push(t3);
-      }) : a2[e3] = i2[e3];
+      I(a2, e3) ? i2[e3].forEach((t3) => {
+        a2[e3].find((e4) => e4.version === t3.version && (e4.shareConfig.layer ?? void 0) === (t3.shareConfig.layer ?? void 0)) || a2[e3].push(t3);
+      }) : L(a2, e3, i2[e3]);
     }), {
       allShareInfos: a2,
       newShareInfos: i2
     };
   }
-  function R(e2, t2) {
-    if (!e2) return false;
-    let { status: r2, mode: i2 } = e2;
-    return r2 === n.NO_USE ? false : r2 === n.CALCULATED ? true : i2 === `runtime-infer` ? !t2 || Nt(e2, t2) : false;
-  }
   function z(e2, t2) {
+    if (!e2) return false;
+    let { status: n2, mode: r2 } = e2;
+    return n2 === o.NO_USE ? false : n2 === o.CALCULATED ? true : r2 === `runtime-infer` ? !t2 || ns(e2, t2) : false;
+  }
+  function B(e2, t2) {
     let n2 = (e3) => {
       if (!Number.isNaN(Number(e3))) {
         let t3 = e3.split(`.`), n3 = e3;
@@ -745,119 +770,129 @@ ${n2.slice(0, 5).join(`
       }
       return e3;
     };
-    return !!L(n2(e2), `<=${n2(t2)}`);
+    return !!P(n2(e2), `<=${n2(t2)}`);
   }
-  var B = (e2, t2) => {
+  var V = (e2, t2) => {
     let n2 = t2 || function(e3, t3) {
-      return z(e3, t3);
+      return B(e3, t3);
     };
     return Object.keys(e2).reduce((e3, t3) => !e3 || n2(e3, t3) || e3 === `0` ? t3 : e3, 0);
-  }, jt = (e2) => !!e2.loaded || typeof e2.lib == `function`, Mt = (e2) => !!e2.loading, Nt = (e2, t2) => {
+  }, ts = (e2) => !!e2.loaded || typeof e2.lib == `function`, ns = (e2, t2) => {
     if (!e2 || !t2) return false;
     let { usedExports: n2 } = e2;
     return n2 ? !!t2.every((e3) => n2.includes(e3)) : false;
   };
-  function Pt(e2, t2, n2, r2) {
-    let i2 = e2[t2][n2], a2 = ``, o2 = R(r2), s2 = function(e3, t3) {
-      return o2 ? i2[e3].treeShaking ? i2[t3].treeShaking ? !jt(i2[e3].treeShaking) && z(e3, t3) : false : true : !jt(i2[e3]) && z(e3, t3);
+  function rs(e2, t2) {
+    let n2 = ``, r2 = z(t2), i2 = function(t3, n3) {
+      return r2 ? e2[t3].treeShaking ? e2[n3].treeShaking ? !ts(e2[t3].treeShaking) && B(t3, n3) : false : true : !ts(e2[t3]) && B(t3, n3);
     };
-    if (o2) {
-      if (a2 = B(e2[t2][n2], s2), a2) return {
-        version: a2,
-        useTreesShaking: o2
+    if (r2) {
+      if (n2 = V(e2, i2)) return {
+        version: n2,
+        useTreesShaking: r2
       };
-      o2 = false;
+      r2 = false;
     }
     return {
-      version: B(e2[t2][n2], s2),
-      useTreesShaking: o2
+      version: V(e2, i2),
+      useTreesShaking: r2
     };
   }
-  var V = (e2) => jt(e2) || Mt(e2);
-  function Ft(e2, t2, n2, r2) {
-    let i2 = e2[t2][n2], a2 = ``, o2 = R(r2), s2 = function(e3, t3) {
-      if (o2) {
-        if (!i2[e3].treeShaking) return true;
-        if (!i2[t3].treeShaking) return false;
-        if (V(i2[t3].treeShaking)) return !V(i2[e3].treeShaking) || !!z(e3, t3);
-        if (V(i2[e3].treeShaking)) return false;
+  var H = (e2) => ts(e2) || !!e2.loading;
+  function is(e2, t2) {
+    let n2 = ``, r2 = z(t2), i2 = function(t3, n3) {
+      if (r2) {
+        if (!e2[t3].treeShaking) return true;
+        if (!e2[n3].treeShaking) return false;
+        if (H(e2[n3].treeShaking)) return !H(e2[t3].treeShaking) || !!B(t3, n3);
+        if (H(e2[t3].treeShaking)) return false;
       }
-      return V(i2[t3]) ? !V(i2[e3]) || !!z(e3, t3) : !V(i2[e3]) && z(e3, t3);
+      return H(e2[n3]) ? !H(e2[t3]) || !!B(t3, n3) : !H(e2[t3]) && B(t3, n3);
     };
-    if (o2) {
-      if (a2 = B(e2[t2][n2], s2), a2) return {
-        version: a2,
-        useTreesShaking: o2
+    if (r2) {
+      if (n2 = V(e2, i2)) return {
+        version: n2,
+        useTreesShaking: r2
       };
-      o2 = false;
+      r2 = false;
     }
     return {
-      version: B(e2[t2][n2], s2),
-      useTreesShaking: o2
+      version: V(e2, i2),
+      useTreesShaking: r2
     };
   }
-  function It(e2) {
-    return e2 === `loaded-first` ? Ft : Pt;
+  function as(e2) {
+    return e2 === `loaded-first` ? is : rs;
   }
-  function H(e2, t2, n2, r2, i2) {
+  function os(e2, t2, n2, r2, i2) {
     if (!e2) return;
-    let { shareConfig: a2, scope: o2 = Dt, strategy: s2, treeShaking: c2 } = n2, l2 = Array.isArray(o2) ? o2 : [
+    let { shareConfig: a2, scope: o2 = oo, strategy: s2, treeShaking: c2 } = n2, l2 = Array.isArray(o2) ? o2 : [
       o2
     ];
-    for (let o3 of l2) if (a2 && e2[o3] && e2[o3][t2]) {
-      let { requiredVersion: l3 } = a2, { version: u2, useTreesShaking: d2 } = It(s2)(e2, o3, t2, c2), f2 = {
-        shareScopeMap: e2,
-        scope: o3,
-        pkgName: t2,
-        version: u2,
-        GlobalFederation: w.__FEDERATION__,
-        shareInfo: n2,
-        resolver: () => {
-          let r3 = e2[o3][t2][u2];
+    for (let o3 of l2) {
+      let l3 = a2 == null ? void 0 : a2.layer, u2 = I(e2, o3), d2 = R(u2, t2, l3), f2 = d2 && Object.keys(d2).length || l3 == null ? d2 : R(u2, t2);
+      if (a2 && f2 && Object.keys(f2).length) {
+        let { requiredVersion: u3 } = a2, { version: d3, useTreesShaking: p2 } = as(s2)(f2, c2), m2 = () => {
+          let e3 = h2.shareScopeMap[o3][t2], r3 = e3[d3];
           if (a2.singleton) {
-            if (typeof l3 == `string` && !L(u2, l3)) {
-              let e3 = `Version ${u2} from ${u2 && r3.from} of shared singleton module ${t2} does not satisfy the requirement of ${n2.from} which needs ${l3})`;
-              a2.strictVersion ? y(e3) : b(e3);
+            if (typeof u3 == `string` && !P(d3, u3)) {
+              let e4 = `Version ${d3} from ${d3 && r3.from} of shared singleton module ${t2} does not satisfy the requirement of ${n2.from} which needs ${u3})`;
+              a2.strictVersion ? x(e4) : S(e4);
             }
             return {
               shared: r3,
-              useTreesShaking: d2
+              useTreesShaking: p2
             };
           }
           {
-            if (l3 === false || l3 === `*` || L(u2, l3)) return {
+            if (u3 === false || u3 === `*` || P(d3, u3)) return {
               shared: r3,
-              useTreesShaking: d2
+              useTreesShaking: p2
             };
-            let n3 = R(c2);
-            if (n3) {
-              for (let [r4, i3] of Object.entries(e2[o3][t2])) if (R(i3.treeShaking, c2 == null ? void 0 : c2.usedExports) && L(r4, l3)) return {
-                shared: i3,
-                useTreesShaking: n3
+            let t3 = z(c2);
+            if (t3) {
+              for (let [n3, r4] of Object.entries(e3)) if (z(r4.treeShaking, c2 == null ? void 0 : c2.usedExports) && P(n3, u3)) return {
+                shared: r4,
+                useTreesShaking: t3
               };
             }
-            for (let [n4, r4] of Object.entries(e2[o3][t2])) if (L(n4, l3)) return {
-              shared: r4,
+            for (let [t4, n3] of Object.entries(e3)) if (P(t4, u3)) return {
+              shared: n3,
               useTreesShaking: false
             };
           }
-        },
-        loadContext: i2
-      };
-      return (r2.emit(f2) || f2).resolver();
+        }, h2 = {
+          shareScopeMap: l3 == null ? e2 : {
+            ...e2,
+            [o3]: {
+              ...e2[o3],
+              [t2]: f2
+            }
+          },
+          scope: o3,
+          pkgName: t2,
+          version: d3,
+          GlobalFederation: E.__FEDERATION__,
+          shareInfo: n2,
+          resolver: m2,
+          loadContext: i2
+        };
+        return (r2.emit(h2) || h2).resolver();
+      }
     }
   }
-  function Lt() {
-    return w.__FEDERATION__.__SHARE__;
+  function ss() {
+    return E.__FEDERATION__.__SHARE__;
   }
-  function Rt(e2) {
+  function cs(e2) {
+    var _a, _b;
     let { pkgName: t2, extraOptions: n2, shareInfos: r2 } = e2, i2 = (n2 == null ? void 0 : n2.resolver) ?? ((e3) => {
       if (!e3) return;
-      let t3 = {};
+      let t3 = /* @__PURE__ */ Object.create(null);
       return e3.forEach((e4) => {
         t3[e4.version] = e4;
-      }), t3[B(t3, function(e4, n3) {
-        return !jt(t3[e4]) && z(e4, n3);
+      }), t3[V(t3, function(e4, n3) {
+        return !ts(t3[e4]) && B(e4, n3);
       })];
     }), a2 = (e3) => typeof e3 == `object` && !!e3 && !Array.isArray(e3), o2 = (...e3) => {
       let t3 = {};
@@ -866,19 +901,21 @@ ${n2.slice(0, 5).join(`
         a2(n4) && a2(r3) ? t3[e4] = o2(n4, r3) : r3 !== void 0 && (t3[e4] = r3);
       }
       return t3;
-    };
-    return o2(i2(r2[t2]), n2 == null ? void 0 : n2.customShareInfo);
+    }, s2 = (_b = (_a = n2 == null ? void 0 : n2.customShareInfo) == null ? void 0 : _a.shareConfig) == null ? void 0 : _b.layer, c2 = r2[t2], l2 = c2 == null ? void 0 : c2.filter((e3) => (e3.shareConfig.layer ?? void 0) === (s2 ?? void 0));
+    return o2(i2((l2 == null ? void 0 : l2.length) || s2 == null ? l2 : c2 == null ? void 0 : c2.filter((e3) => e3.shareConfig.layer == null)), n2 == null ? void 0 : n2.customShareInfo);
   }
   var U = (e2, t2) => {
-    e2.useIn || (e2.useIn = []), he(e2.useIn, t2);
+    e2.useIn || (e2.useIn = []), (function(e3, t3) {
+      return e3.findIndex((e4) => e4 === t3) === -1 && e3.push(t3), e3;
+    })(e2.useIn, t2);
   };
-  function zt(e2, t2) {
+  function ls(e2, t2) {
     return t2 && e2.treeShaking ? e2.treeShaking : e2;
   }
-  function Bt(e2, t2) {
+  function us(e2, t2) {
     return !t2 || t2 === `.` ? e2 : `${e2}/${t2.replace(/^\.\//, ``)}`;
   }
-  function Vt(e2, t2) {
+  function ds(e2, t2) {
     for (let n2 of e2) {
       let e3 = t2.startsWith(n2.name), r2 = t2.replace(n2.name, ``);
       if (e3) {
@@ -914,54 +951,50 @@ ${n2.slice(0, 5).join(`
       }
     }
   }
-  function Ht(e2, t2) {
-    for (let n2 of e2) if (t2 === n2.name || n2.alias && t2 === n2.alias) return n2;
-  }
-  var Ut = `RUNTIME-001`, Wt = `RUNTIME-002`, Gt = `RUNTIME-003`, Kt = `RUNTIME-004`, qt = `RUNTIME-005`, Jt = `RUNTIME-006`, Yt = `RUNTIME-007`, Xt = `RUNTIME-008`, Zt = `RUNTIME-009`, Qt = `RUNTIME-010`, $t = `RUNTIME-011`, en = `RUNTIME-012`, tn = `RUNTIME-013`, nn = `RUNTIME-014`, rn = `RUNTIME-015`, an = `TYPE-001`, on = `BUILD-001`, sn = `BUILD-002`, W = {
-    [Ut]: `Failed to get remoteEntry exports.`,
-    [Wt]: `The remote entry interface does not contain "init"`,
-    [Gt]: `Failed to get manifest.`,
-    [Kt]: `Failed to locate remote.`,
-    [qt]: `Invalid loadShareSync function call from bundler runtime`,
-    [Jt]: `Invalid loadShareSync function call from runtime`,
-    [Yt]: `Failed to get remote snapshot.`,
-    [Xt]: `Failed to load script resources.`,
-    [Zt]: `Please call createInstance first.`,
-    [Qt]: `The name option cannot be changed after initialization. If you want to create a new instance with a different name, please use "createInstance" api.`,
-    [$t]: `The remoteEntry URL is missing from the remote snapshot.`,
-    [en]: `The getter for the shared module is not a function. This may be caused by setting "shared.import: false" without the host providing the corresponding lib.`,
-    [tn]: `The manifest is not a valid Module Federation manifest.`,
-    [nn]: `The remote does not expose the requested module.`,
-    [rn]: `Remote container initialization failed.`
-  }, cn = {
-    [an]: `Failed to generate type declaration. Execute the below cmd to reproduce and fix the error.`
-  }, ln = {
-    [on]: `Failed to find expose module.`,
-    [sn]: `PublicPath is required in prod mode.`
+  var ec = `RUNTIME-001`, tc = `RUNTIME-002`, nc = `RUNTIME-003`, rc = `RUNTIME-004`, ic = `RUNTIME-005`, ac = `RUNTIME-006`, oc = `RUNTIME-007`, sc = `RUNTIME-008`, cc = `RUNTIME-010`, lc = `RUNTIME-011`, uc = `RUNTIME-013`, dc = `RUNTIME-014`, el = `RUNTIME-015`, W = {
+    [ec]: `Failed to get remoteEntry exports.`,
+    [tc]: `The remote entry interface does not contain "init"`,
+    [nc]: `Failed to get manifest.`,
+    [rc]: `Failed to locate remote.`,
+    [ic]: `Invalid loadShareSync function call from bundler runtime`,
+    [ac]: `Invalid loadShareSync function call from runtime`,
+    [oc]: `Failed to get remote snapshot.`,
+    [sc]: `Failed to load script resources.`,
+    "RUNTIME-009": `Please call createInstance first.`,
+    [cc]: `The name option cannot be changed after initialization. If you want to create a new instance with a different name, please use "createInstance" api.`,
+    [lc]: `The remoteEntry URL is missing from the remote snapshot.`,
+    "RUNTIME-012": `The getter for the shared module is not a function. This may be caused by setting "shared.import: false" without the host providing the corresponding lib.`,
+    [uc]: `The manifest is not a valid Module Federation manifest.`,
+    [dc]: `The remote does not expose the requested module.`,
+    [el]: `Remote container initialization failed.`
+  }, tl = {
+    "TYPE-001": `Failed to generate type declaration. Execute the below cmd to reproduce and fix the error.`
+  }, nl = {
+    "BUILD-001": `Failed to find expose module.`,
+    "BUILD-002": `PublicPath is required in prod mode.`
   };
   ({
     ...W,
-    ...cn,
-    ...ln
+    ...tl,
+    ...nl
   });
-  var un = `.then(callbacks[0]).catch(callbacks[1])`, dn = /* @__PURE__ */ new WeakMap(), fn = [
+  var rl = `.then(callbacks[0]).catch(callbacks[1])`, il = /* @__PURE__ */ new WeakMap(), al = [
     `Failed to fetch dynamically imported module`,
     `Importing a module script failed`,
     `error loading dynamically imported module`
   ];
-  function pn(e2) {
-    return e2 instanceof TypeError && fn.some((t2) => e2.message.includes(t2));
-  }
-  function mn(e2) {
+  function ol(e2) {
     return e2 === `esm` || e2 === `module`;
   }
-  async function hn({ entry: e2, remoteEntryExports: t2, name: n2, getEntryUrl: r2 }) {
+  async function sl({ entry: e2, remoteEntryExports: t2, name: n2, getEntryUrl: r2 }) {
     return new Promise((i2, a2) => {
       let o2 = (e3) => {
-        if (pn(e3)) {
+        if ((function(e4) {
+          return e4 instanceof TypeError && al.some((t3) => e4.message.includes(t3));
+        })(e3)) {
           let t3 = e3 instanceof Error ? e3.message : String(e3);
           try {
-            y(Xt, W, {
+            x(sc, W, {
               remoteName: n2,
               resourceUrl: s2
             }, t3);
@@ -973,7 +1006,7 @@ ${n2.slice(0, 5).join(`
         a2(e3);
       }, s2 = r2 ? r2(e2) : e2;
       try {
-        t2 ? i2(t2) : typeof FEDERATION_ALLOW_NEW_FUNCTION < `u` ? Function(`callbacks`, `import("${s2}")${un}`)([
+        t2 ? i2(t2) : typeof FEDERATION_ALLOW_NEW_FUNCTION < `u` ? Function(`callbacks`, `import("${s2}")${rl}`)([
           i2,
           o2
         ]) : import(s2).then(async (m2) => {
@@ -981,35 +1014,43 @@ ${n2.slice(0, 5).join(`
           return m2;
         }).then(i2).catch(o2);
       } catch (e3) {
-        y(`Failed to load ESM entry from "${s2}". ${e3 instanceof Error ? e3.message : String(e3)}`);
+        x(`Failed to load ESM entry from "${s2}". ${e3 instanceof Error ? e3.message : String(e3)}`);
       }
     });
   }
-  async function gn({ entry: e2, remoteEntryExports: t2 }) {
+  async function cl({ entry: e2, remoteEntryExports: t2 }) {
     return new Promise((n2, r2) => {
       try {
-        t2 ? n2(t2) : typeof __system_context__ > `u` ? System.import(e2).then(n2).catch(r2) : Function(`callbacks`, `System.import("${e2}")${un}`)([
+        t2 ? n2(t2) : typeof __system_context__ > `u` ? System.import(e2).then(n2).catch(r2) : Function(`callbacks`, `System.import("${e2}")${rl}`)([
           n2,
           r2
         ]);
       } catch (t3) {
-        y(`Failed to load SystemJS entry from "${e2}". ${t3 instanceof Error ? t3.message : String(t3)}`);
+        x(`Failed to load SystemJS entry from "${e2}". ${t3 instanceof Error ? t3.message : String(t3)}`);
       }
     });
   }
-  function _n(e2, t2, n2) {
-    let { remoteEntryKey: r2, entryExports: i2 } = Pe(e2, t2);
-    return i2 || y(Ut, W, {
-      remoteName: e2,
-      remoteEntryUrl: n2,
-      remoteEntryKey: r2
-    }), i2;
-  }
-  async function vn({ name: e2, globalName: t2, entry: n2, remoteInfo: r2, loaderHook: i2, getEntryUrl: a2, resourceContext: o2 }) {
-    let { entryExports: s2 } = Pe(e2, t2);
+  async function ll({ name: e2, globalName: t2, entry: n2, remoteInfo: r2, loaderHook: i2, getEntryUrl: a2, resourceContext: o2 }) {
+    let { entryExports: s2 } = an(e2, t2);
     if (s2) return s2;
     let c2 = a2 ? a2(n2) : n2;
-    return ue(c2, {
+    return (function(e3, t3) {
+      let { attrs: n3 = {}, createScriptHook: r3 } = t3;
+      return new Promise((t4, i3) => {
+        let { script: a3, needAttach: o3 } = ae({
+          url: e3,
+          cb: t4,
+          onErrorCallback: i3,
+          attrs: {
+            fetchpriority: `high`,
+            ...n3
+          },
+          createScriptHook: r3,
+          needDeleteScript: true
+        });
+        o3 && document.head.appendChild(a3);
+      });
+    })(c2, {
       attrs: {},
       createScriptHook: (e3, t3) => {
         let n3 = i2.lifecycle.createScript.emit({
@@ -1023,25 +1064,32 @@ ${n2.slice(0, 5).join(`
         });
         if (n3 && (n3 instanceof HTMLScriptElement || `script` in n3 || `timeout` in n3)) return n3;
       }
-    }).then(() => _n(e2, t2, n2), (t3) => {
+    }).then(() => (function(e3, t3, n3) {
+      let { remoteEntryKey: r3, entryExports: i3 } = an(e3, t3);
+      return i3 || x(ec, W, {
+        remoteName: e3,
+        remoteEntryUrl: n3,
+        remoteEntryKey: r3
+      }), i3;
+    })(e2, t2, n2), (t3) => {
       let n3 = t3 instanceof Error ? t3.message : String(t3);
-      y(Xt, W, {
+      x(sc, W, {
         remoteName: e2,
         resourceUrl: c2
       }, n3);
     });
   }
-  async function yn({ remoteInfo: e2, remoteEntryExports: t2, loaderHook: n2, getEntryUrl: r2, resourceContext: i2 }) {
+  async function ul({ remoteInfo: e2, remoteEntryExports: t2, loaderHook: n2, getEntryUrl: r2, resourceContext: i2 }) {
     let { entry: a2, entryGlobalName: o2, name: s2, type: c2 } = e2;
-    return mn(c2) ? hn({
+    return ol(c2) ? sl({
       entry: a2,
       remoteEntryExports: t2,
       name: s2,
       getEntryUrl: r2
-    }) : c2 === `system` ? gn({
+    }) : c2 === `system` ? cl({
       entry: a2,
       remoteEntryExports: t2
-    }) : vn({
+    }) : ll({
       entry: a2,
       globalName: o2,
       name: s2,
@@ -1051,12 +1099,12 @@ ${n2.slice(0, 5).join(`
       resourceContext: i2
     });
   }
-  function bn(e2) {
+  function dl(e2) {
     let { entry: t2, name: n2 } = e2;
-    return c(n2, t2);
+    return u(n2, t2);
   }
-  async function xn(e2) {
-    let { origin: t2, remoteEntryExports: n2, remoteInfo: r2, getEntryUrl: i2, resourceContext: a2, _inErrorHandling: o2 = false } = e2, s2 = bn(r2);
+  async function eu(e2) {
+    let { origin: t2, remoteEntryExports: n2, remoteInfo: r2, getEntryUrl: i2, resourceContext: a2, _inErrorHandling: o2 = false } = e2, s2 = dl(r2);
     if (n2) return await t2.loaderHook.lifecycle.afterLoadEntry.emit({
       origin: t2,
       remoteInfo: r2,
@@ -1071,7 +1119,7 @@ ${n2.slice(0, 5).join(`
         remoteInfo: r2,
         remoteEntryExports: n2,
         resourceContext: a2
-      }).then((e4) => e4 || yn({
+      }).then((e4) => e4 || ul({
         remoteInfo: r2,
         remoteEntryExports: n2,
         loaderHook: c3,
@@ -1086,7 +1134,7 @@ ${n2.slice(0, 5).join(`
         let i3 = e4 instanceof Error && e4.message.includes(`ScriptExecutionError`);
         if (e4 instanceof Error && e4.message.includes(`RUNTIME-008`) && !i3 && !o2) {
           let i4 = await t2.loaderHook.lifecycle.loadEntryError.emit({
-            getRemoteEntry: (e5) => xn({
+            getRemoteEntry: (e5) => eu({
               ...e5,
               _inErrorHandling: true
             }),
@@ -1114,10 +1162,10 @@ ${n2.slice(0, 5).join(`
       });
       D[s2] = l2, l2.then(void 0, () => {
         D[s2] === l2 && delete D[s2];
-      }), dn.set(l2, t2);
+      }), il.set(l2, t2);
     }
     let c2 = D[s2];
-    if (dn.get(c2) !== t2) try {
+    if (il.get(c2) !== t2) try {
       let e3 = await c2;
       return await t2.loaderHook.lifecycle.afterLoadEntry.emit({
         origin: t2,
@@ -1144,48 +1192,7 @@ ${n2.slice(0, 5).join(`
       shareScope: e2.shareScope || `default`
     };
   }
-  function Sn() {
-    return typeof FEDERATION_BUILD_IDENTIFIER < `u` ? FEDERATION_BUILD_IDENTIFIER : ``;
-  }
-  function Cn(e2) {
-    let t2 = /* @__PURE__ */ new Map();
-    return [
-      ...e2 || [],
-      ...Ie()
-    ].forEach((e3) => {
-      e3 && (v(be(e3), `Plugin configuration is invalid.`), v(e3.name, `A name must be provided by the plugin.`), t2.has(e3.name) || t2.set(e3.name, e3));
-    }), Array.from(t2.values());
-  }
-  function wn(e2, t2) {
-    return t2 === void 0 ? e2 : {
-      ...t2,
-      name: e2.name,
-      version: e2.version
-    };
-  }
-  function Tn(e2, t2) {
-    let n2 = /* @__PURE__ */ new Map();
-    t2.options.plugins.forEach((e3) => {
-      e3 && n2.set(e3.name, e3);
-    });
-    let r2 = [
-      t2.hooks,
-      t2.remoteHandler.hooks,
-      t2.sharedHandler.hooks,
-      t2.snapshotHandler.hooks,
-      t2.loaderHook,
-      t2.bridgeHook
-    ];
-    return Cn(e2).forEach((e3) => {
-      var _a;
-      if (n2.set(e3.name, e3), t2.hooks.registerPlugins[e3.name]) return;
-      let i2 = wn(e3, (_a = e3.apply) == null ? void 0 : _a.call(e3, t2));
-      r2.forEach((e4) => {
-        e4.applyPlugin(i2);
-      });
-    }), Array.from(n2.values());
-  }
-  function En(e2) {
+  function tu(e2) {
     return {
       name: e2.name,
       alias: e2.alias,
@@ -1197,7 +1204,7 @@ ${n2.slice(0, 5).join(`
     };
   }
   function K(e2) {
-    var _a, _b, _c, _d, _e2, _f;
+    var _a, _b, _c, _d, _e, _f;
     let t2 = {};
     for (let [n2, r2] of Object.entries(e2.shared)) {
       let e3 = r2[0];
@@ -1212,16 +1219,16 @@ ${n2.slice(0, 5).join(`
     return {
       project: {
         name: e2.name,
-        mfRole: ((_e2 = e2.remotes) == null ? void 0 : _e2.length) > 0 ? `host` : `unknown`
+        mfRole: ((_e = e2.remotes) == null ? void 0 : _e.length) > 0 ? `host` : `unknown`
       },
       mfConfig: {
         name: e2.name,
-        remotes: ((_f = e2.remotes) == null ? void 0 : _f.map(En)) ?? [],
+        remotes: ((_f = e2.remotes) == null ? void 0 : _f.map(tu)) ?? [],
         shared: t2
       }
     };
   }
-  function Dn(e2) {
+  function nu(e2) {
     return {
       resourceCategory: `sync`,
       share: true,
@@ -1230,22 +1237,7 @@ ${n2.slice(0, 5).join(`
       ...e2
     };
   }
-  function On(e2, t2) {
-    return t2.map((t3) => {
-      let n2 = Ht(e2, t3.nameOrAlias);
-      return v(n2, `Unable to preload ${t3.nameOrAlias} as it is not included in ${!n2 && d({
-        remoteInfo: n2,
-        remotes: e2
-      })}`), {
-        remote: n2,
-        preloadConfig: Dn(t3)
-      };
-    });
-  }
-  function kn(e2) {
-    return e2 ? e2.map((e3) => e3 === `.` ? e3 : e3.startsWith(`./`) ? e3.replace(`./`, ``) : e3) : [];
-  }
-  function An(e2) {
+  function ru(e2) {
     return e2 instanceof Error ? e2.message.includes(`timed out`) || e2.name.includes(`Timeout`) : false;
   }
   function q(e2, t2, n2, r2) {
@@ -1258,14 +1250,14 @@ ${n2.slice(0, 5).join(`
       error: r2
     };
   }
-  function jn(e2, t2, n2, r2) {
-    return n2 ? ze(t2) ? Promise.resolve(q(e2, t2, `cached`)) : (Be(t2), r2()) : r2();
+  function iu(e2, t2, n2, r2) {
+    return n2 ? un(t2) ? Promise.resolve(q(e2, t2, `cached`)) : (dn(t2), r2()) : r2();
   }
-  async function Mn(e2, t2, n2, r2) {
+  async function au(e2, t2, n2, r2) {
     let i2 = e2.moduleCache.get(n2.name), a2 = n2.entry;
     if (i2 == null ? void 0 : i2.remoteEntryExports) return q(r2, a2, `cached`);
     try {
-      if (!await xn({
+      if (!await eu({
         origin: e2,
         remoteInfo: n2,
         remoteEntryExports: i2 == null ? void 0 : i2.remoteEntryExports,
@@ -1276,18 +1268,66 @@ ${n2.slice(0, 5).join(`
       })) throw Error(`Failed to load remoteEntry "${a2}".`);
       return q(r2, a2, `success`);
     } catch (e3) {
-      return q(r2, a2, An(e3) ? `timeout` : `error`, e3);
+      return q(r2, a2, ru(e3) ? `timeout` : `error`, e3);
     }
   }
-  function Nn({ host: e2, remoteInfo: t2, url: n2, attrs: r2, context: i2, needDeleteLink: a2 }) {
+  function ou({ host: e2, remoteInfo: t2, url: n2, attrs: r2, context: i2, needDeleteLink: a2 }) {
     return new Promise((o2) => {
-      let { link: s2, needAttach: c2 } = le({
+      let { link: s2, needAttach: c2 } = (function(e3) {
+        let t3 = null, n3 = true, r3 = 2e4, i3, a3 = document.getElementsByTagName(`link`);
+        for (let r4 = 0; r4 < a3.length; r4++) {
+          let i4 = a3[r4], o4 = i4.getAttribute(`href`), s3 = i4.getAttribute(`rel`);
+          if (o4 && ie(o4, e3.url) && s3 === e3.attrs.rel) {
+            t3 = i4, n3 = false;
+            break;
+          }
+        }
+        if (!t3) {
+          (t3 = document.createElement(`link`)).setAttribute(`href`, e3.url);
+          let n4, i4 = true, a4 = e3.attrs;
+          e3.createLinkHook && ((n4 = e3.createLinkHook(e3.url, a4)) instanceof HTMLLinkElement ? (t3 = n4, i4 = false) : typeof n4 == `object` && (`link` in n4 && n4.link && (t3 = n4.link, i4 = false), `timeout` in n4 && n4.timeout && (r3 = n4.timeout))), a4 && i4 && Object.keys(a4).forEach((e4) => {
+            t3 && !t3.getAttribute(e4) && t3.setAttribute(e4, a4[e4]);
+          });
+        }
+        if (!n3) return Promise.resolve().then(() => {
+          (e3 == null ? void 0 : e3.cb) && (e3 == null ? void 0 : e3.cb());
+        }), {
+          link: t3,
+          needAttach: n3
+        };
+        let o3 = (n4, r4) => {
+          i3 && clearTimeout(i3);
+          let a4 = () => {
+            if ((r4 == null ? void 0 : r4.type) === `error`) {
+              let t4 = Error((r4 == null ? void 0 : r4.isTimeout) ? `LinkNetworkError: Link "${e3.url}" timed out.` : `LinkNetworkError: Failed to load link "${e3.url}" - the URL is unreachable or the server returned an error.`);
+              t4.name = `LinkNetworkError`, (e3 == null ? void 0 : e3.onErrorCallback) && (e3 == null ? void 0 : e3.onErrorCallback(t4));
+            } else (e3 == null ? void 0 : e3.cb) && (e3 == null ? void 0 : e3.cb());
+          };
+          if (t3 && (t3.onerror = null, t3.onload = null, re(() => {
+            let { needDeleteLink: n5 = true } = e3;
+            n5 && (t3 == null ? void 0 : t3.parentNode) && t3.parentNode.removeChild(t3);
+          }), n4)) {
+            let e4 = n4(r4);
+            return a4(), e4;
+          }
+          a4();
+        };
+        return t3.onerror = o3.bind(null, t3.onerror), t3.onload = o3.bind(null, t3.onload), i3 = setTimeout(() => {
+          o3(null, {
+            type: `error`,
+            isTimeout: true
+          });
+        }, r3), {
+          link: t3,
+          needAttach: n3
+        };
+      })({
         url: n2,
         cb: () => {
           o2(q(i2, n2, c2 ? `success` : `cached`));
         },
         onErrorCallback: (e3) => {
-          o2(q(i2, n2, An(e3) ? `timeout` : `error`, e3));
+          o2(q(i2, n2, ru(e3) ? `timeout` : `error`, e3));
         },
         attrs: r2,
         createLinkHook: (n3, r3) => {
@@ -1307,15 +1347,15 @@ ${n2.slice(0, 5).join(`
       c2 && document.head.appendChild(s2);
     });
   }
-  function Pn({ host: e2, remoteInfo: t2, url: n2, attrs: r2, context: i2 }) {
+  function su({ host: e2, remoteInfo: t2, url: n2, attrs: r2, context: i2 }) {
     return new Promise((a2) => {
-      let { script: o2, needAttach: s2 } = ce({
+      let { script: o2, needAttach: s2 } = ae({
         url: n2,
         cb: () => {
           a2(q(i2, n2, s2 ? `success` : `cached`));
         },
         onErrorCallback: (e3) => {
-          a2(q(i2, n2, An(e3) ? `timeout` : `error`, e3));
+          a2(q(i2, n2, ru(e3) ? `timeout` : `error`, e3));
         },
         attrs: r2,
         createScriptHook: (n3, r3) => {
@@ -1335,13 +1375,13 @@ ${n2.slice(0, 5).join(`
       s2 && document.head.appendChild(o2);
     });
   }
-  function Fn(e2, t2) {
+  function cu(e2, t2) {
     return {
       ...e2,
       resourceType: t2
     };
   }
-  function In(e2, t2, n2, r2 = true, i2 = {
+  function lu(e2, t2, n2, r2 = true, i2 = {
     initiator: `preloadRemote`,
     id: e2.name
   }, a2 = true) {
@@ -1349,15 +1389,15 @@ ${n2.slice(0, 5).join(`
     if (t2.options.inBrowser) {
       if (c2.forEach((n4) => {
         let { moduleInfo: r3 } = n4;
-        l2.push(Mn(t2, e2, r3, Fn(i2, `remoteEntry`)));
+        l2.push(au(t2, e2, r3, cu(i2, `remoteEntry`)));
       }), r2) {
         let n4 = {
           rel: `preload`,
           as: `style`
         };
         o2.forEach((r3) => {
-          let o3 = Fn(i2, `css`);
-          l2.push(jn(o3, r3, a2, () => Nn({
+          let o3 = cu(i2, `css`);
+          l2.push(iu(o3, r3, a2, () => ou({
             host: t2,
             remoteInfo: e2,
             url: r3,
@@ -1371,8 +1411,8 @@ ${n2.slice(0, 5).join(`
           type: `text/css`
         };
         o2.forEach((r3) => {
-          let o3 = Fn(i2, `css`);
-          l2.push(jn(o3, r3, a2, () => Nn({
+          let o3 = cu(i2, `css`);
+          l2.push(iu(o3, r3, a2, () => ou({
             host: t2,
             remoteInfo: e2,
             url: r3,
@@ -1382,19 +1422,19 @@ ${n2.slice(0, 5).join(`
           })));
         });
       }
-      let n3 = Pn, u2 = {
+      let n3 = su, u2 = {
         fetchpriority: `high`,
         type: `text/javascript`
       };
-      r2 ? (n3 = Nn, u2 = {
+      r2 ? (n3 = ou, u2 = {
         rel: `preload`,
         as: `script`
-      }) : mn(e2.type) && (n3 = Nn, u2 = {
+      }) : ol(e2.type) && (n3 = ou, u2 = {
         rel: `modulepreload`,
         fetchpriority: `high`
       }), s2.forEach((r3) => {
-        let o3 = Fn(i2, `js`);
-        l2.push(jn(o3, r3, a2, () => n3({
+        let o3 = cu(i2, `js`);
+        l2.push(iu(o3, r3, a2, () => n3({
           host: t2,
           remoteInfo: e2,
           url: r3,
@@ -1405,80 +1445,64 @@ ${n2.slice(0, 5).join(`
     }
     return Promise.all(l2);
   }
-  var Ln = {
+  var uu = {
     global: {
-      Global: w,
-      nativeGlobal: C,
-      resetFederationGlobalInfo: Ee,
-      setGlobalFederationInstance: De,
-      getGlobalFederationConstructor: Oe,
-      setGlobalFederationConstructor: ke,
+      Global: E,
+      nativeGlobal: T,
+      resetFederationGlobalInfo: function() {
+        w.__FEDERATION__.__GLOBAL_PLUGIN__ = [], w.__FEDERATION__.__INSTANCES__ = [], w.__FEDERATION__.moduleInfo = {}, w.__FEDERATION__.__SHARE__ = {}, w.__FEDERATION__.__MANIFEST_LOADING__ = {}, w.__FEDERATION__.__PRELOADED_ASSETS__.clear(), Object.keys(D).forEach((e2) => {
+          delete D[e2];
+        });
+      },
+      setGlobalFederationInstance: lt,
+      getGlobalFederationConstructor: ut,
+      setGlobalFederationConstructor: dt,
       getInfoWithoutType: O,
-      getGlobalSnapshot: Ae,
-      getTargetSnapshotInfoByModuleInfo: je,
+      getGlobalSnapshot: en,
+      getTargetSnapshotInfoByModuleInfo: tn,
       getGlobalSnapshotInfoByModuleInfo: k,
-      setGlobalSnapshotInfoByModuleInfo: Me,
-      addGlobalSnapshot: Ne,
-      getRemoteEntryExports: Pe,
-      registerGlobalPlugins: Fe,
-      getGlobalHostPlugins: Ie,
-      getPreloaded: Le,
-      setPreloaded: Re
+      setGlobalSnapshotInfoByModuleInfo: nn,
+      addGlobalSnapshot: rn,
+      getRemoteEntryExports: an,
+      registerGlobalPlugins: on,
+      getGlobalHostPlugins: sn,
+      getPreloaded: cn,
+      setPreloaded: ln
     },
     share: {
-      getRegisteredShare: H,
-      getGlobalShareScope: Lt
+      getRegisteredShare: os,
+      getGlobalShareScope: ss
     },
     utils: {
-      matchRemoteWithNameAndExpose: Vt,
-      preloadAssets: In,
+      matchRemoteWithNameAndExpose: ds,
+      preloadAssets: lu,
       getRemoteInfo: G
     }
   };
-  function Rn(e2) {
+  function du(e2) {
     if (!e2 || !(`modules` in e2) || !Array.isArray(e2.modules)) return;
     let t2 = e2.modules.map((e3) => e3.moduleName).filter(Boolean);
     return t2.length ? t2.join(`,`) : void 0;
   }
-  function zn(e2, t2, n2) {
-    let r2 = t2, i2 = Array.isArray(e2.shareScope) ? e2.shareScope : [
-      e2.shareScope
-    ];
-    i2.length || i2.push(`default`), i2.forEach((e3) => {
-      r2[e3] || (r2[e3] = {});
-    });
-    let a2 = {
-      version: e2.version || ``,
-      shareScopeKeys: Array.isArray(e2.shareScope) ? i2 : e2.shareScope || `default`
-    };
-    return Object.defineProperty(a2, "shareScopeMap", {
-      value: r2,
-      enumerable: false
-    }), {
-      remoteEntryInitOptions: a2,
-      shareScope: r2[i2[0]],
-      initScope: n2 ?? []
-    };
-  }
-  var Bn = class {
+  var ed = class {
     constructor({ remoteInfo: e2, host: t2 }) {
       this.inited = false, this.initing = false, this.lib = void 0, this.remoteInfo = e2, this.host = t2;
     }
     async getEntry(e2, t2) {
       let n2 = t2 || {
         initiator: `loadRemote`,
-        id: Bt(this.remoteInfo.name, e2),
+        id: us(this.remoteInfo.name, e2),
         resourceType: `remoteEntry`,
         url: this.remoteInfo.entry,
         expose: e2
-      }, r2 = await xn({
+      }, r2 = await eu({
         origin: this.host,
         remoteInfo: this.remoteInfo,
         remoteEntryExports: this.remoteEntryExports,
         resourceContext: n2
       });
-      return v(r2, `remoteEntryExports is undefined 
- ${d(this.remoteInfo)}`), this.remoteEntryExports = r2, this.remoteEntryExports;
+      return b(r2, `remoteEntryExports is undefined 
+ ${p(this.remoteInfo)}`), this.remoteEntryExports = r2, this.remoteEntryExports;
     }
     async init(e2, t2, n2, r2, i2) {
       let a2 = await this.getEntry(r2, i2);
@@ -1520,14 +1544,33 @@ ${n2.slice(0, 5).join(`
           remoteSnapshot: t2,
           origin: this.host
         });
-        let { remoteEntryInitOptions: r3, shareScope: i3, initScope: o2 } = zn(this.remoteInfo, this.host.shareScopeMap, n2), s2 = await this.host.hooks.lifecycle.beforeInitContainer.emit({
+        let { remoteEntryInitOptions: r3, shareScope: i3, initScope: o2 } = (function(e3, t3, n3) {
+          let r4 = t3, i4 = Array.isArray(e3.shareScope) ? e3.shareScope : [
+            e3.shareScope
+          ];
+          i4.length || i4.push(`default`), i4.forEach((e4) => {
+            r4[e4] || (r4[e4] = {});
+          });
+          let a3 = {
+            version: e3.version || ``,
+            shareScopeKeys: Array.isArray(e3.shareScope) ? i4 : e3.shareScope || `default`
+          };
+          return Object.defineProperty(a3, "shareScopeMap", {
+            value: r4,
+            enumerable: false
+          }), {
+            remoteEntryInitOptions: a3,
+            shareScope: r4[i4[0]],
+            initScope: n3 ?? []
+          };
+        })(this.remoteInfo, this.host.shareScopeMap, n2), s2 = await this.host.hooks.lifecycle.beforeInitContainer.emit({
           shareScope: i3,
           remoteEntryInitOptions: r3,
           initScope: o2,
           remoteInfo: this.remoteInfo,
           origin: this.host
         });
-        (a2 == null ? void 0 : a2.init) === void 0 && y(Wt, W, {
+        (a2 == null ? void 0 : a2.init) === void 0 && x(tc, W, {
           hostName: this.host.name,
           remoteName: this.remoteInfo.name,
           remoteEntryUrl: this.remoteInfo.entry,
@@ -1536,7 +1579,7 @@ ${n2.slice(0, 5).join(`
         try {
           await a2.init(s2.shareScope, s2.initScope, s2.remoteEntryInitOptions);
         } catch (e3) {
-          y(rn, W, {
+          x(el, W, {
             hostName: this.host.name,
             remoteName: this.remoteInfo.name,
             remoteEntryUrl: this.remoteInfo.entry,
@@ -1576,7 +1619,7 @@ ${n2.slice(0, 5).join(`
     async get(e2, t2, n2, r2) {
       let { loadFactory: i2 = true } = n2 || {
         loadFactory: true
-      }, a2 = await this.init(e2, r2, void 0, t2);
+      }, a2 = await this.init(e2, r2, void 0, t2), o2;
       this.lib = a2, await this.host.loaderHook.lifecycle.beforeGetExpose.emit({
         id: e2,
         expose: t2,
@@ -1584,20 +1627,19 @@ ${n2.slice(0, 5).join(`
         remoteEntryExports: a2,
         origin: this.host
       });
-      let o2;
       try {
         let n3 = await this.host.loaderHook.lifecycle.getModuleFactory.emit({
           remoteEntryExports: a2,
           expose: t2,
           moduleInfo: this.remoteInfo
         });
-        o2 = typeof n3 == `function` ? n3 : void 0, o2 || (o2 = await a2.get(t2)), o2 || y(nn, W, {
+        o2 = typeof n3 == `function` ? n3 : void 0, o2 || (o2 = await a2.get(t2)) || x(dc, W, {
           hostName: this.host.name,
           remoteName: this.remoteInfo.name,
           remoteEntryUrl: this.remoteInfo.entry,
           expose: t2,
           requestId: e2,
-          availableExposes: Rn(r2)
+          availableExposes: du(r2)
         }, void 0, K(this.host.options)), await this.host.loaderHook.lifecycle.afterGetExpose.emit({
           id: e2,
           expose: t2,
@@ -1616,7 +1658,7 @@ ${n2.slice(0, 5).join(`
           origin: this.host
         }), n3;
       }
-      let s2 = Ce(this.remoteInfo.name, t2), c2 = this.wraperFactory(o2, s2);
+      let s2 = it(this.remoteInfo.name, t2), c2 = this.wraperFactory(o2, s2);
       if (!i2) return c2;
       await this.host.loaderHook.lifecycle.beforeExecuteFactory.emit({
         id: e2,
@@ -1663,17 +1705,17 @@ ${n2.slice(0, 5).join(`
       this.registerPlugins = {}, this.lifecycle = e2, this.lifecycleKeys = Object.keys(e2);
     }
     applyPlugin(e2) {
-      v(be(e2), `Plugin configuration is invalid.`);
+      b(tt(e2), `Plugin configuration is invalid.`);
       let t2 = e2.name;
-      v(t2, `A name must be provided by the plugin.`), this.registerPlugins[t2] || (this.registerPlugins[t2] = e2, this.lifecycleKeys.forEach((t3) => {
+      b(t2, `A name must be provided by the plugin.`), this.registerPlugins[t2] || (this.registerPlugins[t2] = e2, this.lifecycleKeys.forEach((t3) => {
         let n2 = e2[t3];
         n2 && this.lifecycle[t3].on(n2);
       }));
     }
     removePlugin(e2) {
-      v(e2, `A name is required.`);
+      b(e2, `A name is required.`);
       let t2 = this.registerPlugins[e2];
-      v(t2, `The plugin "${e2}" is not registered.`), this.lifecycleKeys.forEach((e3) => {
+      b(t2, `The plugin "${e2}" is not registered.`), this.lifecycleKeys.forEach((e3) => {
         let n2 = t2[e3];
         n2 && this.lifecycle[e3].remove(n2);
       }), delete this.registerPlugins[e2];
@@ -1714,8 +1756,8 @@ ${n2.slice(0, 5).join(`
       return Promise.resolve(t2);
     }
   };
-  function Vn(e2, t2) {
-    if (!ve(t2)) return false;
+  function td(e2, t2) {
+    if (!de(t2)) return false;
     if (e2 !== t2) {
       for (let n2 in e2) if (!(n2 in t2)) return false;
     }
@@ -1723,33 +1765,33 @@ ${n2.slice(0, 5).join(`
   }
   var Z = class extends Y {
     constructor(e2) {
-      super(), this.onerror = y, this.type = e2;
+      super(), this.onerror = x, this.type = e2;
     }
     emit(e2) {
-      ve(e2) || y(`The data for the "${this.type}" hook should be an object.`);
+      de(e2) || x(`The data for the "${this.type}" hook should be an object.`);
       for (let t2 of this.listeners) try {
         let n2 = t2(e2);
         if (n2 === void 0) continue;
-        if (Vn(e2, n2)) e2 = n2;
+        if (td(e2, n2)) e2 = n2;
         else {
           this.onerror(`A plugin returned an unacceptable value for the "${this.type}" type.`);
           break;
         }
       } catch (e3) {
-        b(e3), this.onerror(e3);
+        S(e3), this.onerror(e3);
       }
       return e2;
     }
   }, Q = class extends Y {
     constructor(e2) {
-      super(), this.onerror = y, this.type = e2;
+      super(), this.onerror = x, this.type = e2;
     }
     emit(e2) {
-      ve(e2) || y(`The response data for the "${this.type}" hook must be an object.`);
+      de(e2) || x(`The response data for the "${this.type}" hook must be an object.`);
       let t2 = Array.from(this.listeners);
       if (t2.length > 0) {
-        let n2 = 0, r2 = (t3) => (b(t3), this.onerror(t3), e2), i2 = (a2) => {
-          if (a2 !== void 0 && Vn(e2, a2)) e2 = a2;
+        let n2 = 0, r2 = (t3) => (S(t3), this.onerror(t3), e2), i2 = (a2) => {
+          if (a2 !== void 0 && td(e2, a2)) e2 = a2;
           else if (a2 !== void 0) return this.onerror(`A plugin returned an incorrect value for the "${this.type}" type.`), e2;
           if (n2 < t2.length) try {
             return Promise.resolve(t2[n2++](e2)).then(i2, r2);
@@ -1762,7 +1804,7 @@ ${n2.slice(0, 5).join(`
       }
       return Promise.resolve(e2);
     }
-  }, $ = `Remote loading is disabled by experiments.optimization.disableRemote.`, Hn = class {
+  }, $ = `Remote loading is disabled by experiments.optimization.disableRemote.`, nd = class {
     constructor() {
       this.hooks = new J({});
     }
@@ -1785,70 +1827,15 @@ ${n2.slice(0, 5).join(`
       throw Error($);
     }
   };
-  function Un(e2, t2) {
-    let n2 = Se(t2);
-    n2.url || y($t, W, {
+  function rd(e2, t2) {
+    let n2 = rt(t2);
+    n2.url || x(lc, W, {
       remoteName: e2.name
     });
-    let r2 = l(t2, n2.url);
+    let r2 = d(t2, n2.url);
     e2.type = n2.type, e2.entryGlobalName = n2.globalName, e2.entry = r2, e2.version = t2.version, e2.buildVersion = t2.buildVersion;
   }
-  function Wn() {
-    return {
-      name: `snapshot-plugin`,
-      async afterResolve(e2) {
-        let { remote: t2, pkgNameOrAlias: n2, expose: r2, origin: i2, remoteInfo: a2, id: o2 } = e2;
-        if (!ge(t2) || !_e(t2)) {
-          let { remoteSnapshot: s2, globalSnapshot: c2 } = await i2.snapshotHandler.loadRemoteSnapshotInfo({
-            moduleInfo: t2,
-            id: Bt(t2.name, r2)
-          });
-          Un(a2, s2);
-          let l2 = [
-            {
-              nameOrAlias: n2,
-              exposes: [
-                r2
-              ],
-              resourceCategory: `sync`,
-              share: false,
-              depsRemote: false,
-              recordPreloadedAssets: true
-            }
-          ];
-          await i2.remoteHandler.hooks.lifecycle.beforePreloadRemote.emit({
-            preloadOps: l2,
-            options: i2.options,
-            origin: i2
-          });
-          let [u2] = l2;
-          if (u2) {
-            let e3 = {
-              remote: t2,
-              preloadConfig: u2
-            }, n3 = await i2.remoteHandler.hooks.lifecycle.generatePreloadAssets.emit({
-              origin: i2,
-              preloadOptions: e3,
-              remoteInfo: a2,
-              remote: t2,
-              remoteSnapshot: s2,
-              globalSnapshot: c2
-            });
-            n3 && In(a2, i2, n3, false, {
-              initiator: `loadRemote`,
-              id: o2
-            }, u2.recordPreloadedAssets).catch(() => void 0);
-          }
-          return {
-            ...e2,
-            remoteSnapshot: s2
-          };
-        }
-        return e2;
-      }
-    };
-  }
-  function Gn(e2) {
+  function id(e2) {
     let t2 = e2.split(`:`);
     return t2.length === 1 ? {
       name: t2[0],
@@ -1861,141 +1848,44 @@ ${n2.slice(0, 5).join(`
       version: t2[2]
     };
   }
-  function Kn(e2, t2, n2, r2, i2 = {}, a2) {
-    let { value: o2 } = O(e2, x(t2)), s2 = a2 || o2;
-    if (s2 && !ee(s2) && (n2(s2, t2, r2), s2.remotesInfo)) {
+  function ad(e2, t2, n2, r2, i2 = {}, a2) {
+    let { value: o2 } = O(e2, C(t2)), s2 = a2 || o2;
+    if (s2 && !g(s2) && (n2(s2, t2, r2), s2.remotesInfo)) {
       let t3 = Object.keys(s2.remotesInfo);
       for (let r3 of t3) {
         if (i2[r3]) continue;
         i2[r3] = true;
-        let t4 = Gn(r3), a3 = s2.remotesInfo[r3];
-        Kn(e2, {
+        let t4 = id(r3), a3 = s2.remotesInfo[r3];
+        ad(e2, {
           name: t4.name,
           version: a3.matchedVersion
         }, n2, false, i2, void 0);
       }
     }
   }
-  var qn = (e2, t2) => document.querySelector(`${e2}[${e2 === `link` ? `href` : `src`}="${t2}"]`);
-  function Jn(e2, t2, n2, r2, i2) {
-    let a2 = [], o2 = [], s2 = [], c2 = /* @__PURE__ */ new Set(), u2 = /* @__PURE__ */ new Set(), { options: d2 } = e2, { preloadConfig: f2 } = t2, { depsRemote: p2 } = f2;
-    if (Kn(r2, n2, (t3, n3, r3) => {
-      var _a;
-      let i3;
-      if (r3) i3 = f2;
-      else if (Array.isArray(p2)) {
-        let e3 = p2.find((e4) => e4.nameOrAlias === n3.name || e4.nameOrAlias === n3.alias);
-        if (!e3) return;
-        i3 = Dn(e3);
-      } else if (p2 === true) i3 = f2;
-      else return;
-      let c3 = l(t3, Se(t3).url);
-      c3 && s2.push({
-        name: n3.name,
-        moduleInfo: {
-          name: n3.name,
-          entry: c3,
-          type: `remoteEntryType` in t3 ? t3.remoteEntryType : `global`,
-          entryGlobalName: `globalName` in t3 ? t3.globalName : n3.name,
-          shareScope: ``,
-          version: `version` in t3 ? t3.version : void 0
-        },
-        url: c3
-      });
-      let u3 = `modules` in t3 ? t3.modules : [], d3 = kn(i3.exposes);
-      d3.length && `modules` in t3 && (u3 = (_a = t3 == null ? void 0 : t3.modules) == null ? void 0 : _a.reduce((e3, t4) => ((d3 == null ? void 0 : d3.indexOf(t4.moduleName)) !== -1 && e3.push(t4), e3), []));
-      function m3(e3) {
-        let n4 = e3.map((e4) => l(t3, e4));
-        return i3.filter ? n4.filter(i3.filter) : n4;
-      }
-      if (u3) {
-        let r4 = u3.length;
-        for (let s3 = 0; s3 < r4; s3++) {
-          let r5 = u3[s3], c4 = `${n3.name}/${r5.moduleName}`;
-          e2.remoteHandler.hooks.lifecycle.handlePreloadModule.emit({
-            id: r5.moduleName === `.` ? n3.name : c4,
-            name: n3.name,
-            remoteSnapshot: t3,
-            preloadConfig: i3,
-            remote: n3,
-            origin: e2
-          }), Le(c4) || (i3.resourceCategory === `all` ? (a2.push(...m3(r5.assets.css.async)), a2.push(...m3(r5.assets.css.sync)), o2.push(...m3(r5.assets.js.async)), o2.push(...m3(r5.assets.js.sync))) : i3.resourceCategory === `sync` && (a2.push(...m3(r5.assets.css.sync)), o2.push(...m3(r5.assets.js.sync))), Re(c4));
-        }
-      }
-    }, true, {}, i2), i2.shared && i2.shared.length > 0) {
-      let t3 = (t4, n3) => {
-        let { shared: r3 } = H(e2.shareScopeMap, n3.sharedName, t4, e2.sharedHandler.hooks.lifecycle.resolveShare) || {};
-        r3 && typeof r3.lib == `function` && (n3.assets.js.sync.forEach((e3) => {
-          c2.add(e3);
-        }), n3.assets.css.sync.forEach((e3) => {
-          u2.add(e3);
-        }));
-      };
-      i2.shared.forEach((e3) => {
-        var _a;
-        let n3 = (_a = d2.shared) == null ? void 0 : _a[e3.sharedName];
-        if (!n3) return;
-        let r3 = e3.version ? n3.find((t4) => t4.version === e3.version) : n3;
-        r3 && xe(r3).forEach((n4) => {
-          t3(n4, e3);
-        });
-      });
-    }
-    let m2 = o2.filter((e3) => !c2.has(e3) && !qn(`script`, e3));
-    return {
-      cssAssets: a2.filter((e3) => !u2.has(e3) && !qn(`link`, e3)),
-      jsAssetsWithoutEntry: m2,
-      entryAssets: s2.filter((e3) => !qn(`script`, e3.url))
-    };
-  }
-  var Yn = function() {
-    return {
-      name: `generate-preload-assets-plugin`,
-      async generatePreloadAssets(e2) {
-        let { origin: t2, preloadOptions: n2, remoteInfo: r2, remote: i2, globalSnapshot: a2, remoteSnapshot: o2 } = e2;
-        return ge(i2) && _e(i2) ? {
-          cssAssets: [],
-          jsAssetsWithoutEntry: [],
-          entryAssets: [
-            {
-              name: i2.name,
-              url: i2.entry,
-              moduleInfo: {
-                name: r2.name,
-                entry: i2.entry,
-                type: r2.type || `global`,
-                entryGlobalName: ``,
-                shareScope: ``
-              }
-            }
-          ]
-        } : (Un(r2, o2), Jn(t2, n2, r2, a2, o2));
-      }
-    };
-  };
-  function Xn(e2, t2) {
+  var od = (e2, t2) => document.querySelector(`${e2}[${e2 === `link` ? `href` : `src`}="${t2}"]`);
+  function sd(e2, t2) {
     let n2 = k({
       name: t2.name,
       version: t2.options.version
     }), r2 = n2 && `remotesInfo` in n2 && n2.remotesInfo && O(n2.remotesInfo, e2.name).value;
     return r2 && r2.matchedVersion ? {
       hostGlobalSnapshot: n2,
-      globalSnapshot: Ae(),
+      globalSnapshot: en(),
       remoteSnapshot: k({
         name: e2.name,
         version: r2.matchedVersion
       })
     } : {
       hostGlobalSnapshot: void 0,
-      globalSnapshot: Ae(),
+      globalSnapshot: en(),
       remoteSnapshot: k({
         name: e2.name,
         version: `version` in e2 ? e2.version : void 0
       })
     };
   }
-  let Zn, Qn, $n, er, tr, nr, rr, ir;
-  Zn = class {
+  var cd = class {
     constructor(e2) {
       this.loadingHostSnapshot = null, this.manifestCache = /* @__PURE__ */ new Map(), this.hooks = new J({
         beforeLoadRemoteSnapshot: new X(`beforeLoadRemoteSnapshot`),
@@ -2004,7 +1894,7 @@ ${n2.slice(0, 5).join(`
         afterLoadSnapshot: new Q(`afterLoadSnapshot`),
         beforeLoadManifest: new X(`beforeLoadManifest`),
         afterLoadManifest: new X(`afterLoadManifest`)
-      }), this.manifestLoading = w.__FEDERATION__.__MANIFEST_LOADING__, this.HostInstance = e2, this.loaderHook = e2.loaderHook;
+      }), this.manifestLoading = E.__FEDERATION__.__MANIFEST_LOADING__, this.HostInstance = e2, this.loaderHook = e2.loaderHook;
     }
     async loadRemoteSnapshotInfo({ moduleInfo: e2, id: t2, initiator: n2 = `loadRemote` }) {
       let { options: r2 } = this.HostInstance;
@@ -2021,7 +1911,7 @@ ${n2.slice(0, 5).join(`
         version: this.HostInstance.options.version || ``,
         remoteEntry: ``,
         remotesInfo: {}
-      }, Ne({
+      }, rn({
         [this.HostInstance.options.name]: i2
       })), i2 && `remotesInfo` in i2 && !O(i2.remotesInfo, e2.name).value && (`version` in e2 || `entry` in e2) && (i2.remotesInfo = {
         ...i2 == null ? void 0 : i2.remotesInfo,
@@ -2037,11 +1927,11 @@ ${n2.slice(0, 5).join(`
         globalSnapshot: s2
       }), u2, d2;
       if (c2) {
-        if (ee(c2)) {
+        if (g(c2)) {
           let r3 = c2.remoteEntry, i3 = await this.loadManifestSnapshot(r3, e2, {}, {
             initiator: n2,
             id: t2 || e2.name
-          }), a3 = Me({
+          }), a3 = nn({
             ...e2,
             entry: r3
           }, i3);
@@ -2055,13 +1945,13 @@ ${n2.slice(0, 5).join(`
           });
           u2 = t3, d2 = l2;
         }
-      } else if (ge(e2)) {
+      } else if (le(e2)) {
         let r3 = await this.loadManifestSnapshot(e2.entry, e2, {}, {
           initiator: n2,
           id: t2 || e2.name
-        }), i3 = Me(e2, r3);
+        }), i3 = nn(e2, r3);
         u2 = r3, d2 = i3;
-      } else y(Yt, W, {
+      } else x(oc, W, {
         remoteName: e2.name,
         remoteVersion: e2.version,
         hostName: this.HostInstance.options.name,
@@ -2079,7 +1969,7 @@ ${n2.slice(0, 5).join(`
       };
     }
     getGlobalRemoteInfo(e2) {
-      return Xn(e2, this.HostInstance);
+      return sd(e2, this.HostInstance);
     }
     async getManifestJson(e2, t2, n2, r2) {
       return (async () => {
@@ -2107,21 +1997,21 @@ ${n2.slice(0, 5).join(`
           } : void 0);
           t3 && t3 instanceof Response || (t3 = await fetch(e2, {})), a2 = t3, i2 = await t3.json();
         } catch (c3) {
-          o2 = c3, i2 = await this.HostInstance.remoteHandler.hooks.lifecycle.errorLoadRemote.emit({
+          o2 = c3, (i2 = await this.HostInstance.remoteHandler.hooks.lifecycle.errorLoadRemote.emit({
             id: e2,
             error: c3,
             from: `runtime`,
             lifecycle: `afterResolve`,
             remote: n3,
             origin: this.HostInstance
-          }), i2 || (delete this.manifestLoading[e2], await this.hooks.lifecycle.afterLoadManifest.emit({
+          })) || (delete this.manifestLoading[e2], await this.hooks.lifecycle.afterLoadManifest.emit({
             manifestUrl: e2,
             moduleInfo: t2,
             resourceOptions: r2,
             response: a2,
             error: c3,
             origin: this.HostInstance
-          }), y(Gt, W, {
+          }), x(nc, W, {
             manifestUrl: e2,
             moduleName: t2.name,
             hostName: this.HostInstance.options.name
@@ -2148,7 +2038,7 @@ ${n2.slice(0, 5).join(`
           error: l2 || o2,
           recovered: l2 ? void 0 : s2 || void 0,
           origin: this.HostInstance
-        }), l2 && y(tn, W, {
+        }), l2 && x(uc, W, {
           manifestUrl: e2,
           moduleName: t2.name,
           hostName: this.HostInstance.options.name,
@@ -2158,7 +2048,7 @@ ${n2.slice(0, 5).join(`
     }
     async loadManifestSnapshot(e2, t2, n2, r2) {
       let i2 = async () => {
-        let i3 = await this.getManifestJson(e2, t2, n2, r2), a2 = m(i3, {
+        let i3 = await this.getManifestJson(e2, t2, n2, r2), a2 = h(i3, {
           version: e2
         }), { remoteSnapshot: o2 } = await this.hooks.lifecycle.loadRemoteSnapshot.emit({
           options: this.HostInstance.options,
@@ -2172,13 +2062,11 @@ ${n2.slice(0, 5).join(`
       };
       return this.manifestLoading[e2] || (this.manifestLoading[e2] = i2().then((e3) => e3)), this.manifestLoading[e2];
     }
-  };
-  Qn = class {
+  }, ld = class {
     constructor() {
       this.hooks = new J({});
     }
-  };
-  $n = class {
+  }, ud = class {
     constructor(e2) {
       this.hooks = new J({
         beforeRegisterShare: new Z(`beforeRegisterShare`),
@@ -2190,7 +2078,7 @@ ${n2.slice(0, 5).join(`
         errorLoadShare: new Y(`errorLoadShare`),
         resolveShare: new Z(`resolveShare`),
         initContainerShareScopeMap: new Z(`initContainerShareScopeMap`)
-      }), this.host = e2, this.shareScopeMap = {}, this.initTokens = {}, this._setGlobalShareScopeMap(e2.options);
+      }), this.host = e2, this.shareScopeMap = {}, this.initTokens = /* @__PURE__ */ Object.create(null), this._setGlobalShareScopeMap(e2.options);
     }
     emitAfterRegisterShare(e2, t2) {
       this.hooks.lifecycle.afterRegisterShare.emit({
@@ -2213,7 +2101,7 @@ ${n2.slice(0, 5).join(`
           origin: this.host
         });
       } catch (e3) {
-        b(e3);
+        S(e3);
       }
     }
     emitErrorLoadShare({ lifecycle: e2, pkgName: t2, shareInfo: n2, error: r2, recovered: i2, loadContext: a2 }) {
@@ -2230,21 +2118,21 @@ ${n2.slice(0, 5).join(`
           loadContext: a2
         });
       } catch (e3) {
-        b(e3);
+        S(e3);
       }
     }
     registerShared(e2, t2) {
-      let { newShareInfos: n2, allShareInfos: r2 } = At(e2, t2);
+      let { newShareInfos: n2, allShareInfos: r2 } = es(e2, t2);
       return Object.keys(n2).forEach((e3) => {
         n2[e3].forEach((n3) => {
           n3.scope.forEach((r3) => {
-            var _a, _b, _c;
+            var _a;
             this.hooks.lifecycle.beforeRegisterShare.emit({
               origin: this.host,
               pkgName: e3,
               shared: n3
             });
-            let i2 = (_a = this.shareScopeMap[r3]) == null ? void 0 : _a[e3], a2 = i2 == null ? void 0 : i2[n3.version];
+            let i2 = R(I(this.shareScopeMap, r3), e3, n3.shareConfig.layer), a2 = i2 == null ? void 0 : i2[n3.version];
             i2 || this.setShared({
               pkgName: e3,
               lib: n3.lib,
@@ -2256,7 +2144,7 @@ ${n2.slice(0, 5).join(`
               scope: r3,
               shared: n3,
               previousShared: a2,
-              registeredShared: (_c = (_b = this.shareScopeMap[r3]) == null ? void 0 : _b[e3]) == null ? void 0 : _c[n3.version],
+              registeredShared: (_a = R(I(this.shareScopeMap, r3), e3, n3.shareConfig.layer)) == null ? void 0 : _a[n3.version],
               trigger: `runtime`
             });
           });
@@ -2267,7 +2155,7 @@ ${n2.slice(0, 5).join(`
       };
     }
     async loadShare(e2, t2) {
-      let { host: n2 } = this, r2 = t2 == null ? void 0 : t2.context, i2 = Rt({
+      let { host: n2 } = this, r2 = t2 == null ? void 0 : t2.context, i2 = cs({
         pkgName: e2,
         extraOptions: t2,
         shareInfos: n2.options.shared
@@ -2286,10 +2174,10 @@ ${n2.slice(0, 5).join(`
           origin: n2,
           loadContext: r2
         });
-        a2 = o2.shareInfo, r2 = o2.loadContext || r2, v(a2, `Cannot find shared "${e2}" in host "${n2.options.name}". Ensure the shared config for "${e2}" is declared in the federation plugin options and the host has been initialized before loading shares.`);
-        let s2 = a2, { shared: c2, useTreesShaking: l2 } = H(this.shareScopeMap, e2, a2, this.hooks.lifecycle.resolveShare, r2) || {};
+        a2 = o2.shareInfo, r2 = o2.loadContext || r2, b(a2, `Cannot find shared "${e2}" in host "${n2.options.name}". Ensure the shared config for "${e2}" is declared in the federation plugin options and the host has been initialized before loading shares.`);
+        let s2 = a2, { shared: c2, useTreesShaking: l2 } = os(this.shareScopeMap, e2, a2, this.hooks.lifecycle.resolveShare, r2) || {};
         if (c2) {
-          let t3 = zt(c2, l2);
+          let t3 = ls(c2, l2);
           if (t3.lib) return U(t3, n2.options.name), this.emitAfterLoadShare({
             lifecycle: `loadShare`,
             pkgName: e2,
@@ -2308,6 +2196,13 @@ ${n2.slice(0, 5).join(`
             }), i3;
           }
           {
+            if (typeof t3.get != `function`) return this.emitErrorLoadShare({
+              lifecycle: `loadShare`,
+              pkgName: e2,
+              shareInfo: s2,
+              recovered: true,
+              loadContext: r2
+            }), false;
             let i3 = (async () => {
               let e3 = await t3.get();
               return U(t3, n2.options.name), t3.loaded = true, t3.lib = e3, e3;
@@ -2339,33 +2234,38 @@ ${n2.slice(0, 5).join(`
             recovered: true,
             loadContext: r2
           }), false;
-          let i3 = R(s2.treeShaking), a3 = zt(s2, i3), o3 = (async () => {
-            let t3 = await a3.get();
-            a3.lib = t3, a3.loaded = true, U(a3, n2.options.name);
-            let { shared: i4, useTreesShaking: o4 } = H(this.shareScopeMap, e2, s2, this.hooks.lifecycle.resolveShare, r2) || {};
-            if (i4) {
-              let e3 = zt(i4, o4);
-              e3.lib = t3, e3.loaded = true, i4.from = s2.from;
-            }
-            return t3;
+          let i3 = z(s2.treeShaking), a3 = ls(s2, i3);
+          if (typeof a3.get != `function`) return this.emitErrorLoadShare({
+            lifecycle: `loadShare`,
+            pkgName: e2,
+            shareInfo: s2,
+            recovered: true,
+            loadContext: r2
+          }), false;
+          let o3 = [], c3 = (async () => {
+            let e3 = await a3.get();
+            a3.lib = e3, a3.loaded = true, U(a3, n2.options.name);
+            for (let t3 of o3) t3.loading === c3 && !t3.lib && (t3.lib = e3, t3.loaded = true);
+            return e3;
           })();
           this.setShared({
             pkgName: e2,
             loaded: false,
             shared: s2,
+            publishedTargets: o3,
             from: n2.options.name,
             lib: null,
-            loading: o3,
+            loading: c3,
             treeShaking: i3 ? a3 : void 0
           });
-          let c3 = await o3;
+          let l3 = await c3;
           return this.emitAfterLoadShare({
             lifecycle: `loadShare`,
             pkgName: e2,
             shareInfo: s2,
             selectedShared: s2,
             loadContext: r2
-          }), c3;
+          }), l3;
         }
       } catch (t3) {
         throw this.emitErrorLoadShare({
@@ -2377,7 +2277,7 @@ ${n2.slice(0, 5).join(`
         }), t3;
       }
     }
-    initializeSharing(e2 = Dt, t2) {
+    initializeSharing(e2 = oo, t2) {
       var _a;
       let { host: n2 } = this, r2 = t2 == null ? void 0 : t2.from, i2 = t2 == null ? void 0 : t2.strategy, a2 = ((_a = t2 == null ? void 0 : t2.context) == null ? void 0 : _a.trigger) || r2 || `runtime`, o2 = t2 == null ? void 0 : t2.initScope, s2 = [];
       if (r2 !== `build`) {
@@ -2389,14 +2289,10 @@ ${n2.slice(0, 5).join(`
         }), o2.indexOf(n3) >= 0) return s2;
         o2.push(n3);
       }
-      let c2 = this.shareScopeMap, l2 = n2.options.name;
-      c2[e2] || (c2[e2] = {});
-      let u2 = c2[e2], d2 = (t3, n3) => {
+      let c2 = this.shareScopeMap, l2 = n2.options.name, u2 = I(c2, e2) ?? L(c2, e2, {}), d2 = (t3, n3) => {
         var _a2;
-        let { version: r3, eager: i3 } = n3;
-        u2[t3] = u2[t3] || {};
-        let o3 = u2[t3], s3 = o3[r3], c3 = s3 && zt(s3), d3 = !!(c3 && (`eager` in c3 && c3.eager || `shareConfig` in c3 && ((_a2 = c3.shareConfig) == null ? void 0 : _a2.eager)));
-        (!c3 || c3.strategy !== `loaded-first` && !c3.loaded && (!i3 == !d3 ? l2 > o3[r3].from : i3)) && (o3[r3] = n3), this.emitAfterRegisterShare(t3, {
+        let { version: r3, eager: i3 } = n3, o3 = R(u2, t3, n3.shareConfig.layer, true), s3 = I(o3, r3), c3 = !!(s3 && (`eager` in s3 && s3.eager || `shareConfig` in s3 && ((_a2 = s3.shareConfig) == null ? void 0 : _a2.eager)));
+        (!s3 || s3.strategy !== `loaded-first` && !s3.loaded && (!i3 == !c3 ? l2 > s3.from : i3)) && (s3 ? o3[r3] = n3 : L(o3, r3, n3)), this.emitAfterRegisterShare(t3, {
           scope: e2,
           shared: n3,
           previousShared: s3,
@@ -2415,14 +2311,14 @@ ${n2.slice(0, 5).join(`
         try {
           r3 = await t3.getEntry(void 0, i3);
         } catch (i4) {
-          if (r3 = await n2.remoteHandler.hooks.lifecycle.errorLoadRemote.emit({
+          if (!(r3 = await n2.remoteHandler.hooks.lifecycle.errorLoadRemote.emit({
             id: e3,
             error: i4,
             from: `runtime`,
             lifecycle: `beforeLoadShare`,
             remote: t3.remoteInfo,
             origin: n2
-          }), !r3) return;
+          }))) return;
         } finally {
           (r3 == null ? void 0 : r3.init) && !t3.initing && (t3.remoteEntryExports = r3, await t3.init(void 0, void 0, o2, void 0, i3));
         }
@@ -2431,12 +2327,14 @@ ${n2.slice(0, 5).join(`
         n2.options.shared[t3].forEach((n3) => {
           n3.scope.includes(e2) && d2(t3, n3);
         });
-      }), (n2.options.shareStrategy === `version-first` || i2 === `version-first`) && n2.options.remotes.forEach((t3) => {
-        t3.shareScope === e2 && s2.push(f2(t3.name));
+      }), (n2.options.shareStrategy === `version-first` || i2 === `version-first`) && n2.options.remotes.forEach((n3) => {
+        var _a2;
+        let { shareScope: r3 } = n3;
+        (r3 === e2 || ((_a2 = t2 == null ? void 0 : t2.context) == null ? void 0 : _a2.shareScopeDispatch) === `declared` && Array.isArray(r3) && r3.includes(e2)) && s2.push(f2(n3.name));
       }), s2;
     }
     loadShareSync(e2, t2) {
-      let { host: n2 } = this, r2 = t2 == null ? void 0 : t2.context, i2 = Rt({
+      let { host: n2 } = this, r2 = t2 == null ? void 0 : t2.context, i2 = cs({
         pkgName: e2,
         extraOptions: t2,
         shareInfos: n2.options.shared
@@ -2449,7 +2347,7 @@ ${n2.slice(0, 5).join(`
             context: r2
           });
         });
-        let { shared: a2 } = H(this.shareScopeMap, e2, i2, this.hooks.lifecycle.resolveShare, r2) || {};
+        let { shared: a2 } = os(this.shareScopeMap, e2, i2, this.hooks.lifecycle.resolveShare, r2) || {};
         if (a2) {
           if (typeof a2.lib == `function`) return U(a2, n2.options.name), a2.loaded || (a2.loaded = true, a2.from === n2.options.name && (i2.loaded = true)), this.emitAfterLoadShare({
             lifecycle: `loadShareSync`,
@@ -2484,7 +2382,7 @@ ${n2.slice(0, 5).join(`
         }), i2.lib;
         if (i2.get) {
           let a3 = i2.get();
-          return a3 instanceof Promise && y((t2 == null ? void 0 : t2.from) === `build` ? qt : Jt, W, {
+          return a3 instanceof Promise && x((t2 == null ? void 0 : t2.from) === `build` ? ic : ac, W, {
             hostName: n2.options.name,
             sharedPkgName: e2
           }, void 0, K(n2.options)), i2.lib = a3, this.setShared({
@@ -2501,7 +2399,7 @@ ${n2.slice(0, 5).join(`
             loadContext: r2
           }), i2.lib;
         }
-        y(Jt, W, {
+        x(ac, W, {
           hostName: n2.options.name,
           sharedPkgName: e2
         }, void 0, K(n2.options));
@@ -2517,7 +2415,7 @@ ${n2.slice(0, 5).join(`
     }
     initShareScopeMap(e2, t2, n2 = {}) {
       let { host: r2 } = this;
-      this.shareScopeMap[e2] = t2, this.hooks.lifecycle.initContainerShareScopeMap.emit({
+      L(this.shareScopeMap, e2, t2), this.hooks.lifecycle.initContainerShareScopeMap.emit({
         shareScope: t2,
         options: r2.options,
         origin: r2,
@@ -2525,34 +2423,33 @@ ${n2.slice(0, 5).join(`
         hostShareScopeMap: n2.hostShareScopeMap
       });
     }
-    setShared({ pkgName: e2, shared: t2, from: n2, lib: r2, loading: i2, loaded: a2, get: o2, treeShaking: s2 }) {
-      let { version: c2, scope: l2 = `default`, ...u2 } = t2, d2 = Array.isArray(l2) ? l2 : [
-        l2
-      ], f2 = (e3) => {
+    setShared({ pkgName: e2, shared: t2, from: n2, lib: r2, loading: i2, loaded: a2, get: o2, treeShaking: s2, publishedTargets: c2 }) {
+      let { version: l2, scope: u2 = `default`, ...d2 } = t2, f2 = Array.isArray(u2) ? u2 : [
+        u2
+      ], p2 = (e3) => {
         let t3 = (e4, t4, n4) => {
           n4 && !e4[t4] && (e4[t4] = n4);
         }, n3 = s2 ? e3.treeShaking : e3;
-        t3(n3, `loaded`, a2), t3(n3, `loading`, i2), t3(n3, `get`, o2), t3(n3, `lib`, r2);
+        t3(n3, `loaded`, a2), t3(n3, `loading`, i2), t3(n3, `get`, o2), t3(n3, `lib`, r2), i2 && n3.loading === i2 && (c2 == null ? void 0 : c2.push(n3));
       };
-      d2.forEach((t3) => {
-        this.shareScopeMap[t3] || (this.shareScopeMap[t3] = {}), this.shareScopeMap[t3][e2] || (this.shareScopeMap[t3][e2] = {}), this.shareScopeMap[t3][e2][c2] || (this.shareScopeMap[t3][e2][c2] = {
-          version: c2,
+      f2.forEach((i3) => {
+        var _a;
+        let a3 = R(I(this.shareScopeMap, i3) ?? L(this.shareScopeMap, i3, {}), e2, (_a = t2.shareConfig) == null ? void 0 : _a.layer, true), o3 = I(a3, l2) ?? L(a3, l2, {
+          version: l2,
           scope: [
-            t3
+            i3
           ],
-          ...u2,
+          ...d2,
           lib: r2
         });
-        let i3 = this.shareScopeMap[t3][e2][c2];
-        f2(i3), n2 && i3.from !== n2 && (i3.from = n2);
+        p2(o3), n2 && o3.from !== n2 && (o3.from = n2);
       });
     }
     _setGlobalShareScopeMap(e2) {
-      let t2 = Lt(), n2 = e2.id || e2.name;
+      let t2 = ss(), n2 = e2.id || e2.name;
       n2 && !t2[n2] && (t2[n2] = this.shareScopeMap);
     }
-  };
-  er = class {
+  }, dd = class {
     constructor() {
       this.shareScopeMap = {}, this.hooks = new J({
         afterResolve: new Q(`afterResolve`)
@@ -2576,8 +2473,7 @@ ${n2.slice(0, 5).join(`
     initShareScopeMap(e2, t2) {
       this.shareScopeMap[e2] = t2;
     }
-  };
-  tr = class {
+  }, ef = class {
     constructor(e2) {
       this.hooks = new J({
         beforeRegisterRemote: new Z(`beforeRegisterRemote`),
@@ -2619,20 +2515,20 @@ ${n2.slice(0, 5).join(`
       }
     }
     async loadRemote(e2, t2) {
-      let { host: n2 } = this, r2 = Vt(n2.options.remotes, e2), i2 = e2, a2 = r2 == null ? void 0 : r2.expose, o2 = r2 ? G(r2.remote) : void 0, s2;
+      let { host: n2 } = this, r2 = ds(n2.options.remotes, e2), i2 = e2, a2 = r2 == null ? void 0 : r2.expose, o2 = r2 ? G(r2.remote) : void 0, s2;
       try {
         let { loadFactory: r3 = true } = t2 || {
           loadFactory: true
         }, { module: c2, moduleOptions: l2, remoteMatchInfo: u2 } = await this.getRemoteModuleAndOptions({
           id: e2
-        }), { pkgNameOrAlias: d2, remote: f2, expose: p2, id: m2, remoteSnapshot: ee2 } = u2;
+        }), { pkgNameOrAlias: d2, remote: f2, expose: p2, id: m2, remoteSnapshot: h2 } = u2;
         i2 = m2, a2 = p2, o2 = G(f2);
-        let h2 = await c2.get(m2, p2, t2, ee2), g2 = await this.hooks.lifecycle.onLoad.emit({
+        let g2 = await c2.get(m2, p2, t2, h2), _2 = await this.hooks.lifecycle.onLoad.emit({
           id: m2,
           pkgNameOrAlias: d2,
           expose: p2,
-          exposeModule: r3 ? h2 : void 0,
-          exposeModuleFactory: r3 ? void 0 : h2,
+          exposeModule: r3 ? g2 : void 0,
+          exposeModuleFactory: r3 ? void 0 : g2,
           remote: f2,
           options: l2,
           moduleInstance: c2,
@@ -2644,7 +2540,7 @@ ${n2.slice(0, 5).join(`
           remote: o2,
           options: t2,
           origin: n2
-        }, typeof g2 == `function` ? g2 : h2;
+        }, typeof _2 == `function` ? _2 : g2;
       } catch (r3) {
         let { from: c2 = `runtime` } = t2 || {
           from: `runtime`
@@ -2697,7 +2593,20 @@ ${n2.slice(0, 5).join(`
         options: t2.options,
         origin: t2
       });
-      let r2 = On(t2.options.remotes, e2), i2 = (e3) => {
+      let r2 = (function(e3, t3) {
+        return t3.map((t4) => {
+          let n3 = (function(e4, t5) {
+            for (let n4 of e4) if (t5 === n4.name || n4.alias && t5 === n4.alias) return n4;
+          })(e3, t4.nameOrAlias);
+          return b(n3, `Unable to preload ${t4.nameOrAlias} as it is not included in ${!n3 && p({
+            remoteInfo: n3,
+            remotes: e3
+          })}`), {
+            remote: n3,
+            preloadConfig: nu(t4)
+          };
+        });
+      })(t2.options.remotes, e2), i2 = (e3) => {
         let { preloadConfig: t3, remote: n3 } = e3, r3 = t3.exposes || [];
         return r3.length ? r3.map((r4) => ({
           ops: {
@@ -2709,7 +2618,7 @@ ${n2.slice(0, 5).join(`
               ]
             }
           },
-          id: Bt(n3.name, r4)
+          id: us(n3.name, r4)
         })) : [
           {
             ops: e3,
@@ -2733,7 +2642,7 @@ ${n2.slice(0, 5).join(`
             remoteSnapshot: c2
           });
           if (!l2) return;
-          let u2 = await In(s2, t2, l2, true, {
+          let u2 = await lu(s2, t2, l2, true, {
             initiator: `preloadRemote`,
             id: i3
           }, o3.recordPreloadedAssets);
@@ -2784,7 +2693,7 @@ ${n2.slice(0, 5).join(`
       });
     }
     initRawContainer(e2, t2, n2) {
-      let { host: r2 } = this, i2 = new Bn({
+      let { host: r2 } = this, i2 = new ed({
         host: r2,
         remoteInfo: G({
           name: e2,
@@ -2802,18 +2711,18 @@ ${n2.slice(0, 5).join(`
           origin: t2
         });
       } catch (e3) {
-        if (r2 = await this.hooks.lifecycle.errorLoadRemote.emit({
+        if (!(r2 = await this.hooks.lifecycle.errorLoadRemote.emit({
           id: n2,
           options: t2.options,
           origin: t2,
           from: `runtime`,
           error: e3,
           lifecycle: `beforeRequest`
-        }), !r2) throw e3;
+        }))) throw e3;
       }
-      let { id: i2 } = r2, a2 = Vt(t2.options.remotes, i2);
+      let { id: i2 } = r2, a2 = ds(t2.options.remotes, i2);
       if (!a2) try {
-        y(Kt, W, {
+        x(rc, W, {
           hostName: t2.options.name,
           requestId: i2
         }, void 0, K(t2.options));
@@ -2840,12 +2749,12 @@ ${n2.slice(0, 5).join(`
         origin: t2,
         remoteInfo: s2
       }), { remote: l2, expose: u2 } = c2;
-      v(l2 && u2, `The 'beforeRequest' hook was executed, but it failed to return the correct 'remote' and 'expose' values while loading ${i2}.`);
+      b(l2 && u2, `The 'beforeRequest' hook was executed, but it failed to return the correct 'remote' and 'expose' values while loading ${i2}.`);
       let d2 = t2.moduleCache.get(l2.name), f2 = {
         host: t2,
         remoteInfo: s2
       };
-      return d2 || (d2 = new Bn(f2), t2.moduleCache.set(l2.name, d2)), {
+      return d2 || (d2 = new ed(f2), t2.moduleCache.set(l2.name, d2)), {
         module: d2,
         moduleOptions: f2,
         remoteMatchInfo: c2
@@ -2858,9 +2767,9 @@ ${n2.slice(0, 5).join(`
             var _a;
             return e2.alias && (t3.name.startsWith(e2.alias) || ((_a = t3.alias) == null ? void 0 : _a.startsWith(e2.alias)));
           });
-          v(!n3, `The alias ${e2.alias} of remote ${e2.name} is not allowed to be the prefix of ${n3 && n3.name} name or alias`);
+          b(!n3, `The alias ${e2.alias} of remote ${e2.name} is not allowed to be the prefix of ${n3 && n3.name} name or alias`);
         }
-        `entry` in e2 && typeof window < `u` && !e2.entry.startsWith(`http`) && (e2.entry = new URL(e2.entry, window.location.origin).href), e2.shareScope || (e2.shareScope = Dt), e2.type || (e2.type = Ot);
+        `entry` in e2 && typeof window < `u` && !e2.entry.startsWith(`http`) && (e2.entry = new URL(e2.entry, window.location.origin).href), e2.shareScope || (e2.shareScope = oo), e2.type || (e2.type = so);
       };
       this.hooks.lifecycle.beforeRegisterRemote.emit({
         remote: e2,
@@ -2879,7 +2788,7 @@ ${n2.slice(0, 5).join(`
         (n2 == null ? void 0 : n2.force) && (this.removeRemote(a2), i2(), t2.push(e2), this.hooks.lifecycle.registerRemote.emit({
           remote: e2,
           origin: r2
-        }), u(o2.join(` `)));
+        }), f(o2.join(` `)));
       }
     }
     removeRemote(e2) {
@@ -2887,9 +2796,9 @@ ${n2.slice(0, 5).join(`
       try {
         let { host: t2 } = this, { name: n2 } = e2, r2 = t2.options.remotes.findIndex((e3) => e3.name === n2);
         r2 !== -1 && t2.options.remotes.splice(r2, 1);
-        let i2 = O(S.__FEDERATION__.moduleInfo, x(e2)).key;
-        delete S.__FEDERATION__.moduleInfo[i2], `entry` in e2 && (t2.snapshotHandler.manifestCache.delete(e2.entry), delete w.__FEDERATION__.__MANIFEST_LOADING__[e2.entry]);
-        let { hostGlobalSnapshot: a2 } = Xn(e2, t2);
+        let i2 = O(w.__FEDERATION__.moduleInfo, C(e2)).key;
+        delete w.__FEDERATION__.moduleInfo[i2], `entry` in e2 && (t2.snapshotHandler.manifestCache.delete(e2.entry), delete E.__FEDERATION__.__MANIFEST_LOADING__[e2.entry]);
+        let { hostGlobalSnapshot: a2 } = sd(e2, t2);
         if (a2) {
           let t3 = a2 && `remotesInfo` in a2 && a2.remotesInfo && O(a2.remotesInfo, e2.name).key;
           t3 && delete a2.remotesInfo[t3];
@@ -2897,59 +2806,53 @@ ${n2.slice(0, 5).join(`
         let o2 = t2.moduleCache.get(e2.name);
         if (o2) {
           let n3 = o2.remoteInfo, r3 = n3.entryGlobalName;
-          S[r3] && (((_a = Object.getOwnPropertyDescriptor(S, r3)) == null ? void 0 : _a.configurable) ? delete S[r3] : S[r3] = void 0);
-          let i3 = bn(o2.remoteInfo);
+          w[r3] && (((_a = Object.getOwnPropertyDescriptor(w, r3)) == null ? void 0 : _a.configurable) ? delete w[r3] : w[r3] = void 0);
+          let i3 = dl(o2.remoteInfo);
           D[i3] && delete D[i3];
-          let a3 = n3.buildVersion ? c(n3.name, n3.buildVersion) : n3.name, s2 = S.__FEDERATION__.__INSTANCES__.findIndex((e3) => n3.buildVersion ? e3.options.id === a3 : e3.name === a3);
+          let a3 = n3.buildVersion ? u(n3.name, n3.buildVersion) : n3.name, s2 = w.__FEDERATION__.__INSTANCES__.findIndex((e3) => n3.buildVersion ? e3.options.id === a3 : e3.name === a3);
           if (s2 !== -1) {
-            let e3 = S.__FEDERATION__.__INSTANCES__[s2];
+            let e3 = w.__FEDERATION__.__INSTANCES__[s2];
             a3 = e3.options.id || a3;
-            let t3 = Lt(), r4 = true, i4 = [];
+            let t3 = ss(), r4 = true, i4 = [];
             Object.keys(t3).forEach((e4) => {
               let a4 = t3[e4];
-              a4 && Object.keys(a4).forEach((t4) => {
-                let o3 = a4[t4];
-                o3 && Object.keys(o3).forEach((a5) => {
-                  let s3 = o3[a5];
-                  s3 && Object.keys(s3).forEach((o4) => {
-                    let c2 = s3[o4];
-                    c2 && typeof c2 == `object` && c2.from === n3.name && (c2.loaded || c2.loading ? (c2.useIn = c2.useIn.filter((e5) => e5 !== n3.name), c2.useIn.length ? r4 = false : i4.push([
-                      e4,
+              a4 && Object.keys(a4).forEach((e5) => {
+                let t4 = a4[e5];
+                t4 && co(t4).forEach(({ pkgName: e6, layer: a5, versions: o3 }) => {
+                  o3 && Object.keys(o3).forEach((s3) => {
+                    let c2 = o3[s3];
+                    c2 && typeof c2 == `object` && c2.from === n3.name && (c2.loaded || c2.loading ? (c2.useIn = c2.useIn.filter((e7) => e7 !== n3.name), c2.useIn.length ? r4 = false : i4.push([
                       t4,
+                      e6,
                       a5,
-                      o4
+                      s3
                     ])) : i4.push([
-                      e4,
                       t4,
+                      e6,
                       a5,
-                      o4
+                      s3
                     ]));
                   });
                 });
               });
-            }), r4 && (e3.shareScopeMap = {}, delete t3[a3]), i4.forEach(([e4, n4, r5, i5]) => {
-              var _a2, _b, _c;
-              (_c = (_b = (_a2 = t3[e4]) == null ? void 0 : _a2[n4]) == null ? void 0 : _b[r5]) == null ? true : delete _c[i5];
-            }), S.__FEDERATION__.__INSTANCES__.splice(s2, 1);
+            }), r4 && (e3.shareScopeMap = {}, delete t3[a3]), i4.forEach(([e4, t4, n4, r5]) => {
+              lo(e4, t4, n4, r5);
+            }), w.__FEDERATION__.__INSTANCES__.splice(s2, 1);
           }
           t2.moduleCache.delete(e2.name);
         }
       } catch (e3) {
-        me.error(`removeRemote failed: ${e3 instanceof Error ? e3.message : String(e3)}`);
+        ce.error(`removeRemote failed: ${e3 instanceof Error ? e3.message : String(e3)}`);
       }
     }
-  };
-  nr = typeof FEDERATION_OPTIMIZE_NO_SNAPSHOT_PLUGIN != `boolean` || !FEDERATION_OPTIMIZE_NO_SNAPSHOT_PLUGIN;
-  rr = typeof FEDERATION_OPTIMIZE_NO_REMOTE != `boolean` || !FEDERATION_OPTIMIZE_NO_REMOTE;
-  ir = typeof FEDERATION_OPTIMIZE_NO_SHARED != `boolean` || !FEDERATION_OPTIMIZE_NO_SHARED;
-  ar = class {
+  }, tf = typeof FEDERATION_OPTIMIZE_NO_SNAPSHOT_PLUGIN != `boolean` || !FEDERATION_OPTIMIZE_NO_SNAPSHOT_PLUGIN, nf = typeof FEDERATION_OPTIMIZE_NO_REMOTE != `boolean` || !FEDERATION_OPTIMIZE_NO_REMOTE, rf = typeof FEDERATION_OPTIMIZE_NO_SHARED != `boolean` || !FEDERATION_OPTIMIZE_NO_SHARED, af = class {
     constructor(e2) {
       this.hooks = new J({
         beforeInit: new Z(`beforeInit`),
         init: new Y(),
         beforeInitContainer: new Q(`beforeInitContainer`),
         initContainer: new Q(`initContainer`)
-      }), this.version = `2.9.4`, this.moduleCache = /* @__PURE__ */ new Map(), this.loaderHook = new J({
+      }), this.version = `2.9.7`, this.moduleCache = /* @__PURE__ */ new Map(), this.loaderHook = new J({
         getModuleInfo: new Y(),
         createScript: new Y(),
         createLink: new Y(),
@@ -2970,24 +2873,177 @@ ${n2.slice(0, 5).join(`
         afterBridgeDestroy: new Y(),
         afterBridgeRouteSync: new Y()
       });
-      let t2 = rr && nr ? [
-        Wn(),
-        Yn()
+      let t2 = nf && tf ? [
+        {
+          name: `snapshot-plugin`,
+          async afterResolve(e3) {
+            let { remote: t3, pkgNameOrAlias: n3, expose: r2, origin: i2, remoteInfo: a2, id: o2 } = e3;
+            if (!le(t3) || !ue(t3)) {
+              let { remoteSnapshot: s2, globalSnapshot: c2 } = await i2.snapshotHandler.loadRemoteSnapshotInfo({
+                moduleInfo: t3,
+                id: us(t3.name, r2)
+              });
+              rd(a2, s2);
+              let l2 = [
+                {
+                  nameOrAlias: n3,
+                  exposes: [
+                    r2
+                  ],
+                  resourceCategory: `sync`,
+                  share: false,
+                  depsRemote: false,
+                  recordPreloadedAssets: true
+                }
+              ];
+              await i2.remoteHandler.hooks.lifecycle.beforePreloadRemote.emit({
+                preloadOps: l2,
+                options: i2.options,
+                origin: i2
+              });
+              let [u2] = l2;
+              if (u2) {
+                let e4 = {
+                  remote: t3,
+                  preloadConfig: u2
+                }, n4 = await i2.remoteHandler.hooks.lifecycle.generatePreloadAssets.emit({
+                  origin: i2,
+                  preloadOptions: e4,
+                  remoteInfo: a2,
+                  remote: t3,
+                  remoteSnapshot: s2,
+                  globalSnapshot: c2
+                });
+                n4 && lu(a2, i2, n4, false, {
+                  initiator: `loadRemote`,
+                  id: o2
+                }, u2.recordPreloadedAssets).catch(() => void 0);
+              }
+              return {
+                ...e3,
+                remoteSnapshot: s2
+              };
+            }
+            return e3;
+          }
+        },
+        {
+          name: `generate-preload-assets-plugin`,
+          async generatePreloadAssets(e3) {
+            let { origin: t3, preloadOptions: n3, remoteInfo: r2, remote: i2, globalSnapshot: a2, remoteSnapshot: o2 } = e3;
+            return le(i2) && ue(i2) ? {
+              cssAssets: [],
+              jsAssetsWithoutEntry: [],
+              entryAssets: [
+                {
+                  name: i2.name,
+                  url: i2.entry,
+                  moduleInfo: {
+                    name: r2.name,
+                    entry: i2.entry,
+                    type: r2.type || `global`,
+                    entryGlobalName: ``,
+                    shareScope: ``
+                  }
+                }
+              ]
+            } : (rd(r2, o2), (function(e4, t4, n4, r3, i3) {
+              let a3 = [], o3 = [], s2 = [], c2 = /* @__PURE__ */ new Set(), l2 = /* @__PURE__ */ new Set(), { options: u2 } = e4, { preloadConfig: f2 } = t4, { depsRemote: p2 } = f2;
+              if (ad(r3, n4, (t5, n5, r4) => {
+                var _a;
+                var i4;
+                let c3;
+                if (r4) c3 = f2;
+                else if (Array.isArray(p2)) {
+                  let e5 = p2.find((e6) => e6.nameOrAlias === n5.name || e6.nameOrAlias === n5.alias);
+                  if (!e5) return;
+                  c3 = nu(e5);
+                } else if (p2 === true) c3 = f2;
+                else return;
+                let l3 = d(t5, rt(t5).url);
+                l3 && s2.push({
+                  name: n5.name,
+                  moduleInfo: {
+                    name: n5.name,
+                    entry: l3,
+                    type: `remoteEntryType` in t5 ? t5.remoteEntryType : `global`,
+                    entryGlobalName: `globalName` in t5 ? t5.globalName : n5.name,
+                    shareScope: ``,
+                    version: `version` in t5 ? t5.version : void 0
+                  },
+                  url: l3
+                });
+                let u3 = `modules` in t5 ? t5.modules : [], m3 = (i4 = c3.exposes) ? i4.map((e5) => e5 === `.` ? e5 : e5.startsWith(`./`) ? e5.replace(`./`, ``) : e5) : [];
+                m3.length && `modules` in t5 && (u3 = (_a = t5 == null ? void 0 : t5.modules) == null ? void 0 : _a.reduce((e5, t6) => ((m3 == null ? void 0 : m3.indexOf(t6.moduleName)) !== -1 && e5.push(t6), e5), []));
+                function h2(e5) {
+                  let n6 = e5.map((e6) => d(t5, e6));
+                  return c3.filter ? n6.filter(c3.filter) : n6;
+                }
+                if (u3) {
+                  let r5 = u3.length;
+                  for (let i5 = 0; i5 < r5; i5++) {
+                    let r6 = u3[i5], s3 = `${n5.name}/${r6.moduleName}`;
+                    e4.remoteHandler.hooks.lifecycle.handlePreloadModule.emit({
+                      id: r6.moduleName === `.` ? n5.name : s3,
+                      name: n5.name,
+                      remoteSnapshot: t5,
+                      preloadConfig: c3,
+                      remote: n5,
+                      origin: e4
+                    }), cn(s3) || (c3.resourceCategory === `all` ? (a3.push(...h2(r6.assets.css.async)), a3.push(...h2(r6.assets.css.sync)), o3.push(...h2(r6.assets.js.async)), o3.push(...h2(r6.assets.js.sync))) : c3.resourceCategory === `sync` && (a3.push(...h2(r6.assets.css.sync)), o3.push(...h2(r6.assets.js.sync))), ln(s3));
+                  }
+                }
+              }, true, {}, i3), i3.shared && i3.shared.length > 0) {
+                let t5 = (t6, n5) => {
+                  let { shared: r4 } = os(e4.shareScopeMap, n5.sharedName, t6, e4.sharedHandler.hooks.lifecycle.resolveShare) || {};
+                  r4 && typeof r4.lib == `function` && (n5.assets.js.sync.forEach((e5) => {
+                    c2.add(d(i3, e5));
+                  }), n5.assets.css.sync.forEach((e5) => {
+                    l2.add(d(i3, e5));
+                  }));
+                };
+                (function(e5) {
+                  if (!e5.some((e6) => e6.shareScope === void 0)) return e5;
+                  let t6 = /* @__PURE__ */ new Set();
+                  for (let n5 of e5) n5.shareScope !== void 0 && t6.add(oe(n5));
+                  return t6.size ? e5.map((e6) => e6.shareScope === void 0 && t6.has(oe(e6)) ? {
+                    ...e6,
+                    shareScope: `default`
+                  } : e6) : e5;
+                })(i3.shared).forEach((e5) => {
+                  var _a;
+                  let n5 = (_a = u2.shared) == null ? void 0 : _a[e5.sharedName];
+                  if (!n5) return;
+                  let r4 = nt(e5.shareScope || `default`);
+                  n5.filter((t6) => (!e5.version || t6.version === e5.version) && (t6.shareConfig.layer ?? void 0) === e5.layer && (!e5.shareScope || t6.scope.some((e6) => r4.includes(e6)))).forEach((n6) => {
+                    t5(n6, e5);
+                  });
+                });
+              }
+              let m2 = o3.filter((e5) => !c2.has(e5) && !od(`script`, e5));
+              return {
+                cssAssets: a3.filter((e5) => !l2.has(e5) && !od(`link`, e5)),
+                jsAssetsWithoutEntry: m2,
+                entryAssets: s2.filter((e5) => !od(`script`, e5.url))
+              };
+            })(t3, n3, r2, a2, o2));
+          }
+        }
       ] : [], n2 = {
-        id: Sn(),
+        id: typeof FEDERATION_BUILD_IDENTIFIER < `u` ? FEDERATION_BUILD_IDENTIFIER : ``,
         name: e2.name,
         plugins: t2,
         remotes: [],
         shared: {},
         inBrowser: true
       };
-      this.name = e2.name, this.options = n2, this.snapshotHandler = rr ? new Zn(this) : new Qn(), this.sharedHandler = ir ? new $n(this) : new er(), this.remoteHandler = rr ? new tr(this) : new Hn(), this.shareScopeMap = this.sharedHandler.shareScopeMap, this.registerPlugins([
+      this.name = e2.name, this.options = n2, this.snapshotHandler = nf ? new cd(this) : new ld(), this.sharedHandler = rf ? new ud(this) : new dd(), this.remoteHandler = nf ? new ef(this) : new nd(), this.shareScopeMap = this.sharedHandler.shareScopeMap, this.registerPlugins([
         ...n2.plugins,
         ...e2.plugins || []
       ]), this.options = this.formatOptions(n2, e2);
     }
     initOptions(e2) {
-      e2.name && e2.name !== this.options.name && y(fe(Qt, W)), this.registerPlugins(e2.plugins);
+      e2.name && e2.name !== this.options.name && x(se(cc, W)), this.registerPlugins(e2.plugins);
       let t2 = this.formatOptions(this.options, e2);
       return this.options = t2, t2;
     }
@@ -2997,7 +3053,7 @@ ${n2.slice(0, 5).join(`
     loadShareSync(e2, t2) {
       return this.sharedHandler.loadShareSync(e2, t2);
     }
-    initializeSharing(e2 = Dt, t2) {
+    initializeSharing(e2 = oo, t2) {
       return this.sharedHandler.initializeSharing(e2, t2);
     }
     initRawContainer(e2, t2, n2) {
@@ -3013,7 +3069,7 @@ ${n2.slice(0, 5).join(`
       this.sharedHandler.initShareScopeMap(e2, t2, n2);
     }
     formatOptions(e2, t2) {
-      let n2 = ir ? At(e2, t2).allShareInfos : {}, { userOptions: r2, options: i2 } = this.hooks.lifecycle.beforeInit.emit({
+      let n2 = rf ? es(e2, t2).allShareInfos : {}, { userOptions: r2, options: i2 } = this.hooks.lifecycle.beforeInit.emit({
         origin: this,
         userOptions: t2,
         options: e2,
@@ -3038,7 +3094,42 @@ ${n2.slice(0, 5).join(`
       }), c2;
     }
     registerPlugins(e2) {
-      this.options.plugins = Tn(e2, this);
+      this.options.plugins = (function(e3, t2) {
+        let n2 = /* @__PURE__ */ new Map();
+        t2.options.plugins.forEach((e4) => {
+          e4 && n2.set(e4.name, e4);
+        });
+        let r2 = [
+          t2.hooks,
+          t2.remoteHandler.hooks,
+          t2.sharedHandler.hooks,
+          t2.snapshotHandler.hooks,
+          t2.loaderHook,
+          t2.bridgeHook
+        ];
+        return (function(e4) {
+          let t3 = /* @__PURE__ */ new Map();
+          return [
+            ...e4 || [],
+            ...sn()
+          ].forEach((e5) => {
+            e5 && (b(tt(e5), `Plugin configuration is invalid.`), b(e5.name, `A name must be provided by the plugin.`), t3.has(e5.name) || t3.set(e5.name, e5));
+          }), Array.from(t3.values());
+        })(e3).forEach((e4) => {
+          var _a;
+          if (n2.set(e4.name, e4), t2.hooks.registerPlugins[e4.name]) return;
+          let i2 = (function(e5, t3) {
+            return t3 === void 0 ? e5 : {
+              ...t3,
+              name: e5.name,
+              version: e5.version
+            };
+          })(e4, (_a = e4.apply) == null ? void 0 : _a.call(e4, t2));
+          r2.forEach((e5) => {
+            e5.applyPlugin(i2);
+          });
+        }), Array.from(n2.values());
+      })(e2, this);
     }
     registerRemotes(e2, t2) {
       return this.remoteHandler.registerRemotes(e2, t2);
@@ -3050,21 +3141,32 @@ ${n2.slice(0, 5).join(`
       });
     }
   };
-  or = Ln;
-  function sr() {
-    return typeof FEDERATION_BUILD_IDENTIFIER < `u` ? FEDERATION_BUILD_IDENTIFIER : ``;
-  }
-  cr = function(e2, t2) {
-    let n2 = sr();
-    return S.__FEDERATION__.__INSTANCES__.find((r2) => !!(n2 && r2.options.id === n2 || r2.options.name === e2 && !r2.options.version && !t2 || r2.options.name === e2 && t2 && r2.options.version === t2));
+  ({
+    ...uu.global
+  });
+  of = uu.share;
+  uu.utils;
+  var sf = null;
+  cf = function(e2) {
+    var t2;
+    let n2 = (function(e3, t3) {
+      let n3 = typeof FEDERATION_BUILD_IDENTIFIER < `u` ? FEDERATION_BUILD_IDENTIFIER : ``;
+      return w.__FEDERATION__.__INSTANCES__.find((r3) => !!(n3 && r3.options.id === n3 || r3.options.name === e3 && !r3.options.version && !t3 || r3.options.name === e3 && t3 && r3.options.version === t3));
+    })(e2.name, e2.version), r2 = {
+      ...e2,
+      id: e2.id || ``
+    };
+    return n2 ? (n2.initOptions(r2), sf || (sf = n2), n2) : sf = (t2 = new (ut() || af)({
+      id: `${r2.name}@${r2.version || Date.now()}`,
+      ...r2
+    }), lt(t2), t2);
   };
+  dt(af);
 })();
 export {
   __tla,
-  ke as a,
-  Oe as i,
-  or as n,
-  De as o,
-  ar as r,
-  cr as t
+  e as i,
+  of as n,
+  ct as r,
+  cf as t
 };
